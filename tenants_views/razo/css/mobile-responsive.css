@@ -264,9 +264,9 @@ html, body {
     width: 100%;
   }
 
-  /* ========== ADMIN PANEL ========== */
+  /* ========== ADMIN PANEL - MOBILE FIRST ========== */
   
-  /* Admin sidebar - collapse or hide */
+  /* Admin sidebar - off-canvas with overlay */
   .admin-sidebar {
     position: fixed;
     left: -100%;
@@ -275,13 +275,68 @@ html, body {
     width: 280px;
     z-index: 9999;
     transition: left 0.3s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
   }
 
   .admin-sidebar.active {
     left: 0;
   }
 
-  /* Admin main content - full width */
+  /* Sidebar overlay - dark backdrop when sidebar is open */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Hamburger menu button - top left */
+  .sidebar-toggle-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    width: 44px;
+    height: 44px;
+    background: var(--razo-orange, #F97316);
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .sidebar-toggle-btn:hover {
+    background: var(--razo-orange-dark, #ea580c);
+    transform: scale(1.05);
+  }
+
+  .sidebar-toggle-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Admin main content - full width on mobile */
+  .admin-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
   .admin-main-content {
     margin-left: 0 !important;
     padding: 1rem !important;
@@ -289,7 +344,15 @@ html, body {
 
   /* Admin header adjustments */
   .admin-header {
+    padding: 1rem 1rem 1rem 4rem !important; /* Space for hamburger */
+    height: auto !important;
+    min-height: 60px;
+  }
+
+  /* Admin content - add top padding for hamburger button */
+  .admin-content {
     padding: 1rem !important;
+    padding-top: 4rem !important; /* Space for hamburger */
   }
 
   /* Admin grids - single column */
@@ -303,6 +366,7 @@ html, body {
   .admin-card {
     padding: 1rem !important;
     margin-bottom: 1rem;
+    border-radius: 0.75rem !important;
   }
 
   .admin-card-header {
@@ -311,37 +375,148 @@ html, body {
     gap: 1rem;
   }
 
+  .admin-card-header-actions {
+    width: 100%;
+  }
+
+  .admin-card-header-actions .btn {
+    width: 100%;
+  }
+
   .admin-card-toolbar {
     width: 100%;
     flex-direction: column;
+    gap: 0.75rem;
   }
 
-  /* ========== TABLES ========== */
+  /* Admin search forms - full width */
+  .admin-search {
+    width: 100% !important;
+  }
+
+  .search-group {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+
+  .search-group input {
+    width: 100% !important;
+  }
+
+  .search-group .btn {
+    width: 100% !important;
+  }
+
+  /* ========== TABLES - CARD VIEW ON MOBILE ========== */
   
-  /* Table containers with horizontal scroll */
+  /* Hide table headers on mobile */
+  .admin-table thead {
+    display: none;
+  }
+
+  /* Transform table rows into cards */
+  .admin-table,
+  .admin-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-table tbody tr {
+    display: block;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
+  }
+
+  .admin-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Transform table cells into key-value pairs */
+  .admin-table tbody td {
+    display: block;
+    text-align: left !important;
+    padding: 0.5rem 0 !important;
+    border: none !important;
+    position: relative;
+    padding-left: 45% !important;
+    min-height: 32px;
+  }
+
+  /* Add labels before each cell using data-label attribute */
+  .admin-table tbody td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    font-weight: 600;
+    color: var(--razo-gray-warm, #6b5d57);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 40%;
+  }
+
+  /* Action buttons in table cells */
+  .admin-table tbody td:last-child {
+    padding-top: 1rem !important;
+    padding-left: 0 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+    margin-top: 0.5rem;
+  }
+
+  .admin-table tbody td:last-child::before {
+    display: none;
+  }
+
+  .admin-table tbody td .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .admin-table tbody td .btn:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Empty state row */
+  .table-empty-state,
+  .table-empty-state-row td {
+    padding: 2rem 1rem !important;
+    text-align: center !important;
+  }
+
+  .table-empty-state::before,
+  .table-empty-state-row td::before {
+    display: none !important;
+  }
+
+  /* Table containers */
   .admin-table-container,
   .table-responsive,
   .dashboard-table-wrapper {
-    overflow-x: auto !important;
+    overflow-x: visible !important;
     -webkit-overflow-scrolling: touch;
     border-radius: 0.5rem;
-  }
-
-  /* Table styling for mobile */
-  .admin-table {
-    font-size: 0.75rem !important;
-    min-width: 600px; /* Force horizontal scroll instead of breaking */
-  }
-
-  .admin-table th,
-  .admin-table td {
-    padding: 0.5rem !important;
-    white-space: nowrap;
   }
 
   /* Modal tables */
   .modal-table-scroll {
     max-height: 60vh !important;
+  }
+
+  /* Table header (title area) */
+  .admin-table-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1rem;
+  }
+
+  .admin-table-header .btn {
+    width: 100%;
   }
 
   /* ========== CART & PRODUCTS ========== */
@@ -659,17 +834,47 @@ html, body {
     width: 100%;
   }
 
-  /* ========== STATS & METRICS ========== */
+  /* ========== STATS & METRICS - STACK VERTICALLY ========== */
   
   .stats-grid,
   .metrics-grid,
-  .testimonials-grid {
+  .testimonials-grid,
+  .admin-stats-grid {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
   }
 
-  .stat-card {
-    text-align: center;
+  .stat-card,
+  .admin-stat-card {
+    text-align: left;
+    padding: 1.25rem !important;
+  }
+
+  /* Stat card header - better mobile layout */
+  .admin-stat-header {
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .admin-stat-content {
+    flex: 1;
+  }
+
+  .admin-stat-icon {
+    font-size: 2rem !important;
+    width: 48px !important;
+    height: 48px !important;
+    flex-shrink: 0;
+  }
+
+  .admin-stat-value {
+    font-size: 1.75rem !important;
+    margin: 0.5rem 0;
+  }
+
+  .admin-stat-change {
+    font-size: 0.8rem !important;
   }
 
   /* ========== FEATURES & BENEFITS ========== */
@@ -1111,6 +1316,46 @@ html, body {
   /* Remove tap highlight */
   * {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ========== FILTER TABS - MOBILE FRIENDLY ========== */
+  
+  .admin-filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+
+  .admin-filter-btn {
+    white-space: nowrap;
+    min-width: auto;
+    padding: 0.625rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  /* ========== FORM IMPROVEMENTS ========== */
+  
+  /* Input fields - prevent iOS zoom */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .form-control,
+  .form-input {
+    min-height: 44px;
+    padding: 0.75rem 1rem !important;
+    font-size: 16px !important;
+  }
+
+  /* Select dropdowns */
+  select.form-control,
+  select.form-input {
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem !important;
   }
 }
 
