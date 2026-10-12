@@ -23,7 +23,7 @@ describe('OrderStateEngine', () => {
 
     test('debe retornar "Listo para remisionar" cuando hay al menos un producto surtido (sin facturados)', () => {
       const items = [
-        { estado_producto: 'Surtido' },
+        { estado_producto: 'Surtido', cantidadsurtida: 5 },
         { estado_producto: 'Con stock' },
         { estado_producto: 'Bajo pedido' }
       ];
@@ -98,7 +98,7 @@ describe('OrderStateEngine', () => {
     test('debe retornar "Listo para remisionar" cuando hay surtidos y facturados', () => {
       const items = [
         { estado_producto: 'Facturado' },
-        { estado_producto: 'Surtido' },
+        { estado_producto: 'Surtido', cantidadsurtida: 5 },
         { estado_producto: 'Con stock' }
       ];
       // Facturados se ignoran, queda al menos 1 'Surtido' → 'Listo para remisionar'
@@ -215,7 +215,7 @@ describe('OrderStateEngine', () => {
       expect(OrderStateEngine.calculateOrderState(itemsBase)).toBe('Combinado');
 
       const itemsConSurtido = [
-        { estado_producto: 'Surtido' },
+        { estado_producto: 'Surtido', cantidadsurtida: 5 },
         { estado_producto: 'Con stock' },
         { estado_producto: 'Bajo pedido' }
       ];

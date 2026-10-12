@@ -118,6 +118,10 @@ describe('Agentes Controller', () => {
     });
 
     test('Cliente NO debe poder acceder', async () => {
+      db.query.mockResolvedValueOnce({
+        rows: [{ clienteid: 1, activo: true, email: 'cliente@test.com', tenant_id: tenantId }]
+      });
+
       const clientToken = generateAccessToken({
         id: 1,
         rol: 'cliente',
@@ -129,6 +133,7 @@ describe('Agentes Controller', () => {
         .set('Authorization', `Bearer ${clientToken}`)
         .set('X-Tenant-ID', tenantId.toString());
 
+      process.stderr.write(JSON.stringify({ status: response.status, body: response.body }) + '\n');
       expect(response.status >= 403).toBe(true);
     });
   });
@@ -620,6 +625,10 @@ describe('Agentes Controller', () => {
     });
 
     test('Cliente NO debe poder acceder a endpoints de agente', async () => {
+      db.query.mockResolvedValueOnce({
+        rows: [{ clienteid: 1, activo: true, email: 'cliente@test.com', tenant_id: tenantId }]
+      });
+
       const clientToken = generateAccessToken({
         id: 1,
         rol: 'cliente',

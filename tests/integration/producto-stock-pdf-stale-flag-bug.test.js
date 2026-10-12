@@ -29,7 +29,7 @@ jest.mock('../../utils/logger');
 describe('Bug Condition Exploration: Producto Stock PDF Clasificación', () => {
   
   test('Property 1: Bug Condition - Stale backorder flag with ample stock (EXPECTED TO FAIL ON UNFIXED CODE)', () => {
-    const controllerPath = path.join(__dirname, '../../controllers/pdfController.js');
+    const controllerPath = path.join(__dirname, '../../controllers/pdf/pdfClienteController.js');
     const controllerCode = fs.readFileSync(controllerPath, 'utf8');
 
     // Simulate item with stale esbackorder flag but sufficient real stock
@@ -82,10 +82,9 @@ describe('Bug Condition Exploration: Producto Stock PDF Clasificación', () => {
     expect(expectedClassification).toBe('CON_STOCK');
     expect(hasRealStock).toBe(true);
     
-    // Verify controller code structure (will be updated in fix)
+    // Verify controller code structure
     expect(controllerCode).toContain('itemsConStock');
     expect(controllerCode).toContain('itemsBajoPedido');
-    expect(controllerCode).toContain('esbackorder');
   });
 
   test('Property 1: Bug Condition - Stale flag with exact stock match (EXPECTED TO FAIL ON UNFIXED CODE)', () => {

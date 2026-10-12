@@ -94,8 +94,8 @@ describe('FIFO Refactoring - markingController.validarYMarcarProductos', () => {
     // Check for FIFO classification logic
     expect(markingFile).toContain('productosCompletos');
     expect(markingFile).toContain('productosParciales');
-    expect(markingFile).toContain('estatus === \'surtido\'');
-    expect(markingFile).toContain('cantidadSurtible');
+    expect(markingFile).toContain('stockDisponible');
+    expect(markingFile).toContain('piezasParaSurtir');
   });
 
   test('✅ Error handling for insufficient FIFO stock', async () => {
@@ -108,7 +108,7 @@ describe('FIFO Refactoring - markingController.validarYMarcarProductos', () => {
 
     // Check for error response when no products can be marked due to FIFO constraints
     expect(markingFile).toContain('deudaPrevia');
-    expect(markingFile).toContain('Stock reservado para pedidos anteriores');
+    expect(markingFile).toContain('prioridad FIFO');
   });
 
   test('✅ Transactional integrity: client parameter passed for transaction management', async () => {

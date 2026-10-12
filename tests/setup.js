@@ -20,6 +20,8 @@ jest.mock('../db', () => {
 jest.mock('../config/redisClient', () => ({
   initRedisClient: jest.fn().mockResolvedValue(undefined),
   closeRedisConnection: jest.fn().mockResolvedValue(undefined),
+  isTokenBlacklisted: jest.fn().mockResolvedValue(false),
+  blacklistToken: jest.fn().mockResolvedValue(true),
   getRedisClient: jest.fn(() => ({
     get: jest.fn(),
     set: jest.fn(),

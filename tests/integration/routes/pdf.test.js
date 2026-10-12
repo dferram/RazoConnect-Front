@@ -4,7 +4,7 @@ const express = require('express');
 jest.mock('../../../db', () => ({ query: jest.fn() }));
 jest.mock('../../../controllers/pdfController', () => ({
   generarPDFPedido: jest.fn()
-}));
+}), { virtual: true });
 jest.mock('../../../utils/logger', () => ({ info: jest.fn(), error: jest.fn(), warn: jest.fn() }));
 jest.mock('redis', () => ({
   createClient: jest.fn(() => ({
