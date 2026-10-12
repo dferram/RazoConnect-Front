@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const ExcelJS = require('exceljs');
 const logger = require('../utils/logger');
 const db = require('../db');
@@ -308,7 +309,7 @@ async function exportarLoteCxC(req, res) {
  */
 async function getMetricasCobranza(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     try {
         // Usar helper de estados para verificar acceso
@@ -381,7 +382,7 @@ async function getMetricasCobranza(req, res) {
  */
 async function getClientesCredito(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
     const offset = (page - 1) * limit;
@@ -467,7 +468,7 @@ async function getClientesCredito(req, res) {
 // Esta funcionalidad se movió a admin-validar-pagos.html
 
 async function obtenerHistorialMovimientos(req, res) {
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const limit = parseInt(req.query.limit) || 100;
 
     // Usar helper de estados para verificar acceso
@@ -525,7 +526,7 @@ async function obtenerHistorialMovimientos(req, res) {
  */
 async function getSummaryAging(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     // Usar helper de estados para verificar acceso
     const estadosHelper = require('../utils/estadosHelper');
@@ -754,7 +755,7 @@ async function getSummaryAging(req, res) {
  * @route GET /api/admin/pagos-clientes/pendientes
  */
 async function getPagosClientesPendientes(req, res) {
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const adminId = req.user?.admin_responsable_id ?? req.user?.adminid;
 
     try {
@@ -812,7 +813,7 @@ async function gestionarPagoCliente(req, res) {
     const { pagoId } = req.params;
     const { accion, motivo } = req.body;
     const adminId = req.user?.admin_responsable_id ?? req.user?.adminid;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     if (!['aprobar', 'rechazar'].includes(accion)) {
         return res.status(400).json({
@@ -965,7 +966,7 @@ async function gestionarPagoCliente(req, res) {
  */
 async function getClienteCXCDetail(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const adminId = req.user?.admin_responsable_id ?? req.user?.id;
     const clienteId = parseInt(req.params.clienteId);
 
@@ -1021,7 +1022,7 @@ async function getClienteCXCDetail(req, res) {
  */
 async function getClienteCXCMovimientos(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const adminId = req.user?.admin_responsable_id ?? req.user?.id;
     const clienteId = parseInt(req.params.clienteId);
     const page = parseInt(req.query.page) || 1;
@@ -1098,7 +1099,7 @@ async function getClienteCXCMovimientos(req, res) {
 async function generarPDFCxC(req, res) {
     const PDFDocument = require('pdfkit');
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const userAdminId = req.user?.adminId || req.user?.userId;
     const { fechaInicio, fechaFin } = req.query;
 

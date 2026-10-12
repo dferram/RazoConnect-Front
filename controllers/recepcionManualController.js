@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * RECEPCIÓN MANUAL CONTROLLER
  * 
@@ -206,7 +207,7 @@ const recepcionarMercancia = async (req, res) => {
         motivo,
         usuarioId: req.user.id,
         esExcepcion: flagExcepcion,
-        tenantId: req.tenant?.tenant_id || 1,
+        tenantId: requireTenantId(req),
         userRole: req.user?.roles || [req.user?.rol || 'admin']
       }
     );

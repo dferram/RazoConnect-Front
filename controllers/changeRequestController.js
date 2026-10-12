@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require("../db");
 const logger = require('../utils/logger');
 const { aprobarSolicitudes } = require("../services/ChangeRequestService");
@@ -37,23 +38,23 @@ function ensureJsonObject(value) {
   }
 }
 
-async function inferSolicitanteTipoYId(usuarioSolicitanteId) {
+async function inferSolicitanteTipoYId(usuarioSolicitanteId, tenant_id) {
   const id = Number.parseInt(usuarioSolicitanteId, 10);
   if (!Number.isInteger(id) || id <= 0) {
     return { tipo: null, id: null };
   }
 
   const adminRes = await db.query(
-    "SELECT AdminID FROM Administradores WHERE AdminID = $1 LIMIT 1",
-    [id]
+    "SELECT AdminID FROM Administradores WHERE AdminID = $1 AND tenant_id = $2 LIMIT 1",
+    [id, tenant_id]
   );
   if (adminRes.rows && adminRes.rows.length > 0) {
     return { tipo: "admin", id };
   }
 
   const agenteRes = await db.query(
-    "SELECT AgenteID FROM AgentesDeVentas WHERE AgenteID = $1 LIMIT 1",
-    [id]
+    "SELECT AgenteID FROM AgentesDeVentas WHERE AgenteID = $1 AND tenant_id = $2 LIMIT 1",
+    [id, tenant_id]
   );
   if (agenteRes.rows && agenteRes.rows.length > 0) {
     return { tipo: "agente", id };
@@ -62,12 +63,12 @@ async function inferSolicitanteTipoYId(usuarioSolicitanteId) {
   return { tipo: null, id };
 }
 
-async function notificarSolicitudAprobada(solicitudRow) {
+async function notificarSolicitudAprobada(solicitudRow, tenant_id) {
   const entidad = (solicitudRow?.entidad || "").toString().trim();
   const usuarioSolicitanteId = solicitudRow?.usuario_solicitante_id;
   if (!usuarioSolicitanteId) return;
 
-  const { tipo, id } = await inferSolicitanteTipoYId(usuarioSolicitanteId);
+  const { tipo, id } = await inferSolicitanteTipoYId(usuarioSolicitanteId, tenant_id);
   if (!tipo || !id) return;
 
   const titulo = "Solicitud Aprobada";
@@ -93,7 +94,7 @@ async function notificarSolicitudAprobada(solicitudRow) {
 
 async function aprobarSolicitudCredito(solicitudId, adminId, tenant_id, client) {
   // ⚠️ CRITICAL: Obtener admin_id del cliente para asignar crédito correctamente
-  const estadosHelper = require('../../utils/estadosHelper');
+  const estadosHelper = require('../utils/estadosHelper');
 
   const { rows } = await client.query(
     `SELECT cliente_id, monto_solicitado
@@ -203,7 +204,7 @@ async function aprobarCambios(req, res) {
     // Procesar cambios regulares
     let resultado = { applied: [], skipped: [] };
     if (cambiosRegulares.length > 0) {
-      resultado = await aprobarSolicitudes(cambiosRegulares, adminId);
+      resultado = await aprobarSolicitudes(cambiosRegulares, adminId, tenant_id);
     }
 
     await client.query('COMMIT');
@@ -222,15 +223,15 @@ async function aprobarCambios(req, res) {
         const cambioResult = await db.query(
           `SELECT entidad, tipo_cambio, entidad_id, datos_nuevos, usuario_solicitante_id
            FROM control_cambios
-           WHERE id = $1`,
-          [cambioId]
+           WHERE id = $1 AND tenant_id = $2`,
+          [cambioId, tenant_id]
         );
 
         if (!cambioResult.rows.length) continue;
 
         const solicitud = cambioResult.rows[0];
         try {
-          await notificarSolicitudAprobada(solicitud);
+          await notificarSolicitudAprobada(solicitud, tenant_id);
         } catch (staffNotifyError) {
           logger.error('Error creando notificación interna de aprobación:', {
       error: staffNotifyError.message,
@@ -295,7 +296,8 @@ async function aprobarCambios(req, res) {
           `¡Tu pedido #${pedidoId} ha sido ${nuevoEstatus}!`,
           "El estatus de tu pedido ha cambiado. Revisa los detalles en tu cuenta.",
           {
-            link: `/mis-pedidos.html?id=${pedidoId}`,
+            tenantId: tenant_id,
+            url: `/mis-pedidos.html?id=${pedidoId}`,
             pedidoId,
             estatus: nuevoEstatus,
           }
@@ -341,6 +343,7 @@ async function aprobarCambios(req, res) {
 }
 
 async function rechazarCambios(req, res) {
+  const tenant_id = requireTenantId(req);
   const { ids } = req.body || {};
 
   if (!Array.isArray(ids) || ids.length === 0) {
@@ -369,6 +372,10 @@ async function rechazarCambios(req, res) {
     });
   }
 
+  const client = await db.pool.connect();
+
+  try {
+    await client.query("BEGIN");
   // Separar IDs por tipo
   const solicitudesCredito = [];
   const cambiosRegulares = [];
@@ -376,8 +383,8 @@ async function rechazarCambios(req, res) {
   for (const id of validIds) {
     // Verificar si es una solicitud de crédito
     const { rows } = await client.query(
-      'SELECT solicitud_id FROM solicitudes_credito WHERE solicitud_id = $1',
-      [id]
+      'SELECT solicitud_id FROM solicitudes_credito WHERE solicitud_id = $1 AND tenant_id = $2',
+      [id, tenant_id]
     );
 
     if (rows.length > 0) {
@@ -387,10 +394,7 @@ async function rechazarCambios(req, res) {
     }
   }
 
-  const client = await db.pool.connect();
 
-  try {
-    await client.query("BEGIN");
 
     let rechazados = 0;
 
@@ -400,8 +404,8 @@ async function rechazarCambios(req, res) {
         `UPDATE solicitudes_credito 
          SET estado = 'RECHAZADO',
              comentarios_admin = 'Rechazado por administrador #' || $1
-         WHERE solicitud_id = $2 AND estado = 'PENDIENTE'`,
-        [adminId, solicitudId]
+         WHERE solicitud_id = $2 AND estado = 'PENDIENTE' AND tenant_id = $3`,
+        [adminId, solicitudId, tenant_id]
       );
 
       if (rowCount > 0) {
@@ -433,9 +437,9 @@ async function rechazarCambios(req, res) {
       const { rows } = await client.query(
         `SELECT id, entidad, entidad_id, tipo_cambio, datos_anteriores, datos_nuevos, usuario_solicitante_id, estado, tenant_id
          FROM control_cambios
-         WHERE id = $1 AND estado = 'PENDIENTE'
+         WHERE id = $1 AND estado = 'PENDIENTE' AND tenant_id = $2
          FOR UPDATE`,
-        [cambioId]
+        [cambioId, tenant_id]
       );
 
       if (rows.length === 0) {

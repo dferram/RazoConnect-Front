@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require("../db");
 
 async function getSolicitanteInfo(usuarioId) {
@@ -537,7 +538,7 @@ async function wrapWithAudit({
       idRegistro || null,
       JSON.stringify(detallesJson),
       ip || null,
-      tenantId || 1
+      requireTenantId(tenantId)
     ];
 
     const dbClient = client || db;
@@ -580,7 +581,7 @@ async function wrapWithAudit({
             accionIntentada: tipoAccion
           }),
           ip || null,
-          tenantId || 1
+          requireTenantId(tenantId)
         ]
       );
     } catch (logError) {
@@ -604,7 +605,7 @@ async function wrapWithAuditFromReq(req, entidad, operacion, idRegistro, tipoAcc
     idRegistro,
     tipoAccion,
     ip: req.ip || req.connection?.remoteAddress || null,
-    tenantId: req.tenant?.tenant_id || 1,
+    tenantId: requireTenantId(req),
     client,
     datosNuevosManual
   });

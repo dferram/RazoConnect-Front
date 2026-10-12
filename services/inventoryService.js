@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const SmartStockService = require('./SmartStockService');
 const pool = require('../db');
 
@@ -141,7 +142,7 @@ async function registrarMovimiento(
       varianteId: id,
       userId,
       userRole: userRole || ['admin'],
-      tenantId: tenantId || 1
+      tenantId: requireTenantId(tenantId)
     });
   } catch (error) {
     console.error('[inventoryService] Error al obtener stock previo:', error);
@@ -155,7 +156,7 @@ async function registrarMovimiento(
       cantidad: delta,
       userId,
       userRole: userRole || ['admin'],
-      tenantId: tenantId || 1,
+      tenantId: requireTenantId(tenantId),
       motivo: motivoNormalizado,
       client // ✅ Usar misma transacción
     });

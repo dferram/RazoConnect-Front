@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * DASHBOARD FINANZAS CONTROLLER
  * 
@@ -22,7 +23,7 @@ const { getOrSetCache } = require('../config/redisClient');
  */
 const getFinanzasTotales = async (req, res) => {
   try {
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     // ⚠️ CRÍTICO: Usar admin_responsable_id si existe (rol subordinado), sino usar admin en curso
     const adminId = req.user?.admin_responsable_id ?? req.user.id;
@@ -175,7 +176,7 @@ const getFinanzasTotales = async (req, res) => {
  */
 const invalidarCacheFinanzas = async (req, res) => {
   try {
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
     const cacheKey = `finanzas_totales:tenant_${tenantId}`;
     
     const redisClient = require('../config/redisClient');

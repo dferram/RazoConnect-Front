@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * IMÁGENES PRODUCTO CONTROLLER
  * 
@@ -39,10 +40,9 @@ const eliminarImagenCloudinary = async (publicId) => {
     const result = await cloudinary.uploader.destroy(publicId);
     return result;
   } catch (error) {
-    logger.error('Error al eliminar imagen de Cloudinary: ${publicId}', {
+    logger.error('Error al eliminar imagen de Cloudinary', {
       error: error.message,
-      requestId: req.requestId,
-      tenantId: req.tenant?.tenant_id
+      publicId
     });
     throw error;
   }
@@ -94,7 +94,7 @@ const subirImagenProducto = async (req, res) => {
         [id, rutaImagen]
       );
     } else {
-      const tenant_id = req.tenant?.tenant_id || 1;
+      const tenant_id = requireTenantId(req);
       imagenResult = await db.query(
         `INSERT INTO producto_imagenes (productoid, url_imagen, orden, tenant_id)
          VALUES ($1, $2, 1, $3)
@@ -197,7 +197,7 @@ const subirImagenesProductoMultiple = async (req, res) => {
       const rutaImagen = file.path;
       nextOrden += 1;
 
-      const tenant_id = req.tenant?.tenant_id || 1;
+      const tenant_id = requireTenantId(req);
       const insertResult = await db.query(
         `INSERT INTO producto_imagenes (productoid, url_imagen, textoalternativo, orden, tenant_id)
          VALUES ($1, $2, NULL, $3, $4)
@@ -252,7 +252,7 @@ const subirImagenesProductoMultiple = async (req, res) => {
 const eliminarImagenProducto = async (req, res) => {
   const { id } = req.params;
   const imagenId = Number.parseInt(id, 10);
-  const tenant_id = req.tenant?.tenant_id || 1;
+  const tenant_id = requireTenantId(req);
 
   if (!Number.isInteger(imagenId) || imagenId <= 0) {
     return res.status(400).json({

@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../../utils/requestContext');
 const db = require('../../db');
 const logger = require('../../utils/logger');
 const { registrarCambio } = require('../../services/auditService');
@@ -8,7 +9,7 @@ const { registrarCambio } = require('../../services/auditService');
  */
 async function getPagosPendientes(req, res) {
   try {
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const adminId = req.user?.admin_responsable_id ?? req.user?.adminid ?? req.user?.id;
 
     const query = `
@@ -64,7 +65,7 @@ async function aprobarPago(req, res) {
   const client = await db.pool.connect();
   const { pagoId } = req.params;
   const adminId = req.user?.admin_responsable_id ?? req.user?.adminid ?? req.user?.id;
-  const tenant_id = req.tenant?.tenant_id || 1;
+  const tenant_id = requireTenantId(req);
 
   try {
     await client.query('BEGIN');
@@ -169,7 +170,7 @@ async function rechazarPago(req, res) {
   const { pagoId } = req.params;
   const { motivo } = req.body;
   const adminId = req.user?.admin_responsable_id ?? req.user?.adminid ?? req.user?.id;
-  const tenant_id = req.tenant?.tenant_id || 1;
+  const tenant_id = requireTenantId(req);
 
   try {
     await client.query('BEGIN');

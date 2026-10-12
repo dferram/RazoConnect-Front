@@ -192,6 +192,7 @@ const updatePedidoEstatus = async (req, res) => {
       {
         url: `/dashboard.html?tab=pedidos`,
         prioridad: 'normal',
+        tenantId: req.tenant.tenant_id,
         metadata: { pedidoId }
       }
     ).catch(notifError => {

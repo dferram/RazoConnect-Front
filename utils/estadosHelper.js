@@ -1,3 +1,4 @@
+const { requirePositiveId } = require('./requestContext');
 const db = require("../db");
 
 /**
@@ -108,7 +109,7 @@ async function getAdminesByEstado(estadoId, tenantId) {
  */
 function getAdminIdFromContext(user) {
   if (!user) {
-    return { adminId: 1, shouldFilter: true };
+    requirePositiveId(null, 'Administrador');
   }
 
   // Super Admin ve TODO
@@ -118,16 +119,16 @@ function getAdminIdFromContext(user) {
 
   // Admin ve su stock
   if (user.rol === 'admin') {
-    return { adminId: user.adminid, shouldFilter: true };
+    return { adminId: requirePositiveId(user.adminid ?? user.id ?? user.userId, 'Administrador'), shouldFilter: true };
   }
 
   // Staff (finanzas, inventarios, etc) ve admin asignado
   if (user.admin_responsable_id) {
-    return { adminId: user.admin_responsable_id, shouldFilter: true };
+    return { adminId: requirePositiveId(user.admin_responsable_id, 'Administrador'), shouldFilter: true };
   }
 
-  // Default: mostrar admin 1
-  return { adminId: 1, shouldFilter: true };
+  // Missing responsibility must never select another administrator's data.
+  requirePositiveId(null, 'Administrador responsable');
 }
 
 module.exports = {

@@ -1,3 +1,4 @@
+const { requireTenantId, requirePositiveId } = require('../utils/requestContext');
 const db = require("../db");
 
 const TIPOS_CAMBIO = ["INSERT", "UPDATE", "DELETE"];
@@ -98,6 +99,7 @@ async function solicitarCambio(
   datosNuevos,
   datosAnteriores = null
 ) {
+  const tenantId = requireTenantId(req);
   if (!TIPOS_CAMBIO.includes(tipoCambio)) {
     throw new Error("Tipo de cambio no permitido");
   }
@@ -123,9 +125,9 @@ async function solicitarCambio(
        FROM control_cambios
        WHERE entidad = $1
          AND entidad_id = $2
-         AND estado = 'PENDIENTE'
+         AND estado = 'PENDIENTE' AND tenant_id = $3
        LIMIT 1`,
-      [entidad, entidadIdParsed]
+      [entidad, entidadIdParsed, tenantId]
     );
 
     if (dupCheck.rows && dupCheck.rows.length > 0) {
@@ -145,9 +147,9 @@ async function solicitarCambio(
       tipo_cambio,
       datos_anteriores,
       datos_nuevos,
-      usuario_solicitante_id
+      usuario_solicitante_id, tenant_id
     )
-    VALUES ($1, $2, $3, $4, $5, $6)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)
     RETURNING id, estado, fecha_solicitud
   `;
 
@@ -158,6 +160,7 @@ async function solicitarCambio(
     datosAnteriores ? JSON.stringify(datosAnteriores) : null,
     JSON.stringify(datosNuevos || {}),
     usuarioId,
+    tenantId,
   ];
 
   const { rows } = await db.query(insertSql, values);
@@ -193,7 +196,9 @@ function ensureJsonObject(value) {
  * @param {number} adminId - ID del administrador resolutor
  * @returns {Promise<{applied: Array, skipped: Array}>}
  */
-async function aprobarSolicitudes(ids, adminId) {
+async function aprobarSolicitudes(ids, adminId, tenantContext) {
+  const tenantId = requireTenantId(tenantContext);
+  requirePositiveId(adminId, 'Administrador');
   if (!adminId) {
     throw new Error("Usuario resolutor no identificado");
   }
@@ -221,9 +226,9 @@ async function aprobarSolicitudes(ids, adminId) {
 
       const { rows } = await client.query(
         `SELECT * FROM control_cambios
-         WHERE id = $1 AND estado = 'PENDIENTE'
+         WHERE id = $1 AND estado = 'PENDIENTE' AND tenant_id = $2
          FOR UPDATE`,
-        [cambioId]
+        [cambioId, tenantId]
       );
 
       if (rows.length === 0) {
@@ -245,9 +250,15 @@ async function aprobarSolicitudes(ids, adminId) {
       const tipoCambio = cambio.tipo_cambio;
       const entidadId = cambio.entidad_id;
       const nuevos = ensureJsonObject(cambio.datos_nuevos);
+      delete nuevos.tenant_id;
+      delete nuevos[pk];
+      delete nuevos[pk.toLowerCase()];
       const fieldMap = FIELD_MAPPINGS[entidadKey] || {};
 
       if (entidadKey === "proveedor_reglas_empaque") {
+        const supplierId = Number(nuevos.proveedorid ?? nuevos.ProveedorID ?? nuevos.proveedorId);
+        const supplier = await client.query('SELECT proveedorid FROM proveedores WHERE proveedorid = $1 AND tenant_id = $2 FOR UPDATE', [supplierId, tenantId]);
+        if (!supplier.rows.length) throw new Error('Proveedor no pertenece al tenant');
         const proveedorId = Number.parseInt(
           nuevos.proveedorid ?? nuevos.ProveedorID ?? nuevos.proveedorId,
           10
@@ -310,8 +321,8 @@ async function aprobarSolicitudes(ids, adminId) {
                entidad_id = COALESCE(entidad_id, $1),
                fecha_resolucion = NOW(),
                usuario_resolutor_id = $2
-           WHERE id = $3`,
-          [reglaid, adminId, cambioId]
+           WHERE id = $3 AND tenant_id = $4`,
+          [reglaid, adminId, cambioId, tenantId]
         );
 
         applied.push({
@@ -326,6 +337,10 @@ async function aprobarSolicitudes(ids, adminId) {
       }
 
       const existingColumns = await getExistingTableColumns(client, table);
+      if (!existingColumns.has('tenant_id')) {
+        throw new Error(`La entidad ${entidadKey} no tiene aislamiento por tenant`);
+      }
+      if (tipoCambio === 'INSERT') nuevos.tenant_id = tenantId;
 
       if (tipoCambio === "INSERT") {
         const rawColumns = Object.keys(nuevos || {});
@@ -369,8 +384,8 @@ async function aprobarSolicitudes(ids, adminId) {
                entidad_id = COALESCE(entidad_id, $1),
                fecha_resolucion = NOW(),
                usuario_resolutor_id = $2
-           WHERE id = $3`,
-          [newPkValue || null, adminId, cambioId]
+           WHERE id = $3 AND tenant_id = $4`,
+          [newPkValue || null, adminId, cambioId, tenantId]
         );
 
         applied.push({
@@ -414,11 +429,11 @@ async function aprobarSolicitudes(ids, adminId) {
           .map((c, idx) => `"${c}" = $${idx + 1}`)
           .join(", ");
 
-        values.push(entidadId);
+        values.push(entidadId, tenantId);
 
         const updateSql = `UPDATE ${table} SET ${setClauses} WHERE ${pk} = $${
           columns.length + 1
-        }`;
+        } AND tenant_id = $${columns.length + 2}`;
 
         await client.query(updateSql, values);
 
@@ -427,8 +442,8 @@ async function aprobarSolicitudes(ids, adminId) {
            SET estado = 'APROBADO',
                fecha_resolucion = NOW(),
                usuario_resolutor_id = $1
-           WHERE id = $2`,
-          [adminId, cambioId]
+           WHERE id = $2 AND tenant_id = $3`,
+          [adminId, cambioId, tenantId]
         );
 
         applied.push({
@@ -445,16 +460,16 @@ async function aprobarSolicitudes(ids, adminId) {
           );
         }
 
-        const deleteSql = `DELETE FROM ${table} WHERE ${pk} = $1`;
-        await client.query(deleteSql, [entidadId]);
+        const deleteSql = `DELETE FROM ${table} WHERE ${pk} = $1 AND tenant_id = $2`;
+        await client.query(deleteSql, [entidadId, tenantId]);
 
         await client.query(
           `UPDATE control_cambios
            SET estado = 'APROBADO',
                fecha_resolucion = NOW(),
                usuario_resolutor_id = $1
-           WHERE id = $2`,
-          [adminId, cambioId]
+           WHERE id = $2 AND tenant_id = $3`,
+          [adminId, cambioId, tenantId]
         );
 
         applied.push({

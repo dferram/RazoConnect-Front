@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require('../db');
 const logger = require('../utils/logger');
 const PDFDocument = require('pdfkit');
@@ -13,7 +14,7 @@ const fs = require('fs');
 async function getEstadoCuentaMensual(req, res) {
     const { clienteId } = req.params;
     const { mes, anio } = req.query;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const adminId = req.user?.admin_responsable_id ?? req.user?.adminid;
 
     if (!clienteId) {
@@ -219,7 +220,7 @@ async function getEstadoCuentaMensual(req, res) {
 async function getEstadoCuentaCliente(req, res) {
     const clienteId = req.user?.clienteid;
     const { mes, anio } = req.query;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     if (!clienteId) {
         return res.status(401).json({
@@ -392,7 +393,7 @@ async function getEstadoCuentaCliente(req, res) {
 async function generarPDFEstadoCuenta(req, res) {
     const { clienteId } = req.params;
     const { mes, anio } = req.query;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     const fechaConsulta = mes && anio 
         ? new Date(parseInt(anio), parseInt(mes) - 1, 1)
@@ -601,7 +602,7 @@ async function generarPDFEstadoCuenta(req, res) {
 async function generarPDFEstadoCuentaCliente(req, res) {
     const clienteId = req.user?.clienteid;
     const { mes, anio } = req.query;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     if (!clienteId) {
         return res.status(401).json({
@@ -787,7 +788,7 @@ async function generarPDFEstadoCuentaCliente(req, res) {
 async function descargarPDFEstadoCuentaAdmin(req, res) {
     const { clienteId } = req.params;
     const { mes, anio } = req.query;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const adminId = req.user?.admin_responsable_id ?? req.user?.adminid;
 
     if (!clienteId || !mes || !anio) {

@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require("../db");
 const logger = require('../utils/logger');
 const { isValidEmail } = require("../utils/validator");
@@ -491,7 +492,7 @@ const obtenerPedidosDelAgente = async (req, res) => {
 const obtenerPedidoDetalleAgente = async (req, res) => {
   try {
     const agenteId = resolveAuthenticatedAgenteId(req.user);
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     if (!agenteId) {
       return res.status(403).json({

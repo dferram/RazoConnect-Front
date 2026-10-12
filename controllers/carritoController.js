@@ -1142,6 +1142,18 @@ const cambiarVarianteItemCarrito = async (req, res) => {
     );
 
     const itemActualizado = updateResult.rows[0];
+    const cantidadFinal = parseInt(itemActualizado.cantidad_paquetes, 10);
+    const multiploBackorder = await obtenerMultiploBackorderDesdeReglaEmpaque({
+      proveedorId: variante.proveedorid_default,
+      tipoProductoId: variante.tipoproductoid,
+    });
+    const split = calcularSplitBackorder({
+      cantidadSolicitada: cantidadFinal,
+      stockPiezas: stockFisico,
+      piezasPorPaquete: piezasPorTamano,
+      multiploBackorder,
+    });
+
 
     const precioPaquete =
       precioUnitario !== null && piezasPorTamano

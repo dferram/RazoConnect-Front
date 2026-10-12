@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * REGLAS DE EMPAQUE CONTROLLER
  * 
@@ -59,8 +60,7 @@ async function notifySuperAdmins(client, payload) {
   } catch (error) {
     logger.error('Error al notificar super admins:', {
       error: error.message,
-      requestId: req.requestId,
-      tenantId: req.tenant?.tenant_id
+      tenantId: payload.tenantId
     });
   }
 }
@@ -718,7 +718,7 @@ const saveReglaEmpaque = async (req, res) => {
     );
     const adminNombre = adminNombreResult.rows[0]?.nombre || "Usuario";
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const cambioRes = await client.query(
       `INSERT INTO control_cambios (
          entidad,

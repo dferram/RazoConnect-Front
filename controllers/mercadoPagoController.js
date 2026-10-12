@@ -1,16 +1,12 @@
-const mercadopago = require("mercadopago");
+const { MercadoPagoConfig, Payment } = require("mercadopago");
 const logger = require('../utils/logger');
 const db = require("../db");
 
 const MP_ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN;
 
-// Solo configurar Mercado Pago si el token está disponible
-// Esto permite que el módulo se cargue en tests sin el token
-if (MP_ACCESS_TOKEN) {
-  mercadopago.configure({
-    access_token: MP_ACCESS_TOKEN,
-  });
-}
+const paymentClient = MP_ACCESS_TOKEN
+  ? new Payment(new MercadoPagoConfig({ accessToken: MP_ACCESS_TOKEN, options: { timeout: 10000 } }))
+  : null;
 
 const parseCurrency = (value) => {
   const parsed = Number.parseFloat(value);
@@ -50,7 +46,12 @@ const procesarPagoTarjeta = async (req, res) => {
     metadata = {},
   } = req.body || {};
 
-  const clienteIdMeta = metadata?.cliente_id ?? clienteIdBody ?? req.user?.userId;
+  const tenant_id = req.tenant?.tenant_id;
+  const clienteIdMeta = req.user?.clienteId ?? req.user?.userId ?? req.user?.id;
+  if (!tenant_id || !clienteIdMeta) return buildErrorResponse(res, 403, "Contexto de cliente inválido");
+  if (clienteIdBody && Number(clienteIdBody) !== Number(clienteIdMeta)) {
+    return buildErrorResponse(res, 403, "Cliente no autorizado");
+  }
   const creditoIdMeta = metadata?.credito_id ?? creditoIdBody ?? null;
 
   if (!token) {
@@ -93,7 +94,7 @@ const procesarPagoTarjeta = async (req, res) => {
   let transactionStarted = false;
 
   try {
-    const pago = await mercadopago.payment.create(paymentPayload);
+    const pago = await paymentClient.create({ body: paymentPayload });
     const paymentData = pago?.body || pago;
 
     if (!paymentData || !paymentData.status) {
@@ -115,7 +116,7 @@ const procesarPagoTarjeta = async (req, res) => {
     transactionStarted = true;
 
     // ⚠️ CRITICAL: Obtener admin_id del cliente para validar acceso
-    const estadosHelper = require('../../utils/estadosHelper');
+    const estadosHelper = require('../utils/estadosHelper');
     const adminClienteId = await estadosHelper.getAdminByClienteEstado(clienteIdMeta, tenant_id);
     const adminIdValidate = adminClienteId || 1;
 

@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * BACKORDER CONTROLLER
  * 
@@ -19,7 +20,7 @@ const logger = require('../utils/logger');
 const confirmarOrdenBackorder = async (req, res) => {
   try {
     const ordenCompraId = parseInt(req.params.id);
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     // Verificar que la orden existe y está pendiente
     const ordenResult = await db.query(
@@ -70,7 +71,7 @@ const confirmarOrdenBackorder = async (req, res) => {
         url: '/dashboard.html?tab=pedidos',
         prioridad: 'normal',
         metadata: { ordenCompraId },
-      });
+      }, tenant_id);
     }
 
     res.json({
@@ -139,8 +140,8 @@ const cancelarOrdenBackorder = async (req, res) => {
        INNER JOIN detallesdelpedido dp ON p.pedidoid = dp.pedidoid
        INNER JOIN detallesordencompra doc ON dp.varianteid = doc.varianteid
        WHERE doc.ordencompraid = $1
-       AND p.estatus = 'Backorder'`,
-      [ordenCompraId]
+       AND p.estatus = 'Backorder' AND p.tenant_id = $2`,
+      [ordenCompraId, tenant_id]
     );
 
     // Notificar a cada cliente
@@ -149,7 +150,8 @@ const cancelarOrdenBackorder = async (req, res) => {
       await notificacionesController.notificarBackorderCancelado(
         ordenCompraId,
         cliente.clienteid,
-        motivo
+        motivo,
+        tenant_id
       );
     }
 

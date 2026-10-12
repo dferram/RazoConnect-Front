@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require('../db');
 const logger = require('../utils/logger');
 
@@ -58,7 +59,7 @@ const obtenerEstados = async (req, res) => {
 const obtenerDirecciones = async (req, res) => {
   try {
     const clienteId = req.user.userId;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
 
     const query = `
       SELECT 
@@ -113,7 +114,7 @@ const obtenerDirecciones = async (req, res) => {
 const crearDireccion = async (req, res) => {
   try {
     const clienteId = req.user.userId;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     const {
       Etiqueta,
       Receptor,
@@ -227,7 +228,7 @@ const crearDireccion = async (req, res) => {
 const actualizarDireccion = async (req, res) => {
   try {
     const clienteId = req.user.userId;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     const direccionId = parseInt(req.params.id, 10);
     
     const {

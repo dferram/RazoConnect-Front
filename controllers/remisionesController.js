@@ -1,4 +1,4 @@
-const pool = require('../db');
+const { pool } = require('../db');
 const logger = require('../utils/logger');
 const kardexService = require('../services/kardexService');
 const { calcularTotalSurtido } = require('../utils/calcularTotalSurtido');
@@ -53,7 +53,7 @@ exports.generarRemision = async (req, res) => {
               p.fecha_entrega_real, p.tenant_id, p.estatus_deuda, p.dias_atraso, p.tiene_remisiones, 
               p.completamente_surtido, p.monto_surtido, p.monto_backorder, p.es_prioritario, p.es_historico, 
               p.fecha_confirmacion, p.observaciones_finanzas, p.rechazado_por_finanzas, p.fecha_rechazo_finanzas,
-              c.nombre AS cliente_nombre, c.apellido AS cliente_apellido
+              c.nombre AS cliente_nombre, c.apellido AS cliente_apellido, c.email AS cliente_email
        FROM pedidos p
        INNER JOIN clientes c ON p.clienteid = c.clienteid
        WHERE p.pedidoid = $1 AND p.tenant_id = $2`,
@@ -369,7 +369,7 @@ exports.generarRemision = async (req, res) => {
         stockPrevio,
         nuevoStock,
         remisionId: remision.remision_id,
-        pedidoId
+        pedidoId: pedido_id
       });
 
       // 8. Actualizar cantidad surtida en detallesdelpedido
@@ -619,11 +619,11 @@ exports.generarRemision = async (req, res) => {
     });
 
     // 12. NUEVO: Enviar email de notificación para pedidos de contado (async, no bloquea respuesta)
-    if (!pedido.es_credito && emitir_inmediatamente && clienteEmail) {
+    if (!pedido.es_credito && emitir_inmediatamente && pedido.cliente_email) {
       const { sendTemplatedEmail } = require('../services/emailService');
       const frontendUrl = process.env.FRONTEND_BASE_URL || 'http://localhost:3000';
       
-      sendTemplatedEmail(clienteEmail, '¡Tu pedido está listo para pago!', {
+      sendTemplatedEmail(pedido.cliente_email, '¡Tu pedido está listo para pago!', {
         title: '¡Buenas noticias!',
         name: pedido.cliente_nombre || 'Cliente',
         message: `Tu pedido #${pedido_id} ya fue surtido por nuestro equipo de almacén. Ahora puedes proceder al pago por el monto final de $${totalRemision.toFixed(2)}.`,

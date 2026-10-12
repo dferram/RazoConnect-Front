@@ -731,7 +731,7 @@ const confirmarPedido = async (req, res) => {
 
     const pedidoResult = await client.query(
       "SELECT PedidoID, Estatus FROM pedidos WHERE PedidoID = $1 AND tenant_id = $2 FOR UPDATE",
-      [pedidoId, tenant_id, null, adminClienteId]
+      [pedidoId, tenant_id]
     );
 
     if (!pedidoResult.rows.length) {

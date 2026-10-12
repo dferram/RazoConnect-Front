@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require("../db");
 const logger = require('../utils/logger');
 const inventoryService = require("../services/inventoryService");
@@ -30,7 +31,7 @@ const crearSesion = async (req, res) => {
     }
 
     const usuarioCreadorId = req.user?.id ?? null;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     if (!tenant_id) {
       console.warn('⚠️ Missing TenantID context in crearSesion');
@@ -134,7 +135,7 @@ const listarSesiones = async (req, res) => {
     
     const estatus = estatusMap[estatusRaw] || 'ABIERTA';
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     const userId = req.user?.id || req.user?.userId;
     const userRoles = req.user?.roles || [];
     
@@ -227,7 +228,7 @@ const buscarProductos = async (req, res) => {
 
     const q = `%${qRaw}%`;
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     const result = await db.query(
       `SELECT
@@ -287,7 +288,7 @@ const getVariantePorSku = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     const result = await db.query(
       `SELECT pv.varianteid, pv.sku, pr.nombreproducto
@@ -393,7 +394,7 @@ const registrarConteo = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     await client.query("BEGIN");
 
@@ -665,7 +666,7 @@ const getDashboardSesion = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     const userId = req.user?.id || req.user?.userId;
     const userRoles = req.user?.roles || [];
     
@@ -824,7 +825,7 @@ const aplicarSesion = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     await client.query("BEGIN");
 
@@ -1070,7 +1071,7 @@ const aplicarSesion = async (req, res) => {
  */
 const diagnosticoSesiones = async (req, res) => {
   try {
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     // Buscar sesiones ABIERTA con ítems APLICADOS (inconsistencia crítica)
     const sesionesHuerfanas = await db.query(
@@ -1173,7 +1174,7 @@ const getSesionDetalle = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     const userId = req.user?.id || req.user?.userId;
     const userRoles = req.user?.roles || [];
     
@@ -1278,7 +1279,7 @@ const asignarAgenteASesion = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
 
     // Verificar que el agente existe y está activo
     const agenteCheck = await db.query(
@@ -1397,7 +1398,7 @@ const finalizarSesion = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     await client.query("BEGIN");
 

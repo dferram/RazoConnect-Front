@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * AJUSTES ALMACÉN CONTROLLER
  * 
@@ -17,7 +18,7 @@ const logger = require('../utils/logger');
  */
 async function getEntradasErroneas(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const { fechaInicio, fechaFin, proveedorId } = req.query;
     
     try {
@@ -107,7 +108,7 @@ async function getEntradasErroneas(req, res) {
  */
 async function getDetallesEntrada(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const ordenCompraId = parseInt(req.params.id, 10);
     
     try {
@@ -168,7 +169,7 @@ async function getDetallesEntrada(req, res) {
  */
 async function reconciliarEntrada(req, res) {
     const client = await db.pool.connect();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const userId = req.user?.id || req.user?.adminId;
     const { ordenCompraId, cxpId, ajustes, notas } = req.body;
     

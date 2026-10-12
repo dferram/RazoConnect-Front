@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * COMPRAS PENDIENTES CONTROLLER
  * 
@@ -21,7 +22,7 @@ const getComprasPendientes = async (req, res) => {
   try {
     const userRole = req.user.rol;
     const userId = req.user.id;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     let whereConditions = ["oc.estatus IN ('Pendiente', 'Parcial')", "oc.tenant_id = $1"];
     let queryParams = [tenant_id];
@@ -90,7 +91,7 @@ const getComprasPendientes = async (req, res) => {
 const getCompraDetalleCiego = async (req, res) => {
   try {
     const ordenCompraId = Number.parseInt(req.params.id, 10);
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     if (!Number.isInteger(ordenCompraId) || ordenCompraId <= 0) {
       return res.status(400).json({

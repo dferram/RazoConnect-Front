@@ -151,7 +151,8 @@ const registroCliente = async (req, res) => {
         nuevoCliente.clienteid,
         "general",
         "¡Bienvenido a RazoConnect!",
-        "Gracias por unirte. Tu cuenta ha sido creada exitosamente."
+        "Gracias por unirte. Tu cuenta ha sido creada exitosamente.",
+        { tenantId: tenant_id }
       );
     } catch (notificacionError) {
       logger.error('No se pudo crear la notificación de bienvenida:', {

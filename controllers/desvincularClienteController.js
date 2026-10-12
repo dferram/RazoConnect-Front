@@ -12,6 +12,7 @@
 const db = require('../db');
 const logger = require('../utils/logger');
 const auditService = require('../services/auditService');
+const { solicitarCambio } = require('../services/ChangeRequestService');
 
 /**
  * Desvincular un cliente de su agente asignado
@@ -92,9 +93,6 @@ const desvincularClienteDeAgente = async (req, res) => {
     }
 
     // Si no tiene permisos directos, requiere aprobación
-    // Nota: solicitarCambio es una función del sistema de control de cambios
-    // que debe estar disponible en el contexto global o importada
-    const solicitarCambio = require('../utils/controlCambios').solicitarCambio;
     
     const resultado = await solicitarCambio(
       req,

@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../../utils/requestContext');
 const db = require("../../db");
 const logger = require('../../utils/logger');
 
@@ -47,7 +48,7 @@ async function obtenerNotificacionesCliente(req, res) {
 async function obtenerConteoNotificacionesNoLeidas(req, res) {
   try {
     const clienteId = req.user.userId;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     const result = await db.query(
       "SELECT COUNT(*) as total FROM notificaciones WHERE clienteid = $1 AND leida = false AND tenant_id = $2",

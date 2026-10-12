@@ -708,6 +708,7 @@ const obtenerProductos = async (req, res) => {
     }
 
     const productos = productRows.map((row) => {
+      const productId = row.productoid;
       const totalVariantes =
         row.total_variantes !== null ? parseInt(row.total_variantes, 10) : 0;
       const variantesConStock =
@@ -781,7 +782,6 @@ const obtenerProductos = async (req, res) => {
         };
       }
 
-      const productId = row.productoid;
       const variantPrices = variantPriceMap.get(productId) || [];
       const tamanoValores = tamanosMap.get(productId) || [];
 

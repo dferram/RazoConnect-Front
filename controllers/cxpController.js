@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const ExcelJS = require('exceljs');
 const logger = require('../utils/logger');
 const { pool } = require('../db');
@@ -23,7 +24,7 @@ async function exportarLoteCxP(req, res) {
             await client.query('BEGIN');
         }
 
-        const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+        const tenant_id = requireTenantId(req);
         
         // Construir query dinámico con filtros
         let whereConditions = ["cxp.estatus NOT IN ('CANCELADO')"];
@@ -251,7 +252,7 @@ async function getCxPKPIs(req, res) {
     const userRole = req.user.rol;
     const userId = req.user.id;
     const { adminId } = req.query;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     try {
         let whereConditions = ["estatus NOT IN ('CANCELADO')"];
@@ -340,7 +341,7 @@ async function getCuentasPorPagar(req, res) {
     const { search, estatus, fechaInicio, fechaFin, adminId } = req.query;
     const userRole = req.user.rol;
     const userId = req.user.id;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     try {
         let whereConditions = ['cxp.estatus NOT IN (\'CANCELADO\')'];
@@ -467,7 +468,7 @@ async function getCuentasPorPagar(req, res) {
 async function getCxPDetalle(req, res) {
     const client = await pool.connect();
     const { id } = req.params;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     try {
         // Obtener cuenta por pagar
@@ -535,7 +536,7 @@ async function registrarPago(req, res) {
     const { id } = req.params;
     const { monto, metodoPago, referencia, notas } = req.body;
     const usuarioId = req.user.id;
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     
     try {
         await client.query('BEGIN');
@@ -685,7 +686,7 @@ async function registrarPago(req, res) {
 async function generarPDFCxP(req, res) {
     const PDFDocument = require('pdfkit');
     const client = await pool.connect();
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(req);
     const { fechaInicio, fechaFin, estatus, adminId } = req.query;
     const userRole = req.user.rol;
     const userId = req.user.id;

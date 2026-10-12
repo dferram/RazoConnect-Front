@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require('../db');
 const logger = require('../utils/logger');
 const estadosHelper = require('../utils/estadosHelper');
@@ -12,7 +13,7 @@ async function getCxcSummaryWithAging(req, res) {
     const offset = (page - 1) * limit;
 
     const userAdminId = req.user?.adminId || req.user?.userId;
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     const client = await db.pool.connect();
 
@@ -168,7 +169,7 @@ async function getCxcSummaryWithAging(req, res) {
 async function getEstadoCuentaCliente(req, res) {
     const { clienteId } = req.params;
     const userAdminId = req.user?.adminId || req.user?.userId;
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     if (!clienteId) {
         return res.status(400).json({
@@ -316,7 +317,7 @@ async function registrarPagoManual(req, res) {
     const adminId = req.user?.admin_responsable_id ?? req.user?.adminid;
     const adminNombre = req.user?.nombre || 'Admin';
     const adminRol = req.user?.rol || 'admin';
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     // Validaciones
     if (!creditoId || !monto || !metodoPago) {

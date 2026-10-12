@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * DASHBOARD COMPRAS CONTROLLER
  * 
@@ -23,7 +24,7 @@ const { getOrSetCache } = require('../config/redisClient');
 const getComprasTotales = async (req, res) => {
   try {
     const userId = req.user.id;
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     // Authorization is already handled by authorizeRole middleware at route level
     // No need for redundant checks here
@@ -206,7 +207,7 @@ const getComprasTotales = async (req, res) => {
  */
 const invalidarCacheCompras = async (req, res) => {
   try {
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
     const cacheKey = `compras_totales:tenant_${tenantId}`;
     
     const redisClient = require('../config/redisClient');

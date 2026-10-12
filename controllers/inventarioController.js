@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const ExcelJS = require('exceljs');
 const logger = require('../utils/logger');
 const db = require('../db');
@@ -9,7 +10,7 @@ const SmartStockService = require('../services/SmartStockService');
  */
 async function exportarEntradasAlmacen(req, res) {
     const client = await db.getClient();
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     try {
         await client.query('BEGIN');
@@ -134,7 +135,7 @@ async function getOrdenesPendientes(req, res) {
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
     const offset = (page - 1) * limit;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     const client = await db.getClient();
 
@@ -707,7 +708,7 @@ async function actualizarEstatusSesion(req, res) {
  */
 async function obtenerInventarioParaPDF(req, res) {
     try {
-        const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+        const tenant_id = requireTenantId(req);
         const userId = req.user?.id || req.user?.userId;
         const userRoles = req.user?.roles || [];
 

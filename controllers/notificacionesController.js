@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require("../db");
 const logger = require('../utils/logger');
 
@@ -8,7 +9,7 @@ const logger = require('../utils/logger');
 const obtenerNotificaciones = async (req, res) => {
   try {
     const clienteId = req.user.userId;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const { leidas, tipo, limit = 50, offset = 0 } = req.query;
 
     let query = `
@@ -319,7 +320,7 @@ const marcarComoLeida = async (req, res) => {
   try {
     const clienteId = req.user.userId;
     const notificacionId = parseInt(req.params.id);
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     const result = await db.query(
       `UPDATE notificaciones
@@ -361,7 +362,7 @@ const marcarComoLeida = async (req, res) => {
 const marcarTodasLeidas = async (req, res) => {
   try {
     const clienteId = req.user.userId;
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     const result = await db.query(
       `UPDATE notificaciones
@@ -399,7 +400,7 @@ const eliminarNotificacion = async (req, res) => {
   try {
     const clienteId = req.user.userId;
     const notificacionId = parseInt(req.params.id);
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     const result = await db.query(
       `DELETE FROM notificaciones
@@ -437,7 +438,7 @@ const eliminarNotificacion = async (req, res) => {
  * @param {number} clienteId - ID del cliente
  * @param {object} notificacion - Datos de la notificación
  */
-const crearNotificacion = async (clienteId, notificacion) => {
+const crearNotificacion = async (clienteId, notificacion, tenantId) => {
   const {
     tipo,
     titulo,
@@ -448,7 +449,7 @@ const crearNotificacion = async (clienteId, notificacion) => {
   } = notificacion;
 
   try {
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenantId || 1;
+    const tenant_id = requireTenantId(tenantId);
     const result = await db.query(
       `INSERT INTO notificaciones 
        (clienteid, tipo, titulo, mensaje, url, prioridad, metadata, tenant_id)
@@ -461,8 +462,7 @@ const crearNotificacion = async (clienteId, notificacion) => {
   } catch (error) {
     logger.error('Error al crear notificación:', {
       error: error.message,
-      requestId: req.requestId,
-      tenantId: req.tenant?.tenant_id
+      tenantId
     });
     throw error;
   }
@@ -471,7 +471,7 @@ const crearNotificacion = async (clienteId, notificacion) => {
 /**
  * Crear notificación de cambio de estado de pedido
  */
-const notificarCambioEstadoPedido = async (pedidoId, nuevoEstado, clienteId) => {
+const notificarCambioEstadoPedido = async (pedidoId, nuevoEstado, clienteId, tenantId) => {
   const mensajes = {
     Pendiente: {
       titulo: "Pedido Recibido",
@@ -513,13 +513,13 @@ const notificarCambioEstadoPedido = async (pedidoId, nuevoEstado, clienteId) => 
     url: `/dashboard.html?tab=pedidos&pedido=${pedidoId}`,
     prioridad: nuevoEstado === 'Cancelado' ? 'alta' : 'normal',
     metadata: { pedidoId, estado: nuevoEstado },
-  });
+  }, tenantId);
 };
 
 /**
  * Crear notificación de backorder cancelado
  */
-const notificarBackorderCancelado = async (ordenCompraId, clienteId, motivo) => {
+const notificarBackorderCancelado = async (ordenCompraId, clienteId, motivo, tenantId) => {
   return await crearNotificacion(clienteId, {
     tipo: 'backorder',
     titulo: "⚠️ Orden de Backorder Cancelada",
@@ -527,13 +527,13 @@ const notificarBackorderCancelado = async (ordenCompraId, clienteId, motivo) => 
     url: `/dashboard.html?tab=pedidos`,
     prioridad: 'alta',
     metadata: { ordenCompraId, motivo },
-  });
+  }, tenantId);
 };
 
 /**
  * Crear notificación de nueva oferta
  */
-const notificarNuevaOferta = async (clienteId, productoNombre, descuento) => {
+const notificarNuevaOferta = async (clienteId, productoNombre, descuento, tenantId) => {
   return await crearNotificacion(clienteId, {
     tipo: 'oferta',
     titulo: `🔥 ¡Nueva Oferta! ${descuento}% OFF`,
@@ -541,13 +541,13 @@ const notificarNuevaOferta = async (clienteId, productoNombre, descuento) => {
     url: '/catalogo.html',
     prioridad: 'normal',
     metadata: { productoNombre, descuento },
-  });
+  }, tenantId);
 };
 
 /**
  * Crear notificación de temporada cercana
  */
-const notificarTemporadaCercana = async (clienteId, temporada, diasRestantes) => {
+const notificarTemporadaCercana = async (clienteId, temporada, diasRestantes, tenantId) => {
   return await crearNotificacion(clienteId, {
     tipo: 'temporada',
     titulo: `🎉 ${temporada} se acerca`,
@@ -555,7 +555,7 @@ const notificarTemporadaCercana = async (clienteId, temporada, diasRestantes) =>
     url: '/catalogo.html',
     prioridad: 'normal',
     metadata: { temporada, diasRestantes },
-  });
+  }, tenantId);
 };
 
 module.exports = {

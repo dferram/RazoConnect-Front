@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const ExcelJS = require('exceljs');
 const logger = require('../utils/logger');
 const db = require('../db');
@@ -11,7 +12,7 @@ const fs = require('fs').promises;
  */
 async function exportarCxCDetallado(req, res) {
     const userAdminId = req.user?.adminId || req.user?.userId;
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
     const client = await db.pool.connect();
 
     try {
@@ -327,7 +328,7 @@ async function exportarCxCDetallado(req, res) {
  */
 async function obtenerClientesConCredito(req, res) {
     const userAdminId = req.user?.adminId || req.user?.userId;
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     try {
         const { rows } = await db.query(`

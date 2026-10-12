@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require("../db");
 
 /**
@@ -16,6 +17,7 @@ async function crearNotificacion(
   mensaje,
   options = {}
 ) {
+  const tenantId = requireTenantId(options.tenantId);
   if (!clienteId || !tipo || !titulo || !mensaje) {
     throw new Error("Datos insuficientes para crear la notificación");
   }
@@ -32,10 +34,11 @@ async function crearNotificacion(
   try {
     const result = await db.query(
       `INSERT INTO notificaciones
-        (clienteid, tipo, titulo, mensaje, url, prioridad, metadata)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
+        (clienteid, tipo, titulo, mensaje, url, prioridad, metadata, tenant_id)
+       SELECT $1, $2, $3, $4, $5, $6, $7, $8
+       WHERE EXISTS (SELECT 1 FROM clientes WHERE clienteid = $1 AND tenant_id = $8)
        RETURNING *`,
-      [clienteId, tipoNormalizado, titulo, mensaje, url, prioridad, metadata]
+      [clienteId, tipoNormalizado, titulo, mensaje, url, prioridad, metadata, tenantId]
     );
 
     return result.rows[0];

@@ -2976,7 +2976,7 @@ const togglePrioridad = async (req, res) => {
           logger.error('Error en reallocación de stock', {
             error: error.message,
             pedidoId,
-            varianteId
+            varianteIds
           });
         }
       });

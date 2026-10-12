@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * VARIANTES ADMIN CONTROLLER
  * 
@@ -13,6 +14,8 @@ const db = require('../db');
 const logger = require('../utils/logger');
 const { solicitarCambio, aprobarSolicitudes } = require('../services/ChangeRequestService');
 const auditService = require('../services/auditService');
+const auditLogger = require('../services/auditLogger');
+const { crearNotificacion: crearNotificacionServicio } = require('../services/notificacionesService');
 const { generarSkuUnico } = require('../utils/skuGenerator');
 
 const normalizeUploadedFiles = (req) => {
@@ -240,8 +243,7 @@ const applyGaleriaVarianteAtomic = async ({
       // No fallar la operación principal si falla la replicación
       logger.error('[REPLICACION_IMG] Error durante replicación en applyGaleriaVarianteAtomic:', {
       error: replicacionError.message,
-      requestId: req.requestId,
-      tenantId: req.tenant?.tenant_id
+      tenantId: tenant_id
     });
     }
   }
@@ -484,7 +486,7 @@ const crearVariante = async (req, res) => {
             cantidadImagenes: galeriaResult?.imagenes?.length || 0
           },
           ip: req.ip || req.connection?.remoteAddress || null,
-          tenantId: req.tenant?.tenant_id || 1
+          tenantId: requireTenantId(req)
         });
       } catch (auditError) {
         logger.error('Error al registrar auditoría de creación de variante:', {
@@ -1063,7 +1065,7 @@ const actualizarVariante = async (req, res) => {
             activo: row.activo
           },
           ip: req.ip || req.connection?.remoteAddress || null,
-          tenantId: req.tenant?.tenant_id || 1
+          tenantId: requireTenantId(req)
         });
       } catch (auditError) {
         logger.error('Error al registrar auditoría de actualización de variante:', {
@@ -1344,7 +1346,7 @@ const actualizarVariante = async (req, res) => {
         
         for (const cambio of cambiosDetectados) {
           try {
-            const tenant_id = req.tenant?.tenant_id || 1;
+            const tenant_id = requireTenantId(req);
             await db.query(
               `INSERT INTO control_cambios (
                 entidad,
@@ -1482,6 +1484,7 @@ const actualizarVariante = async (req, res) => {
  */
 const subirEvidenciaEntrega = async (req, res) => {
   try {
+    const { tenant_id } = req.tenant;
     const pedidoId = Number.parseInt(req.params.id, 10);
 
     if (!Number.isInteger(pedidoId) || pedidoId <= 0) {
@@ -1532,8 +1535,7 @@ const subirEvidenciaEntrega = async (req, res) => {
           'pedido',
           `Pedido #${pedidoId} Entregado`,
           `Tu pedido ha sido entregado exitosamente. La evidencia de entrega ha sido registrada.`,
-          `/pedido-detalle.html?id=${pedidoId}`,
-          'normal'
+          { url: `/pedido-detalle.html?id=${pedidoId}`, prioridad: 'normal', tenantId: tenant_id }
         );
       } catch (notifError) {
         console.warn("No se pudo crear notificación de entrega:", notifError);

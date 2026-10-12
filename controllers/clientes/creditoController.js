@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../../utils/requestContext');
 const db = require("../../db");
 const logger = require('../../utils/logger');
 
@@ -15,7 +16,7 @@ const fetchCreditoActivo = async (clienteId, tenantId = null) => {
   const estadosHelper = require('../../utils/estadosHelper');
 
   // Get admin_id for this client based on their estado (deterministic mapping)
-  const adminIdForClient = await estadosHelper.getAdminByClienteEstado(clienteId, tenantId || 1);
+  const adminIdForClient = await estadosHelper.getAdminByClienteEstado(clienteId, requireTenantId(tenantId));
 
   const query = `
     SELECT credito_id, limite_credito, saldo_deudor, estado_credito, dias_gracia, fecha_creacion, ultima_actualizacion
@@ -56,7 +57,7 @@ const checkAuthCredit = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
     const creditSummary = créditoResumen(creditoActivo);
 
@@ -111,7 +112,7 @@ const checkAuthCredit = async (req, res) => {
   }
 };
 
-const créditoResumen = (creditoActivo) => {
+function créditoResumen(creditoActivo) {
   if (!creditoActivo) return null;
   const limite =
     Number.parseFloat(creditoActivo.limite_credito ?? 0) || 0;
@@ -129,7 +130,7 @@ const créditoResumen = (creditoActivo) => {
     fechaCreacion: creditoActivo.fecha_creacion,
     ultimaActualizacion: creditoActivo.ultima_actualizacion,
   };
-};
+}
 
 const obtenerPerfilCredito = async (req, res) => {
   try {
@@ -155,7 +156,7 @@ const obtenerPerfilCredito = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
     const creditSummary = créditoResumen(creditoActivo);
     
@@ -232,7 +233,7 @@ const enviarSolicitudCredito = async (req, res) => {
     }
 
     // Obtener tenant_id del middleware o del usuario autenticado como fallback
-    const tenant_id = req.tenant?.tenant_id || req.user?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     
     // Validar que no tenga una solicitud pendiente
     const checkPendiente = `
@@ -371,7 +372,7 @@ const obtenerMovimientosCredito = async (req, res) => {
     const offset = (page - 1) * limit;
 
     // Verificar que el cliente tenga crédito activo
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
     if (!creditoActivo) {
       return res.json({
@@ -512,7 +513,7 @@ const registrarPagoCliente = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const estadosHelper = require('../../utils/estadosHelper');
 
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
@@ -590,7 +591,7 @@ async function obtenerMovimientosPendientes(req, res) {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     
     // Obtener crédito activo
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
@@ -682,7 +683,7 @@ const obtenerEstadoCuentaMensual = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
 
     // Verificar que el cliente tenga crédito activo
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
@@ -824,7 +825,7 @@ const obtenerMesesDisponibles = async (req, res) => {
       return res.status(400).json({ success: false, message: "Identificador de cliente inválido" });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const creditoActivo = await fetchCreditoActivo(clienteId, tenant_id);
     if (!creditoActivo) {
       return res.json({ success: true, meses: [] });
@@ -881,7 +882,7 @@ const obtenerCxCPorRemision = async (req, res) => {
       });
     }
 
-    const tenant_id = req.tenant?.tenant_id || 1;
+    const tenant_id = requireTenantId(req);
     const { page = 1, limit = 20, incluir_pagadas = 'false' } = req.query;
     const offset = (parseInt(page, 10) - 1) * parseInt(limit, 10);
 

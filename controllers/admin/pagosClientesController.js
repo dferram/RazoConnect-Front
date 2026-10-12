@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../../utils/requestContext');
 const db = require('../../db');
 const logger = require('../../utils/logger');
 
@@ -18,7 +19,7 @@ const logger = require('../../utils/logger');
  */
 async function obtenerPagosPendientes(req, res) {
     try {
-        const tenant_id = req.tenant?.tenant_id || 1;
+        const tenant_id = requireTenantId(req);
         const adminId = req.user?.admin_responsable_id ?? req.user?.id;
 
         const { rows } = await db.query(`
@@ -110,7 +111,7 @@ async function gestionarPago(req, res) {
 
         if (accion === 'aprobar') {
             // ⚠️ CRITICAL: Obtener admin_id del cliente para validar pertenencia
-            const estadosHelper = require('../../../utils/estadosHelper');
+            const estadosHelper = require('../../utils/estadosHelper');
             const adminClienteId = await estadosHelper.getAdminByClienteEstado(pago.cliente_id, req.tenant?.tenant_id);
             const adminIdValidate = adminClienteId || 1;
 

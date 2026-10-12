@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 const db = require('../db');
 
 /**
@@ -92,7 +93,7 @@ async function registrarBitacora({
       entidadId || null,
       JSON.stringify(detalles || {}),
       ip || null,
-      tenantId || 1
+      requireTenantId(tenantId)
     ];
 
     const result = await db.query(query, values);

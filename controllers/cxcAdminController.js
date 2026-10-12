@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * CXC ADMIN CONTROLLER (Cuentas por Cobrar)
  * 
@@ -25,7 +26,7 @@ const getCxcSummary = async (req, res) => {
   try {
     const estadosHelper = require('../utils/estadosHelper');
     const { adminId, shouldFilter } = estadosHelper.getAdminIdFromContext(req.user);
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     // ⚠️ CRÍTICO: Filtro admin_id obligatorio si no es super_admin
     const adminFilter = shouldFilter ? 'AND cred.admin_id = $2' : '';
@@ -185,7 +186,7 @@ const registrarAbonoCxC = async (req, res) => {
     // ⚠️ SEPARACIÓN POR ADMIN: Get admin_id from user context
     const estadosHelper = require('../utils/estadosHelper');
     const { adminId, shouldFilter } = estadosHelper.getAdminIdFromContext(req.user);
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     let creditoRow;
     if (Number.isInteger(creditoIdBody) && creditoIdBody > 0) {
@@ -444,7 +445,7 @@ const validarNumeroFactura = async (req, res) => {
     // Validar que no exista este número de factura
     const estadosHelper = require('../utils/estadosHelper');
     const { adminId, shouldFilter } = estadosHelper.getAdminIdFromContext(req.user);
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     const adminFilter = shouldFilter ? 'AND admin_id = $3' : '';
     const params = shouldFilter
@@ -495,7 +496,7 @@ const validarNumeroFactura = async (req, res) => {
 const getMovimientosCliente = async (req, res) => {
   try {
     const clienteId = parseInt(req.params.clienteId, 10);
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
     const { page = 1, limit = 50, pedido_id, tipo } = req.query;
     const offset = (parseInt(page, 10) - 1) * parseInt(limit, 10);
 
@@ -591,7 +592,7 @@ const getMovimientosCliente = async (req, res) => {
 const getEstadoCuentaCliente = async (req, res) => {
   try {
     const clienteId = parseInt(req.params.clienteId, 10);
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
 
     const estadosHelper = require('../utils/estadosHelper');
     const { adminId, shouldFilter } = estadosHelper.getAdminIdFromContext(req.user);
@@ -675,7 +676,7 @@ const getEstadoCuentaCliente = async (req, res) => {
 const getCxCPorRemision = async (req, res) => {
   try {
     const clienteId = parseInt(req.params.clienteId, 10);
-    const tenantId = req.tenant?.tenant_id || 1;
+    const tenantId = requireTenantId(req);
     const { page = 1, limit = 50, incluir_pagadas = 'false' } = req.query;
     const offset = (parseInt(page, 10) - 1) * parseInt(limit, 10);
 

@@ -282,7 +282,7 @@ const crearAdmin = async (req, res) => {
 
     if (isSuperAdmin) {
       try {
-        await aprobarSolicitudes([resultado.solicitudId], req.user.id);
+        await aprobarSolicitudes([resultado.solicitudId], req.user.id, req.tenant.tenant_id);
 
         const adminResult = await db.query(
           `SELECT AdminID, Nombre, Apellido, Email, Rol
