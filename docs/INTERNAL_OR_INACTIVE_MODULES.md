@@ -12,20 +12,20 @@ It avoids confusion between available code artifacts and publicly active API sur
 
 Based on route inventory and index wiring:
 
-- routes/compras.js: present in repository, not mounted in index.js
-- routes/solicitudesCredito.js: present in repository, not mounted in index.js
-- routes/remisionSequence.js: present in repository, not mounted in index.js
-- routes/remisiones.js: present but main mounting line is currently commented in index.js
+- routes/compras.js: present in repository, not mounted in app.js
+- routes/solicitudesCredito.js: present in repository, not mounted in app.js
+- routes/remisionSequence.js: present in repository, not mounted in app.js
+- routes/remisiones.js: present but main mounting line is currently commented in app.js
 
 ## Operational Guidance
 
 - Do not document these modules as active public API until mounting and authorization are validated.
 - If a module is activated, update API contracts and audience docs in the same change.
-- Keep this file synchronized with index.js route wiring.
+- Keep this file synchronized with app.js route wiring.
 
 ## Related Files
 
-- index.js
+- app.js
 - routes/compras.js
 - routes/solicitudesCredito.js
 - routes/remisionSequence.js

@@ -1,5 +1,5 @@
 /**
- * @file middleware/roleAuth.js
+ * @file middlewares/roleAuth.js
  * @description Middleware para validar roles de usuario
  */
 
