@@ -76,7 +76,7 @@ describe('transactionManager', () => {
 
       try {
         await executeTransaction(callback);
-        fail('Debería haber lanzado error');
+        throw new Error('Debería haber lanzado error');
       } catch (err) {
         expect(err.message).toBe('Error original de BD');
         expect(err.code).toBe('P0001');

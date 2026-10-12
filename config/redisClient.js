@@ -269,7 +269,7 @@ const initRedisClient = async () => {
     redisConfig.socket = {
       ...redisConfig.socket,
       tls: true, // Obligatorio para rediss://
-      rejectUnauthorized: false, // Evita fallos por certificados intermedios
+      rejectUnauthorized: true,
       family: 4, // Fuerza IPv4 para evitar retardos en DNS
       reconnectStrategy: (retries) => {
         if (retries > 10) {
@@ -440,8 +440,9 @@ const isTokenBlacklisted = async (tokenId) => {
     const exists = await client.exists(key);
     const isBlacklisted = exists === 1;
 
-    // 3. Guardar resultado en RAM local por 60 segundos
-    blacklistCache.set(tokenId, isBlacklisted);
+    // Only cache revocations. A cached negative could hide a logout from
+    // another instance for 60 seconds.
+    if (isBlacklisted) blacklistCache.set(tokenId, true);
 
     return isBlacklisted;
   } catch (error) {

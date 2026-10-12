@@ -1,3 +1,4 @@
+const { requireTenantId } = require('../utils/requestContext');
 /**
  * MIDDLEWARE DE SEGURIDAD CRÍTICA: Verificación de Contexto Tenant
  * 
@@ -104,7 +105,7 @@ function verifyTenantContext(req, res, next) {
 
   // ✅ Todas las validaciones pasaron
   // Agregar helper para facilitar acceso al tenant_id en controladores
-  req.getTenantId = () => req.tenant?.tenant_id || req.user?.tenantId || req.user?.tenant_id || 1;
+  req.getTenantId = () => requireTenantId(req);
   
   next();
 }

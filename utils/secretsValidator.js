@@ -16,6 +16,7 @@ const REQUIRED_ENV_VARS = {
   // Críticas - La app no puede funcionar sin estas
   critical: [
     'JWT_SECRET',
+    'JWT_REFRESH_SECRET',
     'SESSION_SECRET',
     'DB_HOST',
     'DB_PORT',
@@ -236,7 +237,7 @@ const runSecurityAudit = () => {
   }
   
   // Validar fortaleza de secretos críticos
-  const secretVars = ['JWT_SECRET', 'SESSION_SECRET', 'DB_PASSWORD'];
+  const secretVars = ['JWT_SECRET', 'JWT_REFRESH_SECRET', 'SESSION_SECRET', 'DB_PASSWORD'];
   
   secretVars.forEach(varName => {
     const value = process.env[varName];

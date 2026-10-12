@@ -184,7 +184,7 @@ describe('Integridad de Inventarios - Reducción de Stock', () => {
       
       try {
         inventario.reducirStock(1, 10);
-        fail('Debería haber lanzado error');
+        throw new Error('Debería haber lanzado error');
       } catch (error) {
         expect(error.code).toBe('STOCK_INSUFICIENTE');
         expect(error.stockDisponible).toBe(5);

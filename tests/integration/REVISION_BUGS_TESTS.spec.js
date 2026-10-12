@@ -245,7 +245,7 @@ describe('✅ BUGS CORREGIDOS - Controladores y Servicios', () => {
       test('estadosHelper se carga desde ../utils/estadosHelper', () => {
         // Este test verificaría que el require NO falla
         // pero requiere estar dentro del controlador
-        // Dejamos documentado que debería ser: require('../utils/estadosHelper')
+        // Dejamos documentado que debería ser: require('../../utils/estadosHelper')
         // no: require('../../utils/estadosHelper')
 
         const expectedPath = '../utils/estadosHelper';

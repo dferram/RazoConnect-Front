@@ -67,7 +67,6 @@ module.exports = {
 
   // Limpiar mocks automáticamente
   clearMocks: true,
-  resetMocks: true,
   restoreMocks: true,
 
   // Setup global - NO usar el setup global que mockea redisClient

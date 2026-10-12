@@ -6,7 +6,7 @@
 const express = require('express');
 const router = express.Router();
 const { surtirProducto, surtirProductosLote } = require('../controllers/almacen/surtidoController');
-const { requireRoleAndTenant } = require('../middleware/roleAuth');
+const { requireRoleAndTenant } = require('../middlewares/roleAuth');
 
 // Aplicar middleware de autenticación, tenant y rol a todas las rutas
 // Solo usuarios con rol 'inventarios' o 'admin' pueden acceder

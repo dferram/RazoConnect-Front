@@ -24,9 +24,7 @@ router.get('/', async (req, res) => {
 
     try {
         // Verificar conexión a base de datos
-        const client = await db.pool.connect();
-        await client.query('SELECT 1');
-        client.release();
+        await db.query('SELECT 1');
         healthCheck.checks.database = 'OK';
         healthCheck.status = 'OK';
     } catch (error) {
@@ -64,9 +62,7 @@ router.get('/simple', (req, res) => {
 router.get('/ready', async (req, res) => {
     try {
         // Verificar que la base de datos esté lista
-        const client = await db.pool.connect();
-        await client.query('SELECT 1');
-        client.release();
+        await db.query('SELECT 1');
         
         res.json({
             status: 'READY',

@@ -35,11 +35,8 @@ pool.on('error', (err) => {
 
 const testConnection = async () => {
   try {
-    const client = await pool.connect();
-    // Opcional: Imprimir la versión para confirmar que es Azure
-    const res = await client.query('SELECT version()');
+    const res = await pool.query('SELECT version()');
     logger.info('PostgreSQL conexión verificada', { version: res.rows[0].version });
-    client.release();
   } catch (err) {
     logger.error('PostgreSQL conexión fallida', { error: err.message });
   }
