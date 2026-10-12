@@ -13,15 +13,9 @@ backup.sql
 # VARIABLES DE ENTORNO Y CONFIGURACIÓN SENSIBLE
 # ============================================
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.*.local
+.env.*
 *.env
-
-# EXCEPCIÓN: Permitir .env.docker como template de referencia
-!.env.docker
+!.env.example
 
 # Archivos de configuración con credenciales
 config/database.json
@@ -152,8 +146,17 @@ docs/generated/
 .windsurf/
 .cascade/
 
-# ============================================
-# ARCHIVOS ESPECÍFICOS DEL PROYECTO
-# ============================================
-# Mantener Excel-templates en el repo (son plantillas, no datos)
-# Mantener migrations/ vacío pero trackeado
+
+# Local AI tools, credentials and generated caches
+.agents/
+.codex/
+.claude/
+.cursor/
+.ai/
+.aider*
+.aws/
+.azure/
+.cache/
+.npm/
+.eslintcache
+temp/

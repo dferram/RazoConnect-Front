@@ -58,7 +58,6 @@ postgres_data/
 uploads/
 
 # Developer panel (optional, depends on your needs)
-developer_panel/
 
 # Excel templates (optional)
 Excel-templates/
@@ -71,3 +70,20 @@ Excel-templates/
 .npmrc
 commitlint.config.js
 jest.config.js
+
+# Local credentials, AI tooling and generated artifacts
+.env.*
+.agents/
+.codex/
+.claude/
+.cursor/
+.ai/
+.aider*
+.aws/
+.windsurf/
+.cascade/
+.cache/
+.npm/
+.eslintcache
+scripts/
+jest.setup.js

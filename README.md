@@ -73,6 +73,30 @@ Primary personas:
 - Sales agents
 - End customers
 
+## Local development and repository checks
+
+Use Node.js 22 (`.nvmrc`) and npm. Run `npm run dev:setup` to install the lockfile
+and create `.env` from `.env.example`; configure credentials and the tenant database
+before starting with `npm run dev`. This application does not require compilation.
+
+- `npm run check`: JavaScript syntax, local server imports and npm script targets.
+- `npm test -- --runInBand`: automated tests with mocked external services.
+- `npm run test:coverage -- --runInBand`: tests and existing coverage thresholds.
+- `npm run security:audit -- --omit=dev`: production dependency advisories.
+- `npm run cleanup:local`: disposable project caches and coverage only.
+
+`app.js` composes Express; `index.js` owns startup and shutdown. Middleware belongs
+in `middlewares/`, business logic in `services/`, and automated tests in `tests/`.
+Local AI tooling, credentials and generated caches are excluded from Git and Docker.
+Redis and application cache modules are runtime dependencies and must be preserved.
+
+CI runs once per pull request/develop push. The Azure workflow calls the same checks
+before building on main or manual deployment. Coverage thresholds are not bypassed.
+
+See [the pre-production review](docs/PRE_PRODUCTION_REVIEW.md) for verified results,
+remaining release blockers and coding standards. Passing structural checks alone
+is not evidence that the application is ready for production.
+
 ## System Architecture
 
 RazoConnect follows a layered architecture on Node.js and Express, with PostgreSQL as the system of record and Redis for distributed caching/session patterns.
