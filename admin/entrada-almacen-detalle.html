@@ -23,7 +23,9 @@
   <!-- jsPDF para generación de reportes PDF - cargado en head para disponibilidad temprana -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-page-title="Detalle de entrada de almacén">
   <div class="admin-layout">
     <div id="admin-sidebar-container"></div>
@@ -195,7 +197,7 @@
                     <th style="width: 8%; text-align: right;">P. Venta</th>
                   </tr>
                 </thead>
-                <tbody id="tablaRecibidosBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="tablaRecibidosBody">
                 </tbody>
               </table>
             </div>
@@ -225,7 +227,7 @@
                     <th style="width: 8%;">Motivo</th>
                   </tr>
                 </thead>
-                <tbody id="tablaFaltantesBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="tablaFaltantesBody">
                 </tbody>
               </table>
             </div>

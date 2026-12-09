@@ -355,6 +355,8 @@
       }
     </style>
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body>
     <!-- Header Container -->
@@ -392,7 +394,7 @@
               <span>Editar Información</span>
             </button>
           </div>
-          <div id="perfilContent"></div>
+          <div id="perfilContent" data-skeleton="lines"></div>
         </div>
       </div>
 
@@ -413,7 +415,7 @@
           <div class="spinner"></div>
         </div>
 
-        <div id="direccionesList"></div>
+        <div id="direccionesList" data-skeleton="rows" data-skeleton-count="3"></div>
 
         <div id="emptyDirecciones" class="empty-state dashboard-empty-state">
           <div class="empty-state-icon">📍</div>
@@ -434,7 +436,7 @@
           <div class="spinner"></div>
         </div>
 
-        <div id="pedidosList"></div>
+        <div id="pedidosList" data-skeleton="rows" data-skeleton-count="4"></div>
 
         <div id="emptyPedidos" class="empty-state dashboard-empty-state">
           <div class="empty-state-icon">📦</div>
@@ -465,7 +467,7 @@
           <div class="spinner"></div>
         </div>
 
-        <div id="notificacionesList"></div>
+        <div id="notificacionesList" data-skeleton="rows" data-skeleton-count="4"></div>
 
         <div id="emptyNotificaciones" class="empty-state dashboard-empty-state">
           <div class="empty-state-icon">🔔</div>

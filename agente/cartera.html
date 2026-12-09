@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="agent" data-page-title="Mi cartera">
     <div class="admin-layout">
@@ -99,7 +101,7 @@
                         <th></th>
                       </tr>
                     </thead>
-                    <tbody id="clientesTablaBody">
+                    <tbody data-skeleton="table" data-skeleton-count="6" id="clientesTablaBody">
                       <tr id="clientesEmptyRow">
                         <td colspan="5" class="table-empty-state">
                           Cargando cartera...
@@ -170,7 +172,7 @@
                     <th>Teléfono</th>
                   </tr>
                 </thead>
-                <tbody id="clientesDisponiblesBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="clientesDisponiblesBody">
                   <tr
                     class="table-empty-state-row"
                     id="clientesDisponiblesEmpty"

@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Toma de inventario">
     <div class="admin-layout">
@@ -325,7 +327,7 @@
                         <th style="width: 220px; white-space: nowrap;">Detalle</th>
                       </tr>
                     </thead>
-                    <tbody id="dashboardTbody"></tbody>
+                    <tbody data-skeleton="table" data-skeleton-count="6" id="dashboardTbody"></tbody>
                   </table>
                 </div>
               </div>
@@ -404,7 +406,7 @@
                     <th style="width: 120px">Acción</th>
                   </tr>
                 </thead>
-                <tbody id="variantesTableBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="variantesTableBody"></tbody>
               </table>
             </div>
 

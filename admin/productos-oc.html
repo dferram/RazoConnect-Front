@@ -22,6 +22,8 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
     />
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Agregar productos a OC">
     <div class="admin-layout">
@@ -231,7 +233,7 @@
                     <th style="width: 120px">Acción</th>
                   </tr>
                 </thead>
-                <tbody id="variantesTableBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="variantesTableBody"></tbody>
               </table>
             </div>
 

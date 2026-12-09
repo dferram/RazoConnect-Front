@@ -282,7 +282,9 @@
       box-shadow: 0 4px 12px rgba(139, 21, 56, 0.3);
     }
   </style>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-sidebar="admin" data-page-title="Auditoría mensual">
   <div id="loading-overlay" class="loading-overlay">
     <div class="loading-spinner">
@@ -496,7 +498,7 @@
               <th class="text-end" style="width: 85px;">Costo</th>
             </tr>
           </thead>
-          <tbody id="tablaAjustes">
+          <tbody data-skeleton="table" data-skeleton-count="6" id="tablaAjustes">
             <tr>
               <td colspan="11" class="text-center text-muted">
                 Selecciona los filtros y presiona "Filtrar" para ver resultados

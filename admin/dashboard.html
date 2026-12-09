@@ -32,6 +32,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin" data-page-title="Panel de control">
     <div class="admin-layout">
@@ -199,7 +201,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="ordersTableBody">
+              <tbody data-skeleton="table" data-skeleton-count="6" id="ordersTableBody">
                 <!-- Orders will be loaded here -->
               </tbody>
             </table>

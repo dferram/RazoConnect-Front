@@ -20,6 +20,8 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
     />
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Nueva orden de compra">
     <div class="admin-layout">
@@ -172,7 +174,7 @@
                           <th style="width: 140px;">Acciones</th>
                         </tr>
                       </thead>
-                      <tbody id="productosTableBody">
+                      <tbody data-skeleton="table" data-skeleton-count="6" id="productosTableBody">
                         </tbody>
                     </table>
 

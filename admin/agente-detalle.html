@@ -20,6 +20,8 @@
     <script src="/js/components/back-button-loader.js"></script>
     <link rel="stylesheet" href="/css/admin.css" />
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin">
     <div class="admin-layout">
@@ -154,7 +156,7 @@
                       <th>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="clientesTableBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="clientesTableBody">
                     <tr id="clientesLoadingRow">
                       <td colspan="5" class="empty-state">
                         Cargando cartera...
@@ -186,7 +188,7 @@
                       <th>Estado</th>
                     </tr>
                   </thead>
-                  <tbody id="ventasTableBody"></tbody>
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="ventasTableBody"></tbody>
                 </table>
               </div>
               <div id="emptyVentas" class="empty-state" style="display: none">
@@ -213,7 +215,7 @@
                       <th>Fecha Pago</th>
                     </tr>
                   </thead>
-                  <tbody id="comisionesTableBody"></tbody>
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="comisionesTableBody"></tbody>
                 </table>
               </div>
               <div

@@ -57,6 +57,8 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin" data-page-title="Validar pagos">
     <div class="admin-layout">
@@ -132,7 +134,7 @@
                       <th>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="pagosTableBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="pagosTableBody">
                     <!-- Pagos will be loaded here -->
                   </tbody>
                 </table>
@@ -163,7 +165,7 @@
                       <th>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="pagosValidadosTableBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="pagosValidadosTableBody">
                     <!-- Pagos will be loaded here -->
                   </tbody>
                 </table>

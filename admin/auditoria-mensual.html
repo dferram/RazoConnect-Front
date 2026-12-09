@@ -91,7 +91,9 @@
             font-size: 1.2rem;
         }
     </style>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body>
     <div class="admin-layout">
         <div id="admin-sidebar-container"></div>
@@ -141,7 +143,7 @@
                                             <th>Acciones</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="tabla-sesiones">
+                                    <tbody data-skeleton="table" data-skeleton-count="6" id="tabla-sesiones">
                                         <tr>
                                             <td colspan="8" class="text-center text-muted">
                                                 <i class="bi bi-hourglass-split"></i> Cargando sesiones...
@@ -320,7 +322,7 @@
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="tabla-reconciliacion">
+                            <tbody data-skeleton="table" data-skeleton-count="6" id="tabla-reconciliacion">
                                 <tr>
                                     <td colspan="10" class="text-center text-muted">No hay datos disponibles</td>
                                 </tr>

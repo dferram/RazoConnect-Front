@@ -207,7 +207,9 @@
             }
         }
     </style>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-sidebar="admin" data-page-title="Estado de Cuenta">
     <div class="admin-layout">
         <div id="admin-sidebar-container"></div>
@@ -316,7 +318,7 @@
                                         <th style="width: 120px; text-align: right;">Saldo</th>
                                     </tr>
                                 </thead>
-                                <tbody id="movimientosBody">
+                                <tbody data-skeleton="table" data-skeleton-count="6" id="movimientosBody">
                                     <!-- Se llenarán dinámicamente -->
                                 </tbody>
                             </table>

@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Reportes">
     <div class="admin-layout">
@@ -288,7 +290,7 @@
                     <th>Ganancia neta</th>
                   </tr>
                 </thead>
-                <tbody id="reportesTableBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="reportesTableBody"></tbody>
               </table>
             </div>
 
@@ -344,7 +346,7 @@
                     <th>Días Pendiente</th>
                   </tr>
                 </thead>
-                <tbody id="agingTableBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="agingTableBody"></tbody>
               </table>
             </div>
 

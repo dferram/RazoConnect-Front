@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="agent" data-page-title="Auditoría de inventario">
     <div class="admin-layout">
@@ -174,7 +176,7 @@
                         <th style="white-space: nowrap;">Estatus</th>
                       </tr>
                     </thead>
-                    <tbody id="resultadosTbody"></tbody>
+                    <tbody data-skeleton="table" data-skeleton-count="6" id="resultadosTbody"></tbody>
                   </table>
                 </div>
 
@@ -260,7 +262,7 @@
                     <th style="width: 120px">Acción</th>
                   </tr>
                 </thead>
-                <tbody id="variantesTableBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="variantesTableBody"></tbody>
               </table>
             </div>
 

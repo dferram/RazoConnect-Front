@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
     <script src="/js/components/back-button-loader.js"></script>
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Detalle del proveedor">
     <div class="admin-layout">
@@ -120,7 +122,7 @@
                       <th>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="tablaReglasEmpaqueBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="tablaReglasEmpaqueBody">
                     <tr>
                       <td colspan="4" class="empty-state">Cargando reglas...</td>
                     </tr>
@@ -159,7 +161,7 @@
                     <th style="width: 72px">Eliminar</th>
                   </tr>
                 </thead>
-                <tbody id="tbodyReglasEmpaqueModal">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="tbodyReglasEmpaqueModal">
                   <tr>
                     <td colspan="4" class="empty-state">Cargando...</td>
                   </tr>

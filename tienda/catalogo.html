@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="/css/search-autocomplete.css" />
     <link rel="stylesheet" href="/css/favoritos.css" />
     <script src="/js/api.js"></script>
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body>
     <div id="header-container"></div>
@@ -174,7 +176,7 @@
 
           <!-- Product Grid -->
           <div
-            id="productGrid"
+            id="productGrid" data-skeleton="cards" data-skeleton-count="12"
             class="product-grid"
             style="display: none"
           ></div>

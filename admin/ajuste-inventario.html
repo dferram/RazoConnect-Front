@@ -63,7 +63,9 @@
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body>
     <div class="admin-layout">
         <div id="admin-sidebar-container"></div>
@@ -227,7 +229,7 @@
                                 <th>Acción</th>
                             </tr>
                         </thead>
-                        <tbody id="variantes-tbody">
+                        <tbody data-skeleton="table" data-skeleton-count="6" id="variantes-tbody">
                             <tr>
                                 <td colspan="5" class="text-center py-4">
                                     <i class="bi bi-hourglass-split"></i> Cargando variantes...

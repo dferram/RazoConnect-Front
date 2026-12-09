@@ -162,6 +162,8 @@
       }
     </style>
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Gestión de agentes">
     <div class="admin-layout">
@@ -280,7 +282,7 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-                <tbody id="agentsTableBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="agentsTableBody"></tbody>
               </table>
             </div>
             <div id="emptyAgents" class="empty-state d-none">

@@ -16,7 +16,9 @@
     <link rel="stylesheet" href="/css/admin-styles.css">
     <link rel="stylesheet" href="/css/styles.css" />
     <script src="/js/components/back-button-loader.js"></script>
-    </head>
+        <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-page-title="Detalle de orden de compra">
     <div class="admin-layout">
         <div id="admin-sidebar-container"></div>
@@ -111,7 +113,7 @@
                                 <th class="text-center acciones-column">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="tbody-productos">
+                        <tbody data-skeleton="table" data-skeleton-count="6" id="tbody-productos">
                             <tr>
                                 <td colspan="9" class="text-center text-muted">Cargando productos...</td>
                             </tr>

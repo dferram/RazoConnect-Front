@@ -352,7 +352,9 @@
         .period-summary-value.red { color: #dc2626; }
         .period-summary-value.green { color: #16a34a; }
     </style>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-sidebar="admin" data-page-title="Detalle CXC cliente">
     <div class="admin-layout">
         <div id="admin-sidebar-container"></div>
@@ -502,7 +504,7 @@
                                     <th style="width:100px;">Remisión</th>
                                 </tr>
                             </thead>
-                            <tbody id="tablaMovimientosTbody"></tbody>
+                            <tbody data-skeleton="table" data-skeleton-count="6" id="tablaMovimientosTbody"></tbody>
                         </table>
                     </div>
 

@@ -278,7 +278,9 @@
         margin-bottom: 1rem;
       }
     </style>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-page-title="Pedido Surtido">
     <div class="admin-layout">
       <!-- Sidebar -->
@@ -351,7 +353,7 @@
                       <th style="text-align: center;">Estado</th>
                     </tr>
                   </thead>
-                  <tbody id="productosTableBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="productosTableBody">
                     <!-- Productos se cargan dinámicamente -->
                   </tbody>
                 </table>

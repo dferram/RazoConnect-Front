@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
     <link rel="stylesheet" href="/css/search-autocomplete.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
 
   <body data-sidebar="admin" data-page-title="Movimientos">
@@ -258,7 +260,7 @@
                   <th>Usuario</th>
                 </tr>
               </thead>
-              <tbody id="movimientosTbody"></tbody>
+              <tbody data-skeleton="table" data-skeleton-count="6" id="movimientosTbody"></tbody>
             </table>
 
             <div id="movimientosEmpty" class="empty-state" style="display: none">

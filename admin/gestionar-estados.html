@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin" data-page-title="Gestionar Estados">
     <div class="admin-layout">
@@ -71,7 +73,7 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-                <tbody id="adminTableBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="adminTableBody">
                   <tr>
                     <td colspan="5" style="text-align: center; color: #9ca3af;">Cargando...</td>
                   </tr>
@@ -95,7 +97,7 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-                <tbody id="estadosTableBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="estadosTableBody">
                   <tr>
                     <td colspan="4" style="text-align: center; color: #9ca3af;">Cargando...</td>
                   </tr>
@@ -120,7 +122,7 @@
                     <th>Admin Asignado</th>
                   </tr>
                 </thead>
-                <tbody id="clientesTableBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="clientesTableBody">
                   <tr>
                     <td colspan="5" style="text-align: center; color: #9ca3af;">Cargando...</td>
                   </tr>

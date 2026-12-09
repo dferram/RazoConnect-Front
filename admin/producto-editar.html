@@ -678,6 +678,8 @@
       }
     </style>
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin" data-page-title="Editar producto">
     <div class="admin-layout">
@@ -1041,7 +1043,7 @@
                                 <th class="stock-projection-qty">Disponibles</th>
                               </tr>
                             </thead>
-                            <tbody id="stockProjectionTableBody">
+                            <tbody data-skeleton="table" data-skeleton-count="6" id="stockProjectionTableBody">
                               <tr>
                                 <td colspan="2" class="stock-projection-empty">
                                   Aún no se ha definido stock para esta variante.
@@ -1100,7 +1102,7 @@
                         <th>Acciones</th>
                       </tr>
                     </thead>
-                    <tbody id="variantsTableBody"></tbody>
+                    <tbody data-skeleton="table" data-skeleton-count="6" id="variantsTableBody"></tbody>
                   </table>
                 </div>
               </div>

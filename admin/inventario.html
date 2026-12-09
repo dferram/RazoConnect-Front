@@ -172,6 +172,8 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Inventario">
     <div class="admin-layout">
@@ -195,7 +197,7 @@
                   <th style="text-align: right;">Cantidad</th>
                 </tr>
               </thead>
-              <tbody id="stockDistribucionTableBody">
+              <tbody data-skeleton="table" data-skeleton-count="6" id="stockDistribucionTableBody">
                 <!-- Se llenará dinámicamente -->
               </tbody>
             </table>
@@ -332,7 +334,7 @@
                       <th class="stock-projection-qty">Disponibles</th>
                     </tr>
                   </thead>
-                  <tbody id="stockProjectionTableBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="stockProjectionTableBody">
                     <tr>
                       <td colspan="2" class="stock-projection-empty">
                         Cargando proyección...
@@ -618,7 +620,7 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-                <tbody id="productsTableBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="productsTableBody">
                   <!-- Products will be loaded here -->
                 </tbody>
               </table>

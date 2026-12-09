@@ -18,6 +18,8 @@
     
     <!-- Auth Manager - DEBE cargarse antes de scripts inline -->
     <script src="js/auth-manager.js"></script>
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body>
     <!-- Navbar -->
@@ -193,7 +195,7 @@
           Nuestros productos más populares
         </p>
 
-        <div id="featuredGrid" class="landing-featured-grid">
+        <div id="featuredGrid" data-skeleton="cards" data-skeleton-count="8" class="landing-featured-grid">
           <!-- Loading -->
           <div class="landing-loader">
             <div class="spinner"></div>

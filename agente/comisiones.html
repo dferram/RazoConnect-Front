@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/admin.css" />
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="agent" data-page-title="Mis comisiones">
     <div class="admin-layout">
@@ -92,7 +94,7 @@
                       <th>Estatus</th>
                     </tr>
                   </thead>
-                  <tbody id="tablaComisionesBody">
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="tablaComisionesBody">
                     <tr id="tablaComisionesEmpty">
                       <td colspan="4" class="table-empty-state">
                         Cargando comisiones...

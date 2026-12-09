@@ -22,7 +22,9 @@
   <!-- jsPDF para generación de reportes PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-</head>
+    <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
+  </head>
 <body data-page-title="Reportes de inventario">
   <div class="admin-layout">
     <div id="admin-sidebar-container"></div>
@@ -109,7 +111,7 @@
                   <th style="width: 5%;">Acciones</th>
                 </tr>
               </thead>
-              <tbody id="sesionesTableBody">
+              <tbody data-skeleton="table" data-skeleton-count="6" id="sesionesTableBody">
               </tbody>
             </table>
           </div>

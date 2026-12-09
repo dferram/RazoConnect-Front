@@ -576,6 +576,8 @@
       }
     </style>
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin" data-page-title="Detalle del pedido">
     <div class="admin-layout">
@@ -875,7 +877,7 @@
                     <th>Acciones</th>
                   </tr>
                 </thead>
-                <tbody id="productosActualesBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="productosActualesBody"></tbody>
               </table>
             </div>
           </div>
@@ -911,7 +913,7 @@
                       <th>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="productosAgregarBody"></tbody>
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="productosAgregarBody"></tbody>
                 </table>
               </div>
             </div>

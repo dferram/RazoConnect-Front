@@ -108,6 +108,8 @@
         flex-wrap: wrap;
       }
     </style>
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-page-title="Clientes y Facturación">
     <div class="admin-layout">
@@ -182,7 +184,7 @@
                       <th>Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="clientesTableBody"></tbody>
+                  <tbody data-skeleton="table" data-skeleton-count="6" id="clientesTableBody"></tbody>
                 </table>
               </div>
 
@@ -271,7 +273,7 @@
                         <th>Acciones</th>
                       </tr>
                     </thead>
-                    <tbody id="pedidosSurtidosBody"></tbody>
+                    <tbody data-skeleton="table" data-skeleton-count="6" id="pedidosSurtidosBody"></tbody>
                   </table>
                 </div>
                 <div id="emptySurtidos" class="empty-state" style="display: none">
@@ -300,7 +302,7 @@
                         <th>Acciones</th>
                       </tr>
                     </thead>
-                    <tbody id="pedidosPendientesBody"></tbody>
+                    <tbody data-skeleton="table" data-skeleton-count="6" id="pedidosPendientesBody"></tbody>
                   </table>
                 </div>
                 <div id="emptyPendientes" class="empty-state" style="display: none">

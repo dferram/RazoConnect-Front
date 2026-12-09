@@ -431,6 +431,8 @@
       }
     </style>
       <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body>
     <div id="header-container"></div>
@@ -573,7 +575,7 @@
                 <th class="text-end">Saldo</th>
               </tr>
             </thead>
-            <tbody id="movimientosTableBody">
+            <tbody data-skeleton="table" data-skeleton-count="6" id="movimientosTableBody">
               <tr id="movimientosLoadingRow">
                 <td colspan="4" class="table-empty-state">
                   Cargando movimientos...
@@ -727,7 +729,7 @@
                     <th class="text-end">Monto</th>
                   </tr>
                 </thead>
-                <tbody id="debtsTableBody">
+                <tbody data-skeleton="table" data-skeleton-count="6" id="debtsTableBody">
                   <tr>
                     <td colspan="4" class="text-center text-muted">
                       Cargando deuda pendiente...

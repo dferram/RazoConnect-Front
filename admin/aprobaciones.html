@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="/css/admin.css" />
     <link rel="stylesheet" href="/css/components/credit-score-card.css" />
     <link rel="stylesheet" href="/css/mobile-responsive.css" />
+      <link rel="stylesheet" href="/css/skeleton.css">
+    <script src="/js/shared/skeleton.js"></script>
   </head>
   <body data-sidebar="admin">
     <div class="admin-layout">
@@ -95,7 +97,7 @@
                     <th>Score</th>
                   </tr>
                 </thead>
-                <tbody id="tablaSolicitudesBody"></tbody>
+                <tbody data-skeleton="table" data-skeleton-count="6" id="tablaSolicitudesBody"></tbody>
               </table>
             </div>
 
