@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - RazoConnect</title>
+    <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
+
+    <!-- CRITICAL: Emergency fallback for API_BASE_URL -->
+    <script>
+      window.API_BASE_URL = window.API_BASE_URL || window.location.origin + '/api';
+    </script>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Core Scripts - ORDEN CRÍTICO: api.js debe cargarse primero SIN defer -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard-admin.js"></script>
+    <script src="/js/route-guard.js" defer></script>
+
+    <!-- SISTEMA DE RENOVACIÓN DE TOKENS -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
+  </head>
+  <body data-sidebar="admin" data-page-title="Panel de control">
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar-container"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <div id="admin-header-container"></div>
+
+        <div class="admin-content">
+          <!-- Título con Mes Actual -->
+          <div style="margin-bottom: 1.5rem;">
+            <h1 style="font-size: 1.75rem; font-weight: 600; color: #1f2937; margin: 0;">
+              Panel de control - <span id="mesActual" style="color: #F97316;"></span>
+            </h1>
+            <p style="color: #6b7280; margin-top: 0.5rem; font-size: 0.875rem;">
+              Estadísticas del mes en curso
+            </p>
+          </div>
+
+          <!-- Instructional Banner -->
+          <div id="instructionalBanner" class="instructional-banner">
+            <p>
+              💡 <strong>Panel de control:</strong> Aquí puedes ver un resumen del mes actual. Las estadísticas muestran pedidos, ingresos, clientes activos y valor del inventario.
+            </p>
+            <button class="instructional-banner-close" title="Cerrar">
+              ×
+            </button>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Total Pedidos</h3>
+                  <div class="admin-stat-value" id="totalPedidos" title="0" style="cursor: help;">0</div>
+                  <div class="admin-stat-change" id="pedidosCambioContainer">
+                    <span id="pedidosCambio">0 vs mes anterior</span>
+                  </div>
+                </div>
+                <div class="admin-stat-icon orange">📦</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Ingresos Totales</h3>
+                  <div class="admin-stat-value" id="ingresosTotales" title="$0" style="cursor: help;">$0</div>
+                  <div class="admin-stat-change" id="ingresosCambioContainer">
+                    <span id="ingresosCambio">$0 vs mes anterior</span>
+                  </div>
+                </div>
+                <div class="admin-stat-icon turquoise">💰</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Clientes Activos</h3>
+                  <div class="admin-stat-value" id="clientesActivos">0</div>
+                  <div class="admin-stat-change positive">
+                    ↑ <span id="clientesCambio">0%</span> nuevos este mes
+                  </div>
+                </div>
+                <div class="admin-stat-icon green">👥</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Agentes Activos</h3>
+                  <div class="admin-stat-value" id="agentesActivos">0</div>
+                  <div class="admin-stat-change positive">
+                    ↑ <span id="agentesCambio">0%</span> nuevos este mes
+                  </div>
+                </div>
+                <div class="admin-stat-icon purple">💼</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Valor inventario (venta)</h3>
+                  <div class="admin-stat-value" id="valorInventarioVenta" title="$0" style="cursor: help;">
+                    $0
+                  </div>
+                  <div class="admin-stat-change neutral">
+                    A costo: <strong id="valorInventarioCosto" title="$0" style="cursor: help;">$0</strong>
+                  </div>
+                </div>
+                <div class="admin-stat-icon red">🏷️</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Venta Total</h3>
+                  <div class="admin-stat-value" id="ventaTotal">$0</div>
+                  <div class="admin-stat-change neutral">
+                    Total de pedidos no cancelados
+                  </div>
+                </div>
+                <div class="admin-stat-icon blue">💵</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Pedidos Pendientes</h3>
+                  <div class="admin-stat-value" id="pedidosPendientesCount">0</div>
+                  <div class="admin-stat-change neutral">
+                    Sin confirmar o entregar
+                  </div>
+                </div>
+                <div class="admin-stat-icon yellow">⏳</div>
+              </div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Pedidos Entregados</h3>
+                  <div class="admin-stat-value" id="pedidosEntregados">0</div>
+                  <div class="admin-stat-change positive">
+                    ✓ Completados exitosamente
+                  </div>
+                </div>
+                <div class="admin-stat-icon green">✅</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Table -->
+          <div class="admin-table-container">
+            <div class="admin-table-header">
+              <h2 class="admin-table-title">Pedidos recientes</h2>
+              <button
+                class="btn btn-primary"
+                onclick="window.location.href='/admin/pedidos.html'"
+              >
+                Ver todos
+              </button>
+            </div>
+
+            <div id="loadingOrders" class="loading">
+              <div class="spinner"></div>
+            </div>
+
+            <table class="admin-table" id="ordersTable" style="display: none">
+              <thead>
+                <tr>
+                  <th>#ID</th>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Orders will be loaded here -->
+              </tbody>
+            </table>
+
+            <div id="emptyOrders" class="empty-state" style="display: none">
+              <div class="empty-state-icon">📦</div>
+              <h3 class="empty-state-title">No hay pedidos</h3>
+              <p class="empty-state-text">
+                Los pedidos recientes aparecerán aquí
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth-manager.js"></script><!-- FASE 2: Dashboard modular por roles - DEBE cargarse ANTES del script inline -->
+    <script src="/js/dashboard-modular.js"></script>
+    
+    <script>
+      // CRITICAL FIX: Ensure API_BASE_URL is always available
+      window.API_BASE_URL = window.API_BASE_URL || '/api';
+      
+      const adminToken = localStorage.getItem("razoconnect_admin_token");
+      if (!adminToken) {
+        window.location.href = "/login.html";
+      }
+
+      // FASE 3 - TASK 1: Get user role
+      function getUserRole() {
+        try {
+          const adminData = JSON.parse(localStorage.getItem('razoconnect_admin') || '{}');
+          return (adminData.rol || adminData.role || '').toString().toLowerCase().trim();
+        } catch (error) {
+          return 'admin';
+        }
+      }
+      
+      // Check if role has permission for a module
+      function hasModulePermission(role, module) {
+        const permissions = {
+          'super_admin': ['ventas', 'inventario', 'finanzas', 'reportes', 'compras'],
+          'superadmin': ['ventas', 'inventario', 'finanzas', 'reportes', 'compras'],
+          'super admin': ['ventas', 'inventario', 'finanzas', 'reportes', 'compras'],
+          'admin': ['ventas', 'inventario', 'finanzas', 'reportes', 'compras'],
+          'gerente_finanzas': ['finanzas', 'reportes'],
+          'finanzas': ['finanzas', 'reportes'],
+          'inventarios': ['inventario'],
+          'compras': ['compras']
+        };
+        
+        const rolePerms = permissions[role] || [];
+        return rolePerms.includes(module);
+      }
+
+      // Set current month immediately (before async calls)
+      function setCurrentMonth() {
+        const now = new Date();
+        const mesActual = now.toLocaleString('es-MX', { month: 'long', year: 'numeric' });
+        const mesActualEl = document.getElementById('mesActual');
+        if (mesActualEl) {
+          mesActualEl.textContent = mesActual;
+        }
+      }
+
+      // Load dashboard statistics
+      async function loadDashboardStats() {
+        // FASE 3 - TASK 1: Skip fetch for roles without ventas permission
+        const userRole = getUserRole();
+        if (!hasModulePermission(userRole, 'ventas')) {
+          console.log(`🚫 [DASHBOARD] Rol ${userRole} - No tiene permiso para estadísticas de ventas`);
+          hideCardsForRole(userRole);
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/dashboard-stats`,
+            {
+              method: "GET",
+              headers: {
+                Authorization: `Bearer ${adminToken}`,
+                "Content-Type": "application/json",
+              },
+            }
+          );
+
+          if (response.status === 403) {
+            console.warn('⚠️ [DASHBOARD] 403 Forbidden - Sin permisos para dashboard-stats');
+            hideCardsForRole(userRole);
+            return;
+          }
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+              const stats = data.data;
+
+              // Actualizar mes actual en el título
+              if (stats.mesActual) {
+                document.getElementById("mesActual").textContent = stats.mesActual;
+              }
+
+              // Total pedidos (compacto con tooltip)
+              const totalPedidosEl = document.getElementById("totalPedidos");
+              totalPedidosEl.textContent = formatCompactNumber(stats.totalPedidos);
+              totalPedidosEl.title = `${stats.totalPedidos} pedidos`;
+              
+              const cambioPedidos = calcularCambio(stats.totalPedidos, stats.pedidosMesAnterior);
+              const pedidosCambioContainer = document.getElementById("pedidosCambioContainer");
+              pedidosCambioContainer.className = `admin-stat-change ${cambioPedidos.esPositivo ? 'positive' : 'negative'}`;
+              document.getElementById("pedidosCambio").textContent = 
+                `${cambioPedidos.esPositivo ? '↑' : '↓'} ${cambioPedidos.porcentaje.toFixed(1)}% vs mes anterior`;
+
+              // Ingresos totales (compacto con tooltip)
+              const ingresosTotalesEl = document.getElementById("ingresosTotales");
+              ingresosTotalesEl.textContent = formatCompactNumber(stats.ingresosTotales, true);
+              ingresosTotalesEl.title = formatCurrency(stats.ingresosTotales);
+              
+              const cambioIngresos = calcularCambio(stats.ingresosTotales, stats.utilidadMesAnterior);
+              const ingresosCambioContainer = document.getElementById("ingresosCambioContainer");
+              ingresosCambioContainer.className = `admin-stat-change ${cambioIngresos.esPositivo ? 'positive' : 'negative'}`;
+              document.getElementById("ingresosCambio").textContent = 
+                `${cambioIngresos.esPositivo ? '↑' : '↓'} ${cambioIngresos.porcentaje.toFixed(1)}% vs mes anterior`;
+
+              // Clientes activos
+              document.getElementById("clientesActivos").textContent =
+                formatCompactNumber(stats.clientesActivos);
+              document.getElementById("clientesActivos").title = `${stats.clientesActivos} clientes`;
+              document.getElementById("clientesCambio").textContent = `Total registrados`;
+
+              // Agentes activos
+              document.getElementById("agentesActivos").textContent =
+                formatCompactNumber(stats.agentesActivos);
+              document.getElementById("agentesActivos").title = `${stats.agentesActivos} agentes`;
+              document.getElementById("agentesCambio").textContent = `Total activos`;
+
+              // Valor inventario (compacto con tooltip)
+              const valorVentaEl = document.getElementById("valorInventarioVenta");
+              valorVentaEl.textContent = formatCompactNumber(stats.valorInventarioVenta, true);
+              valorVentaEl.title = formatCurrency(stats.valorInventarioVenta);
+              
+              const valorCostoEl = document.getElementById("valorInventarioCosto");
+              valorCostoEl.textContent = formatCompactNumber(stats.valorInventarioCosto, true);
+              valorCostoEl.title = formatCurrency(stats.valorInventarioCosto);
+
+              // Venta Total (compacto con tooltip)
+              const ventaTotalEl = document.getElementById("ventaTotal");
+              if (ventaTotalEl) {
+                ventaTotalEl.textContent = formatCompactNumber(stats.ventaTotal, true);
+                ventaTotalEl.title = formatCurrency(stats.ventaTotal);
+              }
+
+              // Pedidos Pendientes
+              const pedidosPendientesEl = document.getElementById("pedidosPendientesCount");
+              if (pedidosPendientesEl) {
+                pedidosPendientesEl.textContent = formatCompactNumber(stats.pedidosPendientes);
+                pedidosPendientesEl.title = `${stats.pedidosPendientes} pedidos pendientes`;
+              }
+
+              // Pedidos Entregados
+              const pedidosEntregadosEl = document.getElementById("pedidosEntregados");
+              if (pedidosEntregadosEl) {
+                pedidosEntregadosEl.textContent = formatCompactNumber(stats.pedidosEntregados);
+                pedidosEntregadosEl.title = `${stats.pedidosEntregados} pedidos entregados`;
+              }
+            }
+          }
+        } catch (error) {
+          console.error("Error loading stats:", error);
+          hideCardsForRole(userRole);
+        }
+      }
+      
+      // Hide cards that the role doesn't have permission to see
+      function hideCardsForRole(role) {
+        const cardsToHide = [];
+        
+        if (!hasModulePermission(role, 'ventas')) {
+          cardsToHide.push(
+            document.getElementById('totalPedidos')?.closest('.admin-stat-card'),
+            document.getElementById('ingresosTotales')?.closest('.admin-stat-card'),
+            document.getElementById('clientesActivos')?.closest('.admin-stat-card'),
+            document.getElementById('agentesActivos')?.closest('.admin-stat-card'),
+            document.getElementById('ventaTotal')?.closest('.admin-stat-card'),
+            document.getElementById('pedidosPendientesCount')?.closest('.admin-stat-card'),
+            document.getElementById('pedidosEntregados')?.closest('.admin-stat-card')
+          );
+        }
+        
+        if (!hasModulePermission(role, 'inventario')) {
+          cardsToHide.push(
+            document.getElementById('valorInventarioVenta')?.closest('.admin-stat-card')
+          );
+        }
+        
+        cardsToHide.forEach(card => {
+          if (card) {
+            card.style.display = 'none';
+            console.log('🚫 [DASHBOARD] Ocultando card sin permiso');
+          }
+        });
+      }
+
+      // Format currency helper (exacto)
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat("es-MX", {
+          style: "currency",
+          currency: "MXN",
+        }).format(amount || 0);
+      }
+
+      // Format compact number (K, M, etc.)
+      function formatCompactNumber(number, isCurrency = false) {
+        const options = { notation: "compact", maximumFractionDigits: 1 };
+        if (isCurrency) {
+          options.style = "currency";
+          options.currency = "MXN";
+        }
+        return new Intl.NumberFormat('es-MX', options).format(number || 0);
+      }
+
+      // Calcular cambio porcentual
+      function calcularCambio(actual, anterior) {
+        if (!anterior || anterior === 0) return { porcentaje: 0, esPositivo: actual > 0 };
+        const cambio = ((actual - anterior) / anterior) * 100;
+        return { porcentaje: Math.abs(cambio), esPositivo: cambio >= 0 };
+      }
+
+      function getPedidoStatusBadgeClass(estatus) {
+        const value = (estatus || "").toString().toLowerCase().trim();
+
+        // NUEVOS ESTADOS NORMALIZADOS (Sistema de 6 estados)
+        if (value === "pendiente") return "pedido-estatus-badge pendiente";
+        if (value === "bajo pedido") return "pedido-estatus-badge danger";           // 🔴 Rojo
+        if (value === "combinado") return "pedido-estatus-badge warning";           // 🟠 Naranja
+        if (value === "completo") return "pedido-estatus-badge warning";            // 🟡 Amarillo
+        if (value === "listo para remisionar") return "pedido-estatus-badge primary"; // 🔵 Azul
+        if (value === "surtido completo") return "pedido-estatus-badge success";    // 🟢 Verde
+        // LEGACY - Mapear Surtido Parcial al equivalente nuevo
+        if (value === "surtido parcial" || value === "parcialmente surtido" || value === "parcialmente_surtido") return "pedido-estatus-badge warning";
+        if (value === "confirmado" || value === "surtido") return "pedido-estatus-badge confirmado";
+        if (value === "enviado" || value === "en ruta" || value === "en_ruta" || value === "en-ruta") return "pedido-estatus-badge enviado";
+        if (value === "entregado" || value === "completado") return "pedido-estatus-badge entregado";
+        if (value === "cancelado") return "pedido-estatus-badge cancelado";
+
+        return "pedido-estatus-badge pendiente";
+      }
+
+      // Función para mostrar estado en UI - mapea Surtido Parcial a Combinado
+      function getDisplayStatus(estatus) {
+        const value = (estatus || "").toString().toLowerCase().trim();
+        if (value === "surtido parcial" || value === "parcialmente surtido" || value === "parcialmente_surtido") {
+          return "Combinado";
+        }
+        return estatus;
+      }
+
+      async function loadInventoryValuation() {
+        // FASE 5 - TAREA 2: Solo cargar valuación para roles con acceso a inventario
+        const userRole = getUserRole();
+        
+        if (!hasModulePermission(userRole, 'inventario')) {
+          console.log(`🚫 [DASHBOARD] Rol ${userRole} - No tiene permiso para valuación de inventario`);
+          // Ocultar las tarjetas de valuación si existen
+          const ventaElement = document.getElementById("valorInventarioVenta");
+          const costoElement = document.getElementById("valorInventarioCosto");
+          if (ventaElement && ventaElement.closest('.admin-stat-card')) {
+            ventaElement.closest('.admin-stat-card').style.display = 'none';
+          }
+          if (costoElement && costoElement.closest('.admin-stat-card')) {
+            costoElement.closest('.admin-stat-card').style.display = 'none';
+          }
+          return; // No hacer fetch
+        }
+        
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/reportes/valuacion-inventario`,
+            {
+              method: "GET",
+              headers: {
+                Authorization: `Bearer ${adminToken}`,
+                "Content-Type": "application/json",
+              },
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error("No se pudo obtener la valuación de inventario");
+          }
+
+          const data = await response.json();
+          if (data.success && data.data) {
+            const valorVenta =
+              typeof data.data.valorVenta !== "undefined"
+                ? data.data.valorVenta
+                : data.data.valorTotal;
+            const valorCosto =
+              typeof data.data.valorCosto !== "undefined"
+                ? data.data.valorCosto
+                : null;
+
+            const ventaElement = document.getElementById(
+              "valorInventarioVenta"
+            );
+            const costoElement = document.getElementById(
+              "valorInventarioCosto"
+            );
+
+            if (ventaElement) {
+              ventaElement.textContent = formatCurrency(valorVenta || 0);
+            }
+            if (costoElement && valorCosto !== null) {
+              costoElement.textContent = formatCurrency(valorCosto);
+            }
+          }
+        } catch (error) {
+          console.error("Error al cargar la valuación de inventario:", error);
+          
+          // Si es 403, ocultar las cards sin mostrar error
+          if (error.message && error.message.includes('403')) {
+            const ventaElement = document.getElementById("valorInventarioVenta");
+            const costoElement = document.getElementById("valorInventarioCosto");
+            if (ventaElement && ventaElement.closest('.admin-stat-card')) {
+              ventaElement.closest('.admin-stat-card').style.display = 'none';
+            }
+            if (costoElement && costoElement.closest('.admin-stat-card')) {
+              costoElement.closest('.admin-stat-card').style.display = 'none';
+            }
+            console.warn('⚠️ [DASHBOARD] Sin permisos para valuación de inventario - Cards ocultadas');
+          } else if (typeof showToast === "function") {
+            showToast("No se pudo cargar la valuación de inventario", "error");
+          }
+        }
+      }
+
+      // Load recent orders (REAL DATA from database)
+      // CRITICAL FIX: Only execute if API object exists
+      async function loadRecentOrders() {
+        if (typeof API === 'undefined') {
+          console.error('❌ [DASHBOARD] API no disponible, no se pueden cargar pedidos');
+          return;
+        }
+        const userRole = getUserRole();
+        const loadingOrders = document.getElementById("loadingOrders");
+        const ordersTable = document.getElementById("ordersTable");
+        const emptyOrders = document.getElementById("emptyOrders");
+        const ordersTableBody = document.getElementById("ordersTableBody");
+
+        try {
+          loadingOrders.style.display = "flex";
+          ordersTable.style.display = "none";
+          emptyOrders.style.display = "none";
+
+          // Fetch REAL orders from database
+          const response = await fetch(`${API_BASE_URL}/admin/pedidos`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${adminToken}`,
+              "Content-Type": "application/json",
+            },
+          });
+
+          if (response.status === 403) {
+            console.warn('⚠️ [DASHBOARD] 403 Forbidden - Sin permisos para ver pedidos');
+            loadingOrders.style.display = "none";
+            emptyOrders.innerHTML = `
+              <div class="empty-state-icon">🔒</div>
+              <h3 class="empty-state-title">Sin permisos</h3>
+              <p class="empty-state-text">No tienes acceso para ver pedidos</p>
+            `;
+            emptyOrders.style.display = "block";
+            return;
+          }
+
+          if (!response.ok) throw new Error("Error al cargar pedidos");
+
+          const data = await response.json();
+
+          if (data.success && data.data && data.data.length > 0) {
+            // Mostrar solo los últimos 5 pedidos
+            const recentOrders = data.data.slice(0, 5);
+            
+            // FASE 5 - TAREA 3: Detectar rol para ocultar columnas financieras
+            const userRole = getUserRole();
+            const isInventarios = userRole === 'inventarios';
+
+            ordersTableBody.innerHTML = recentOrders
+              .map((order) => {
+                const badgeClass = getPedidoStatusBadgeClass(order.estatus);
+                
+                // FASE 5 - TAREA 3: Resaltar pedidos surtidos en verde
+                const estatusLower = (order.estatus || '').toString().toLowerCase().trim();
+                const isSurtido = estatusLower === 'surtido' || estatusLower === 'confirmado';
+                const rowStyle = isSurtido ? 'background-color: #d1e7dd !important;' : '';
+
+                return `
+              <tr style="${rowStyle}">
+                <td><strong>#${order.pedidoId}</strong></td>
+                <td>${order.clienteNombre}</td>
+                <td>${new Date(order.fechaPedido).toLocaleDateString(
+                  "es-MX"
+                )}</td>
+                ${!isInventarios ? `<td><strong>${formatCurrency(order.montoTotal)}</strong></td>` : ''}
+                <td><span class=\"${badgeClass}\">${getDisplayStatus(order.estatus)}</span></td>
+                <td>
+                  <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;" 
+                    onclick="verDetallePedido(${order.pedidoId})">
+                    Ver detalles
+                  </button>
+                </td>
+              </tr>
+            `;
+              })
+              .join("");
+            
+            // FASE 5 - TAREA 3: Ocultar columna "Total" del header si es inventarios
+            const totalHeader = ordersTable.querySelector('thead th:nth-child(4)');
+            if (totalHeader && isInventarios) {
+              totalHeader.style.display = 'none';
+            }
+            
+            ordersTable.style.display = "table";
+          } else {
+            emptyOrders.style.display = "block";
+          }
+        } catch (error) {
+          console.error("Error loading orders:", error);
+          
+          // Don't show toast for permission errors
+          if (!error.message || !error.message.includes('403')) {
+            if (typeof showToast === "function") {
+              showToast("Error al cargar pedidos recientes", "error");
+            }
+          }
+          
+          emptyOrders.style.display = "block";
+        } finally {
+          loadingOrders.style.display = "none";
+        }
+      }
+
+      // Ver detalle de pedido: navegar directo a la página de detalle
+      function verDetallePedido(pedidoId) {
+        if (!pedidoId) return;
+        sessionStorage.setItem("_navigating", "true");
+        localStorage.setItem("_nav_timestamp", Date.now().toString());
+        window.location.href = `/admin/pedido-detalle.html?id=${pedidoId}`;
+      }
+
+      // Navigation handling
+      const navPlaceholderLinks = document.querySelectorAll(
+        ".admin-nav-link[data-module]"
+      );
+      navPlaceholderLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          // Remove active class from all placeholder links
+          navPlaceholderLinks.forEach((l) => l.classList.remove("active"));
+          link.classList.add("active");
+
+          // Update page title if header exists
+          const pageTitle = document.getElementById("pageTitle");
+          if (pageTitle) {
+            const moduleName =
+              link.querySelector("span:last-child").textContent;
+            pageTitle.textContent = moduleName;
+          }
+
+          // Show toast for modules not implemented yet
+          const moduleName = link.querySelector("span:last-child").textContent;
+          showToast(`Módulo "${moduleName}" próximamente disponible`, "info");
+        });
+      });
+
+      // Initialize dashboard
+      setCurrentMonth(); // Set month immediately
+      loadDashboardStats();
+      loadInventoryValuation();
+      loadRecentOrders();
+    </script>
+
+    <!-- Sidebar & Header Loaders -->
+    <!-- Utilidades compartidas -->
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
+    
+    <script src="/js/token-validator.js"></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/sidebar-toggle.js" defer></script>
+    <script src="/js/components/admin-sidebar-loader.js"></script>
+    <script src="/js/components/admin-header-loader.js"></script>
+    <script src="/js/instructional-banner.js"></script>
+  </body>
+</html>

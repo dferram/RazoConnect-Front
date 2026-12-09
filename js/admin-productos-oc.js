@@ -543,7 +543,7 @@ window.addVarianteToOC = function addVarianteToOC(varianteId) {
 };
 
 function goBackToOC() {
-  window.location.href = "/admin-crear-oc.html";
+  window.location.href = "/admin/crear-oc.html";
 }
 
 function exportarAExcel() {

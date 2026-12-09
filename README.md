@@ -1,4 +1,4 @@
-# RazoConnect — Frontend
+# RazoConnect-Front
 
 Sitio estático (HTML/CSS/JS puro, sin build) del sistema Razo.
 
@@ -8,7 +8,11 @@ carpeta `SistemaPedidos/`). Este front se adapta para consumirlo como API.
 ## Estructura
 
 ```
-├── *.html            97 páginas (tienda, agente-*, admin-*, staff-*, errores)
+├── admin/            54 páginas de administración
+├── agente/           8 páginas del portal de agentes
+├── staff/            notificaciones de staff
+├── *.html            páginas públicas y de cliente
+│                     (tienda, carrito, cuenta, errores, legales)
 ├── css/              estilos
 ├── js/               lógica de pantalla
 │   ├── api.js        cliente HTTP principal (apunta a la API)
@@ -20,7 +24,7 @@ carpeta `SistemaPedidos/`). Este front se adapta para consumirlo como API.
 
 ## Desarrollo local
 
-Servir la carpeta como estático (las rutas `/js`, `/css`, `/icon` son absolutas):
+Servir la carpeta como estático (todas las rutas son absolutas desde `/`):
 
 ```bash
 python3 -m http.server 8080

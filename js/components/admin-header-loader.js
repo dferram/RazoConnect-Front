@@ -231,7 +231,7 @@
       divider1.className = "dropdown-divider";
 
       const linkNotificaciones = document.createElement("a");
-      linkNotificaciones.href = "/staff-notificaciones.html";
+      linkNotificaciones.href = "/staff/notificaciones.html";
       linkNotificaciones.className = "dropdown-item";
       linkNotificaciones.style.position = "relative";
       linkNotificaciones.innerHTML = `<i class="bi bi-bell"></i> Notificaciones<span id="notificationBadgeAdmin" class="notification-badge" style="display: none; position: absolute; top: 50%; right: 12px; transform: translateY(-50%); background: #EF4444; border-radius: 50%; width: 8px; height: 8px; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></span>`;
@@ -243,7 +243,7 @@
 
       if (isSuperAdmin) {
         const linkAgregarAdmin = document.createElement("a");
-        linkAgregarAdmin.href = "/admin-nuevo-admin.html";
+        linkAgregarAdmin.href = "/admin/nuevo-admin.html";
         linkAgregarAdmin.className = "dropdown-item";
         linkAgregarAdmin.innerHTML = `<i class="bi bi-person-plus"></i> Agregar Admin`;
         itemsFragment.appendChild(linkAgregarAdmin);

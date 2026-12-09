@@ -125,7 +125,7 @@
       tdAcc.style.whiteSpace = "nowrap";
 
       const btnDetalle = document.createElement("a");
-      btnDetalle.href = `/admin-edocuenta-detalle.html?proveedorId=${encodeURIComponent(
+      btnDetalle.href = `/admin/edocuenta-detalle.html?proveedorId=${encodeURIComponent(
         safeText(c.proveedorId)
       )}`;
       btnDetalle.className = "btn btn-secondary";

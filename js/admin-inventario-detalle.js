@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             text: 'No se especificó una sesión de inventario',
             confirmButtonColor: '#F97316'
         }).then(() => {
-            window.location.href = '/admin-inventario-reportes.html';
+            window.location.href = '/admin/inventario-reportes.html';
         });
         return;
     }
@@ -80,7 +80,7 @@ async function cargarDetalleSesion() {
             text: 'No se pudieron cargar los detalles de la sesión',
             confirmButtonColor: '#F97316'
         }).then(() => {
-            window.location.href = '/admin-inventario-reportes.html';
+            window.location.href = '/admin/inventario-reportes.html';
         });
     }
 }

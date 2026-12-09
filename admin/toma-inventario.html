@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditoría de Inventario (Doble Ciego) - Admin RazoConnect</title>
+    <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Core Scripts - ORDEN CRÍTICO: api.js debe cargarse primero -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard-admin.js"></script>
+    
+
+    <!-- MISIÓN 1: jsPDF para generación de reportes PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- SISTEMA DE RENOVACIÓN DE TOKENS -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+      <link rel="stylesheet" href="/css/mobile-responsive.css" />
+  </head>
+  <body data-page-title="Toma de inventario">
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar-container"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <div id="admin-header-container"></div>
+
+        <div class="admin-content" style="display: grid; gap: 1.25rem">
+          <!-- Instructional Banner -->
+          <div id="instructionalBanner" class="instructional-banner">
+            <p>
+              💡 <strong>Auditoría de Inventario (Doble Ciego):</strong> Sistema de conteo doble ciego para auditorías de inventario. Crea sesiones de auditoría, registra conteos sin ver el stock actual y genera reportes PDF con discrepancias. Ideal para auditorías mensuales o anuales.
+            </p>
+            <button class="instructional-banner-close" title="Cerrar">
+              ×
+            </button>
+          </div>
+
+          <section class="admin-card" style="padding: 1.5rem">
+            <h2 style="margin: 0 0 1.5rem 0; font-size: 1.75rem; font-weight: 800; color: #1f2937;">Auditoría de Inventario</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <!-- Columna Izquierda: Crear Sesión -->
+              <div id="crearSesionBlock">
+                <label for="sesionNombre" class="form-label" style="font-weight: 600; color: #374151; margin-bottom: 0.5rem;">Nueva sesión</label>
+                <div style="display: flex; gap: 0.75rem;">
+                  <input
+                    id="sesionNombre"
+                    class="form-input"
+                    placeholder="Ej: Auditoría Sucursal Centro"
+                    style="flex: 1; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;"
+                  />
+                  <button
+                    type="button"
+                    id="btnCrearSesion"
+                    class="btn btn-primary"
+                    style="background: #F97316; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; white-space: nowrap;"
+                  >
+                    Crear
+                  </button>
+                </div>
+              </div>
+
+              <!-- Columna Derecha: Sesión Activa -->
+              <div>
+                <label for="sesionSelect" class="form-label" style="font-weight: 600; color: #374151; margin-bottom: 0.5rem;">Sesión activa</label>
+                <select id="sesionSelect" class="form-input" style="max-width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+                  <option value="">Selecciona una sesión…</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Información de Sesión -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1rem; background: #f9fafb; border-radius: 0.75rem;">
+              <div>
+                <div style="font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Estatus</div>
+                <div id="sesionEstatus" style="font-weight: 700; font-size: 1rem; color: #1f2937;">—</div>
+                <div id="sesionStats" style="font-size: 0.85rem; color: #6b7280; margin-top: 0.25rem;">—</div>
+              </div>
+
+              <!-- MISIÓN 3: Admin Responsable -->
+              <div>
+                <div style="font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Admin Responsable</div>
+                <div id="sesionAdminResponsable" style="font-weight: 600; font-size: 0.95rem; color: #1f2937;">
+                  <i class="bi bi-person-badge" style="color: #f97316; margin-right: 0.25rem;"></i>
+                  <span>—</span>
+                </div>
+              </div>
+
+              <div id="agenteAsignadoBlock">
+                <div style="font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Agente Asignado</div>
+                <div id="agenteAsignadoNombre" style="font-weight: 700; font-size: 1rem; color: #F97316;">—</div>
+                <button
+                  type="button"
+                  id="btnAsignarAgente"
+                  class="btn btn-sm"
+                  style="background: #F97316; color: white; border: none; padding: 0.5rem 1rem; font-size: 0.85rem; margin-top: 0.5rem; border-radius: 0.375rem; font-weight: 600; display: none;"
+                  onclick="mostrarModalAsignarAgente()"
+                >
+                  Asignar Agente
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-card" style="padding: 1.5rem">
+            <!-- Pill Buttons para Modos -->
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem; padding: 0.5rem; background: #f9fafb; border-radius: 0.75rem; width: fit-content;">
+              <button
+                class="mode-pill-btn active"
+                id="operador-tab"
+                type="button"
+              >
+                Modo Operador
+              </button>
+              <button
+                class="mode-pill-btn"
+                id="auditor-tab"
+                type="button"
+              >
+                Modo Auditor (Tablero)
+              </button>
+            </div>
+
+            <div class="tab-content" style="padding-top: 1rem">
+              <!-- Operador -->
+              <div id="operador" role="tabpanel">
+                <!-- Barra de Filtros Unificada -->
+                <div class="filters-bar">
+                  <div class="filters-grid">
+                    <div class="form-group" style="margin: 0">
+                      <label for="searchInput" class="form-label" style="font-weight: 600; color: #374151; font-size: 0.875rem;">Buscar</label>
+                      <input
+                        id="searchInput"
+                        type="text"
+                        class="form-input"
+                        placeholder="Buscar por nombre, medida, color o SKU..."
+                        style="padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;"
+                      />
+                    </div>
+
+                    <div class="form-group" style="margin: 0">
+                      <label for="filterCategoria" class="form-label" style="font-weight: 600; color: #374151; font-size: 0.875rem;">Categoría</label>
+                      <select id="filterCategoria" class="form-input form-select" style="padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+                        <option value="">Todas</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" style="margin: 0">
+                      <label for="filterMedida" class="form-label" style="font-weight: 600; color: #374151; font-size: 0.875rem;">Medidas</label>
+                      <select id="filterMedida" class="form-input form-select" style="padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+                        <option value="">Todas</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Indicador de Último Registro -->
+                <div
+                  id="ultimoRegistro"
+                  style="
+                    padding: 0.75rem 1rem;
+                    background: #f0f9ff;
+                    border: 1px solid #bae6fd;
+                    border-radius: 0.75rem;
+                    color: #0369a1;
+                    margin-bottom: 1rem;
+                    display: none;
+                  "
+                >
+                  <strong>✓ Último registro:</strong> <span id="ultimoRegistroTexto">—</span>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="shelfLoading" class="loading" style="display: none">
+                  <div class="spinner"></div>
+                </div>
+
+                <!-- Resumen de Resultados -->
+                <div id="shelfSummary" style="color: #6b7280; font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; padding-left: 0.25rem;"></div>
+
+                <!-- Grilla de Productos (Estantería) -->
+                <div id="productShelf" class="inventory-shelf-grid"></div>
+
+                <!-- Estado Vacío -->
+                <div id="emptyShelf" style="display: none">
+                  <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <h3 class="empty-state-title">No se encontraron productos</h3>
+                    <p class="empty-state-text">Prueba con otro término o ajusta los filtros.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Auditor -->
+              <div id="auditor" role="tabpanel" class="d-none">
+                <!-- MISIÓN 2: Banner de Modo Histórico (Read-Only) -->
+                <div
+                  id="bannerHistorico"
+                  style="
+                    display: none;
+                    padding: 1rem 1.5rem;
+                    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                    color: white;
+                    border-radius: 0.75rem;
+                    margin-bottom: 1rem;
+                    font-weight: 600;
+                    text-align: center;
+                    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+                  "
+                >
+                  <i class="bi bi-lock-fill" style="margin-right: 0.5rem;"></i>
+                  VISUALIZANDO HISTÓRICO - SESIÓN CERRADA
+                  <div style="font-size: 0.85rem; font-weight: 400; margin-top: 0.25rem; opacity: 0.9;">
+                    Esta sesión está cerrada y no permite ediciones
+                  </div>
+                </div>
+
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 0.75rem;
+                    flex-wrap: wrap;
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+                    <button
+                      type="button"
+                      id="btnRefrescar"
+                      class="btn btn-outline-secondary"
+                    >
+                      Refrescar
+                    </button>
+                    <button
+                      type="button"
+                      id="btnAplicar"
+                      class="btn btn-primary"
+                      style="background: var(--razo-orange, #f97316); border: none"
+                      disabled
+                    >
+                      Aplicar Inventario
+                    </button>
+                    <!-- MISIÓN 2: Botón Cerrar Inventario Final -->
+                    <button
+                      type="button"
+                      id="btnCerrarSesion"
+                      class="btn btn-success"
+                      style="background: #10b981; border: none; display: none;"
+                      disabled
+                    >
+                      <i class="bi bi-check-circle-fill"></i> Cerrar Inventario Final
+                    </button>
+                    <!-- MISIÓN 1: Botón Descargar PDF -->
+                    <button
+                      type="button"
+                      id="btnDescargarPDF"
+                      class="btn btn-info"
+                      style="background: #3b82f6; border: none; color: white; display: none;"
+                      disabled
+                    >
+                      <i class="bi bi-file-earmark-pdf-fill"></i> Descargar PDF
+                    </button>
+                  </div>
+
+                  <div
+                    id="aplicarHint"
+                    style="font-size: 0.9rem; color: #6b7280"
+                  >
+                    —
+                  </div>
+                </div>
+
+                <div id="dashboardLoading" class="loading" style="display: none">
+                  <div class="spinner"></div>
+                </div>
+
+                <!-- MISIÓN 4: Barra de Filtros Avanzados -->
+                <div id="filtrosAvanzados" style="display: none; background: #f8fafc; border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem;">
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end;">
+                    <div>
+                      <label for="filterCategoriaAuditor" style="display: block; font-weight: 600; color: #374151; font-size: 0.875rem; margin-bottom: 0.5rem;">
+                        Filtrar por Categoría
+                      </label>
+                      <select id="filterCategoriaAuditor" class="form-select" style="padding: 0.5rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+                        <option value="">Todas las categorías</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="filterOrden" style="display: block; font-weight: 600; color: #374151; font-size: 0.875rem; margin-bottom: 0.5rem;">
+                        Ordenar por
+                      </label>
+                      <select id="filterOrden" class="form-select" style="padding: 0.5rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+                        <option value="cronologico">Cronológico (orden de registro)</option>
+                        <option value="az">A-Z (Nombre)</option>
+                        <option value="za">Z-A (Nombre)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-responsive" style="overflow-x: auto; border-radius: 0.75rem;">
+                  <table class="admin-table" id="dashboardTable" style="display: none; min-width: 800px;">
+                    <thead>
+                      <tr>
+                        <th style="white-space: nowrap;">SKU</th>
+                        <th style="white-space: nowrap;">Producto</th>
+                        <th style="white-space: nowrap;">Medida</th>
+                        <th style="white-space: nowrap;">Color</th>
+                        <th style="white-space: nowrap;">Estatus</th>
+                        <th style="width: 220px; white-space: nowrap;">Detalle</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboardTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal de Variantes -->
+    <div id="variantesModal" class="modal">
+      <div class="modal-dialog modal-xl">
+        <div
+          class="modal-content"
+          style="
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1200px;
+          "
+        >
+          <div
+            class="modal-header"
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 1.5rem;
+              padding-bottom: 1rem;
+              border-bottom: 2px solid #f5f1ed;
+            "
+          >
+            <div>
+              <h2 id="variantesModalTitle" style="margin: 0; font-size: 1.35rem; color: #2d3748">
+                Variantes
+              </h2>
+              <div id="variantesModalSubtitle" style="margin-top: 0.35rem; font-size: 0.9rem; color: var(--razo-gray-warm)">
+                Registra la cantidad en existencia de cada variante.
+              </div>
+            </div>
+            <button
+              class="modal-close"
+              onclick="closeVariantesModal()"
+              style="
+                background: none;
+                border: none;
+                font-size: 2rem;
+                cursor: pointer;
+                color: #6b5d57;
+                line-height: 1;
+                padding: 0;
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                transition: all 0.2s;
+              "
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div id="variantesModalBody" style="overflow-x: auto">
+              <table class="admin-table" style="min-width: 760px">
+                <thead>
+                  <tr>
+                    <th>Imagen</th>
+                    <th>Variante / SKU</th>
+                    <th style="width: 140px">Stock Actual</th>
+                    <th style="width: 150px">Cantidad</th>
+                    <th style="width: 120px">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="variantesTableBody"></tbody>
+              </table>
+            </div>
+
+            <div style="margin-top: 1.5rem; margin-bottom: 1rem; display: flex; justify-content: flex-end;">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="closeVariantesModal()"
+                style="padding: 0.7rem 1.2rem"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Utilidades compartidas -->
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
+    
+    <script src="/js/components/admin-header-loader.js"></script>
+    <script src="/js/components/admin-sidebar-loader.js"></script>
+    <script src="/js/auth-manager.js"></script><script src="/js/components/admin-header-loader.js"></script>
+    <script src="/js/instructional-banner.js"></script>
+    <script src="/js/components/user-profile.js"></script>
+    <script src="/js/admin-header-dropdown.js"></script>
+
+    <style>
+      /* Pill Buttons para Modos */
+      .mode-pill-btn {
+        padding: 0.625rem 1.5rem;
+        border: 2px solid #e5e7eb;
+        background: white;
+        color: #6b7280;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .mode-pill-btn:hover {
+        border-color: #F97316;
+        color: #F97316;
+        background: #fff7ed;
+      }
+
+      .mode-pill-btn.active {
+        background: #F97316;
+        color: white;
+        border-color: #F97316;
+      }
+
+      /* Barra de Filtros Unificada */
+      .filters-bar {
+        background: #f8fafc;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .filters-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 1rem;
+        align-items: end;
+      }
+
+      @media (max-width: 768px) {
+        .filters-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Grid de Productos */
+      .inventory-shelf-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
+
+      /* Tarjetas de Producto - Estilo Nike/RazoConnect */
+      .inventory-card {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .inventory-card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        transform: translateY(-4px);
+      }
+
+      .inventory-card.registered {
+        border: 2px solid #22c55e;
+        box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+      }
+
+      .inventory-card-img {
+        width: 100%;
+        height: 200px;
+        background: #f9fafb;
+        object-fit: cover;
+        display: block;
+      }
+
+      .inventory-card-body {
+        padding: 1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        flex: 1;
+      }
+
+      .inventory-card-title {
+        margin: 0;
+        font-weight: 700;
+        color: #111827;
+        font-size: 1.0625rem;
+        line-height: 1.3;
+        min-height: 2.6rem;
+      }
+
+      .inventory-card-meta {
+        font-size: 0.875rem;
+        color: #6b7280;
+        line-height: 1.5;
+      }
+
+      .inventory-card-footer {
+        padding: 0.875rem 1.25rem;
+        background: #f9fafb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .inventory-qty-input {
+        flex: 1;
+        padding: 0.6rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .inventory-qty-input:focus {
+        outline: none;
+        border-color: var(--razo-orange);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+      }
+
+      .inventory-register-btn {
+        padding: 0.6rem 1rem;
+        background: var(--razo-orange);
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .inventory-register-btn:hover {
+        background: #ea580c;
+        transform: translateY(-1px);
+      }
+
+      .inventory-register-btn:disabled {
+        background: #d1d5db;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .inventory-registered-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.75rem;
+        background: #dcfce7;
+        color: #166534;
+        border-radius: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      @media (max-width: 768px) {
+        .inventory-shelf-grid {
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .inventory-shelf-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .filters-bar {
+          padding: 1rem;
+        }
+      }
+
+      /* MISIÓN 3: Responsive table styling */
+      .table-responsive {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      @media (max-width: 992px) {
+        .admin-table {
+          font-size: 0.875rem;
+        }
+
+        .admin-table th,
+        .admin-table td {
+          padding: 0.65rem 0.75rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .admin-table {
+          font-size: 0.8125rem;
+        }
+
+        .admin-table th,
+        .admin-table td {
+          padding: 0.5rem 0.6rem;
+        }
+
+        .table-responsive {
+          border: 1px solid #e5e7eb;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        overflow-y: auto;
+      }
+
+      .modal-content {
+        animation: modalSlideIn 0.3s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .modal-close:hover {
+        background-color: var(--razo-gray-light);
+        color: var(--razo-orange);
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+
+    <script>
+      const crearSesionBlock = document.getElementById("crearSesionBlock");
+      const auditorTabLi = document.getElementById("auditorTabLi");
+
+      const sesionNombre = document.getElementById("sesionNombre");
+      const btnCrearSesion = document.getElementById("btnCrearSesion");
+      const sesionSelect = document.getElementById("sesionSelect");
+      const sesionEstatus = document.getElementById("sesionEstatus");
+      const sesionStats = document.getElementById("sesionStats");
+
+      const searchInput = document.getElementById("searchInput");
+      const filterCategoria = document.getElementById("filterCategoria");
+      const filterMedida = document.getElementById("filterMedida");
+      const productShelf = document.getElementById("productShelf");
+      const emptyShelf = document.getElementById("emptyShelf");
+      const shelfLoading = document.getElementById("shelfLoading");
+      const shelfSummary = document.getElementById("shelfSummary");
+      const ultimoRegistro = document.getElementById("ultimoRegistro");
+      const ultimoRegistroTexto = document.getElementById("ultimoRegistroTexto");
+
+      const btnRefrescar = document.getElementById("btnRefrescar");
+      const btnAplicar = document.getElementById("btnAplicar");
+      const btnCerrarSesion = document.getElementById("btnCerrarSesion");
+      const btnDescargarPDF = document.getElementById("btnDescargarPDF");
+      const bannerHistorico = document.getElementById("bannerHistorico");
+      const aplicarHint = document.getElementById("aplicarHint");
+      const dashboardLoading = document.getElementById("dashboardLoading");
+      const dashboardTable = document.getElementById("dashboardTable");
+      const dashboardTbody = document.getElementById("dashboardTbody");
+      
+      // MISIÓN 4: Referencias a filtros avanzados
+      const filtrosAvanzados = document.getElementById("filtrosAvanzados");
+      const filterCategoriaAuditor = document.getElementById("filterCategoriaAuditor");
+      const filterOrden = document.getElementById("filterOrden");
+
+      const state = {
+        sesionId: null,
+        sesionEstatus: null,
+        sesionCreadorNombre: null, // Nombre del admin que creó la sesión
+        filas: [],
+        filasOriginales: [], // MISIÓN 4: Guardar orden original
+        isAgente: false,
+        catalogo: [],
+        filteredProducts: [],
+        registeredVariants: new Set(),
+        variantesPorProducto: new Map(),
+        varianteById: new Map(),
+        productoById: new Map(),
+        productoModalActualId: null,
+      };
+
+      // MISIÓN 2: Función para limpiar completamente el estado de la sesión anterior
+      const clearSessionState = () => {
+        console.log('🧹 [AISLAMIENTO] Limpiando estado de sesión anterior...');
+        
+        // Limpiar datos de auditoría
+        state.filas = [];
+        state.registeredVariants.clear();
+        
+        // Limpiar dashboard
+        if (dashboardTbody) {
+          dashboardTbody.innerHTML = '';
+        }
+        
+        // Limpiar último registro
+        const ultimoRegistro = document.getElementById('ultimoRegistro');
+        if (ultimoRegistro) {
+          ultimoRegistro.style.display = 'none';
+        }
+        
+        // Limpiar localStorage de sesión anterior
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('sesion_')) {
+            keysToRemove.push(key);
+          }
+        }
+        keysToRemove.forEach(key => localStorage.removeItem(key));
+        
+        console.log('✅ [AISLAMIENTO] Estado limpiado correctamente');
+      };
+
+      const getAdminDataForAudit = () => {
+        if (typeof window.getAdminData === "function") {
+          return window.getAdminData();
+        }
+        const raw = localStorage.getItem("razoconnect_admin");
+        if (!raw) return null;
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      };
+
+      const detectIsAgente = () => {
+        const adminData = getAdminDataForAudit();
+        if (!adminData) return false;
+
+        const rol = adminData.rol ? String(adminData.rol).toLowerCase() : "";
+        if (rol === "agente") return true;
+
+        if (Array.isArray(adminData.roles)) {
+          return adminData.roles.some(
+            (r) => r && String(r).toLowerCase() === "agente"
+          );
+        }
+
+        const origen = adminData.origen || adminData.adminSource;
+        if (origen && String(origen).toLowerCase() === "agent") return true;
+
+        return false;
+      };
+
+      const applyRoleRestrictions = () => {
+        state.isAgente = detectIsAgente();
+
+        if (state.isAgente) {
+          if (crearSesionBlock) crearSesionBlock.style.display = "none";
+          if (btnAplicar) btnAplicar.style.display = "none";
+          if (btnRefrescar) btnRefrescar.style.display = "none";
+          if (auditorTabLi) auditorTabLi.style.display = "none";
+
+          // Forzar pestaña Operador para agentes
+          try {
+            if (typeof cambiarVistaInventario === 'function') {
+              cambiarVistaInventario('operador');
+            } else {
+              // Fallback manual si la función aún no está definida
+              const opTabBtn = document.getElementById("operador-tab");
+              const audTabBtn = document.getElementById("auditor-tab");
+              const operadorPanel = document.getElementById('operador');
+              const auditorPanel = document.getElementById('auditor');
+              
+              if (opTabBtn && audTabBtn && operadorPanel && auditorPanel) {
+                opTabBtn.classList.add('active');
+                audTabBtn.classList.remove('active');
+                operadorPanel.classList.remove('d-none');
+                auditorPanel.classList.add('d-none');
+              }
+            }
+          } catch (e) {
+            console.error('Error al forzar tab operador:', e);
+          }
+        }
+      };
+
+      const toast = (icon, title) =>
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon,
+          title,
+          showConfirmButton: false,
+          timer: 1600,
+          timerProgressBar: true,
+        });
+
+      const setDashboardLoading = (loading) => {
+        dashboardLoading.style.display = loading ? "block" : "none";
+      };
+
+      const safeText = (v) => (v == null ? "" : String(v));
+
+      const escapeHtml = (value) => {
+        return (value || "").toString().replace(/[&<>"']/g, (c) => {
+          switch (c) {
+            case "&": return "&amp;";
+            case "<": return "&lt;";
+            case ">": return "&gt;";
+            case '"': return "&quot;";
+            case "'": return "&#39;";
+            default: return c;
+          }
+        });
+      };
+
+      const setShelfLoading = (loading) => {
+        if (shelfLoading) shelfLoading.style.display = loading ? "flex" : "none";
+      };
+
+      const normalizeText = (value) => {
+        return (value || "").toString().trim().toLowerCase();
+      };
+
+      async function loadCategorias() {
+        try {
+          const resp = await apiCall("/admin/categorias", { method: "GET" });
+          if (!resp.ok) return;
+          
+          const categorias = Array.isArray(resp.data?.data?.categorias) ? resp.data.data.categorias : [];
+          
+          if (filterCategoria) {
+            categorias.forEach((c) => {
+              const opt = document.createElement("option");
+              opt.value = c.categoriaId;
+              opt.textContent = c.nombre;
+              filterCategoria.appendChild(opt);
+            });
+          }
+        } catch (e) {
+          console.error("Error cargando categorías:", e);
+        }
+      }
+
+      async function loadMedidas() {
+        try {
+          const resp = await apiCall("/admin/medidas-existentes", { method: "GET" });
+          if (!resp.ok) return;
+          
+          const medidas = Array.isArray(resp.data?.data?.medidas) ? resp.data.data.medidas : [];
+          
+          if (filterMedida) {
+            medidas.forEach((m) => {
+              const opt = document.createElement("option");
+              opt.value = m;
+              opt.textContent = m;
+              filterMedida.appendChild(opt);
+            });
+          }
+        } catch (e) {
+          console.error("Error cargando medidas:", e);
+        }
+      }
+
+      async function loadProductCatalog() {
+        setShelfLoading(true);
+        let resp = null;
+        
+        try {
+          resp = await apiCall(
+            "/admin/productos/buscar-compra?all=1",
+            { method: "GET" }
+          );
+
+          if (!resp.ok) {
+            console.error("❌ Respuesta no exitosa del servidor:");
+            console.error("Status:", resp.status);
+            console.error("Response data:", JSON.stringify(resp.data, null, 2));
+            throw new Error(resp.data?.message || "Error al cargar catálogo");
+          }
+
+          const resultados = Array.isArray(resp.data?.data?.resultados)
+            ? resp.data.data.resultados
+            : [];
+
+          console.log(`✅ Catálogo cargado: ${resultados.length} variantes encontradas`);
+
+          state.variantesPorProducto = new Map();
+          state.varianteById = new Map();
+          state.productoById = new Map();
+
+          for (const v of resultados) {
+            const pid = Number.parseInt(v.productoid, 10);
+            const vid = Number.parseInt(v.varianteid, 10);
+            if (!Number.isInteger(pid) || pid <= 0) continue;
+
+            if (Number.isInteger(vid) && vid > 0) {
+              state.varianteById.set(vid, v);
+            }
+
+            if (!state.variantesPorProducto.has(pid)) state.variantesPorProducto.set(pid, []);
+            state.variantesPorProducto.get(pid).push(v);
+
+            if (!state.productoById.has(pid)) {
+              state.productoById.set(pid, {
+                productoid: pid,
+                proveedorid: v.proveedorid ?? null,
+                categoriaid: v.categoriaid ?? null,
+                nombreproducto: v.nombreproducto || null,
+                sku_maestro: v.sku_maestro || null,
+                medidasSet: new Set(),
+                variantes: [],
+                searchText: "",
+              });
+            }
+
+            const p = state.productoById.get(pid);
+            if (v.medidas) p.medidasSet.add(String(v.medidas));
+            p.variantes.push(v);
+          }
+
+          state.catalogo = Array.from(state.productoById.values()).map((p) => {
+            // Construir texto de búsqueda incluyendo nombre, SKUs, medidas y colores
+            const skus = (p.variantes || []).map((vv) => (vv.sku || "").toString()).join(" ");
+            const medidas = Array.from(p.medidasSet || []).join(" ");
+            const colores = [...new Set((p.variantes || []).map(vv => vv.color || "").filter(c => c))].join(" ");
+            const base = `${p.nombreproducto || ""} ${p.sku_maestro || ""} ${skus} ${medidas} ${colores}`;
+            p.searchText = base;
+            return p;
+          });
+
+          console.log(`✅ Catálogo procesado: ${state.catalogo.length} productos únicos`);
+          applyFilters();
+        } catch (e) {
+          console.error("❌ ERROR CRÍTICO cargando catálogo de productos:");
+          console.error("Error type:", e.constructor.name);
+          console.error("Error message:", e.message);
+          console.error("Error stack:", e.stack);
+          
+          if (resp) {
+            console.error("Response status:", resp.status);
+            console.error("Response ok:", resp.ok);
+            if (resp.data) {
+              console.error("Response data:", JSON.stringify(resp.data, null, 2));
+              console.error("Response error:", resp.data?.error);
+              console.error("Response code:", resp.data?.code);
+              console.error("Response detail:", resp.data?.detail);
+            }
+          } else {
+            console.error("No se recibió respuesta del servidor (posible error de red o timeout)");
+          }
+          
+          state.catalogo = [];
+          state.filteredProducts = [];
+          renderShelf();
+          
+          const errorMsg = resp?.data?.message || e.message || "Error desconocido al cargar el catálogo";
+          toast("error", `Error: ${errorMsg}. Revisa la consola para más detalles.`);
+        } finally {
+          setShelfLoading(false);
+        }
+      }
+
+      function applyFilters() {
+        const q = normalizeText(searchInput?.value || "");
+        const categoriaId = (filterCategoria?.value || "").trim();
+        const medida = (filterMedida?.value || "").trim();
+
+        state.filteredProducts = state.catalogo.filter((item) => {
+          if (categoriaId && String(item.categoriaid || "") !== categoriaId) return false;
+          
+          if (medida) {
+            const medidas = Array.from(item.medidasSet || []);
+            if (!medidas.some(m => normalizeText(m) === normalizeText(medida))) return false;
+          }
+
+          if (q) {
+            // Búsqueda inteligente por tokens: divide la búsqueda en palabras
+            const searchTokens = q.split(/\s+/).filter(t => t.length > 0);
+            const searchText = normalizeText(item.searchText || "");
+            
+            // Todos los tokens deben estar presentes en el texto de búsqueda
+            return searchTokens.every(token => searchText.includes(token));
+          }
+
+          return true;
+        });
+
+        renderShelf();
+      }
+
+      function renderShelf() {
+        if (!productShelf || !emptyShelf) return;
+
+        if (shelfSummary) {
+          shelfSummary.textContent = `${state.filteredProducts.length} producto(s) encontrado(s)`;
+        }
+
+        if (state.filteredProducts.length === 0) {
+          productShelf.innerHTML = "";
+          emptyShelf.style.display = "block";
+          return;
+        }
+
+        emptyShelf.style.display = "none";
+
+        productShelf.innerHTML = state.filteredProducts
+          .map((p) => {
+            let img = "/icon/Logo_Razo.png";
+            if (p.variantes && p.variantes.length > 0) {
+              const varianteConImagen = p.variantes.find(v => v.url_imagen_variante);
+              if (varianteConImagen) {
+                img = varianteConImagen.url_imagen_variante;
+              } else {
+                const primeraVariante = p.variantes[0];
+                if (primeraVariante?.url_imagen_producto) {
+                  img = primeraVariante.url_imagen_producto;
+                }
+              }
+            }
+            
+            const nombre = p.nombreproducto || "(Sin nombre)";
+            const skuMaestro = p.sku_maestro || "—";
+            const medidas = Array.from(p.medidasSet || []);
+            const medidasLabel = (() => {
+              if (!medidas.length) return "-";
+              if (medidas.length <= 3) return medidas.join(", ");
+              return `${medidas.slice(0, 3).join(", ")} +${medidas.length - 3}`;
+            })();
+            const variantesCount = Array.isArray(p.variantes) ? p.variantes.length : 0;
+
+            return `
+              <div class="inventory-card" onclick="openVariantesModal(${p.productoid})" style="cursor: pointer;" title="Ver variantes">
+                <img
+                  src="${img}"
+                  class="inventory-card-img"
+                  alt="${escapeHtml(nombre)}"
+                  loading="lazy"
+                  onerror="this.src='/icon/Logo_Razo.png'; this.onerror=null;"
+                />
+                <div class="inventory-card-body">
+                  <h3 class="inventory-card-title">${escapeHtml(nombre)}</h3>
+                  <div class="inventory-card-meta">SKU Maestro: <code>${escapeHtml(skuMaestro)}</code></div>
+                  <div class="inventory-card-meta">Medidas: <strong>${escapeHtml(medidasLabel)}</strong></div>
+                </div>
+                <div class="inventory-card-footer">
+                  <div class="inventory-card-meta">Variantes: <strong>${variantesCount}</strong></div>
+                  <div class="inventory-card-meta" style="color: var(--razo-orange); font-weight: 800;">Ver detalles</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      let searchDebounce = null;
+      function onSearchChange() {
+        if (searchDebounce) clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => applyFilters(), 300);
+      }
+
+      window.openVariantesModal = function(productoId) {
+        const pid = Number.parseInt(productoId, 10);
+        if (!Number.isInteger(pid) || pid <= 0) return;
+
+        const modal = document.getElementById("variantesModal");
+        if (!modal) return;
+
+        state.productoModalActualId = pid;
+
+        const p = state.productoById.get(pid);
+        const titleEl = document.getElementById("variantesModalTitle");
+        const subEl = document.getElementById("variantesModalSubtitle");
+        if (titleEl) titleEl.textContent = p?.nombreproducto || "Variantes";
+        if (subEl) {
+          const skuM = p?.sku_maestro ? `SKU Maestro: ${p.sku_maestro}` : "";
+          subEl.textContent = skuM || "Registra la cantidad en existencia de cada variante.";
+        }
+
+        renderVariantesModal(pid);
+        modal.style.display = "flex";
+      };
+
+      window.closeVariantesModal = function() {
+        const modal = document.getElementById("variantesModal");
+        if (!modal) return;
+        modal.style.display = "none";
+        state.productoModalActualId = null;
+      };
+
+      function renderVariantesModal(productoId) {
+        const pid = Number.parseInt(productoId, 10);
+        const tbody = document.getElementById("variantesTableBody");
+        if (!tbody) return;
+
+        const variantes = state.variantesPorProducto.get(pid) || [];
+        if (!variantes.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="padding: 1rem; color: var(--razo-gray-warm); text-align: center;">No hay variantes para este producto</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = variantes
+          .map((v) => {
+            const imagenVariante = v.url_imagen_variante || null;
+            const imagenMaestra = v.url_imagen_producto || null;
+            const img = imagenVariante || imagenMaestra || "/icon/Logo_Razo.png";
+            
+            const vid = Number.parseInt(v.varianteid, 10);
+            const sku = v.sku || "Sin SKU";
+            const medidas = v.medidas || "-";
+            const stock = Number.isFinite(Number(v.stock)) ? Number(v.stock) : 0;
+            const isRegistered = state.registeredVariants.has(vid);
+
+            return `
+              <tr ${isRegistered ? 'style="background: #dcfce7;"' : ''}>
+                <td style="width: 70px;">
+                  <div style="width: 56px; height: 56px; border-radius: 4px; overflow: hidden; background: #f3f4f6;">
+                    <img
+                      src="${img}"
+                      alt="${escapeHtml(sku)}"
+                      style="width: 100%; height: 100%; object-fit: cover;"
+                      loading="lazy"
+                      onerror="this.src='/icon/Logo_Razo.png'; this.onerror=null;"
+                    />
+                  </div>
+                </td>
+                <td>
+                  <div style="font-weight: 800; color: var(--razo-gray-dark); font-size: 1.1rem;">${escapeHtml(medidas)}${v.color ? ` - ${escapeHtml(v.color)}` : ''}</div>
+                  <div style="font-size: 0.8rem; color: var(--razo-gray-warm); margin-top: 0.25rem;">
+                    SKU: <code>${escapeHtml(sku)}</code>
+                  </div>
+                  ${isRegistered ? '<div style="margin-top: 0.25rem; color: #166534; font-weight: 700; font-size: 0.75rem;">✓ Registrado</div>' : ''}
+                </td>
+                <td style="text-align: center;">
+                  <span style="font-weight: 700; color: ${stock > 0 ? '#059669' : '#dc2626'};">${stock}</span>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    id="modalVarQty-${vid}"
+                    min="0"
+                    step="1"
+                    value="0"
+                    placeholder="0"
+                    style="width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.5rem; text-align: center; font-weight: 700;"
+                    ${!state.sesionId ? 'disabled' : ''}
+                  />
+                </td>
+                <td style="text-align: center;">
+                  <button
+                    type="button"
+                    onclick="registrarVariante(${vid})"
+                    style="padding: 0.5rem 1rem; background: var(--razo-orange); color: white; border: none; border-radius: 0.5rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease;"
+                    onmouseover="this.style.background='#ea580c'"
+                    onmouseout="this.style.background='var(--razo-orange)'"
+                    ${!state.sesionId ? 'disabled' : ''}
+                  >
+                    Registrar
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      window.registrarVariante = async function(varianteId) {
+        if (!state.sesionId) {
+          toast("warning", "Selecciona una sesión");
+          return;
+        }
+
+        const vid = Number.parseInt(varianteId, 10);
+        if (!Number.isInteger(vid) || vid <= 0) {
+          toast("warning", "Variante inválida");
+          return;
+        }
+
+        const qtyInput = document.getElementById(`modalVarQty-${vid}`);
+        if (!qtyInput) {
+          toast("warning", "No se encontró el input de cantidad");
+          return;
+        }
+
+        const cantidad = Number.parseInt(qtyInput.value || "0", 10) || 0;
+
+        if (cantidad < 0) {
+          toast("warning", "Cantidad inválida");
+          qtyInput.focus();
+          return;
+        }
+
+        try {
+          const resp = await apiCall("/admin/auditoria-inventario/registrar-conteo", {
+            method: "POST",
+            body: JSON.stringify({
+              sesionId: state.sesionId,
+              varianteId: vid,
+              cantidad,
+              usuarioId: null,
+            }),
+          });
+
+          if (!resp.ok) {
+            throw new Error(resp.data?.message || "No se pudo registrar");
+          }
+
+          const variante = state.varianteById.get(vid);
+          const nombreProducto = variante ? `${variante.nombreproducto} (${variante.sku})` : `Variante ${vid}`;
+
+          toast("success", `Registrado: ${nombreProducto} (${cantidad})`);
+          
+          state.registeredVariants.add(vid);
+          
+          if (ultimoRegistro && ultimoRegistroTexto) {
+            ultimoRegistroTexto.textContent = `${nombreProducto} · Cantidad: ${cantidad}`;
+            ultimoRegistro.style.display = "block";
+          }
+
+          qtyInput.value = "0";
+          
+          if (state.productoModalActualId) {
+            renderVariantesModal(state.productoModalActualId);
+          }
+          loadDashboard();
+        } catch (error) {
+          console.error(error);
+          toast("error", error.message || "Error al registrar");
+        }
+      };
+
+      const updateControls = () => {
+        const hasSesion = Boolean(state.sesionId);
+        
+        renderShelf();
+
+        const validados = state.filas.filter((f) => f.estatusFila === "VALIDADO").length;
+        const conflictos = state.filas.filter((f) => f.estatusFila === "CONFLICTO").length;
+        const pendientes = state.filas.filter((f) => f.estatusFila === "PENDIENTE_A" || f.estatusFila === "PENDIENTE_B").length;
+        
+        // MISIÓN 2: Detectar si la sesión está cerrada (modo histórico)
+        const esSesionCerrada = state.sesionEstatus === "CERRADA" || state.sesionEstatus === "APLICADA" || state.sesionEstatus === "APLICADA_PARCIAL";
+        
+        // MISIÓN 2: Mostrar/ocultar banner de modo histórico
+        if (bannerHistorico) {
+          bannerHistorico.style.display = esSesionCerrada && hasSesion ? "block" : "none";
+        }
+        
+        // MISIÓN 2: Deshabilitar controles en modo histórico
+        if (esSesionCerrada) {
+          if (btnAplicar) btnAplicar.disabled = true;
+          if (btnCerrarSesion) {
+            btnCerrarSesion.style.display = "none";
+            btnCerrarSesion.disabled = true;
+          }
+          if (btnRefrescar) btnRefrescar.disabled = false; // Permitir refrescar en modo histórico
+          
+          aplicarHint.textContent = `Sesión ${safeText(state.sesionEstatus)} - Solo lectura`;
+          return;
+        }
+        
+        const canApply =
+          hasSesion &&
+          state.sesionEstatus === "ABIERTA" &&
+          validados > 0 &&
+          !state.isAgente;
+        btnAplicar.disabled = !canApply;
+        
+        // MISIÓN 2: Lógica del botón "Cerrar Inventario Final"
+        // Solo visible si: sesión ABIERTA, no hay conflictos (o bajo confirmación), y no es agente
+        const canClose = 
+          hasSesion &&
+          state.sesionEstatus === "ABIERTA" &&
+          !state.isAgente &&
+          state.filas.length > 0; // Debe tener al menos un producto contado
+        
+        if (btnCerrarSesion) {
+          btnCerrarSesion.style.display = canClose ? "inline-block" : "none";
+          btnCerrarSesion.disabled = !canClose;
+        }
+        
+        // MISIÓN 1: Lógica del botón "Descargar PDF"
+        // Visible si hay datos en la sesión (independiente del estatus)
+        const canDownloadPDF = hasSesion && state.filas.length > 0 && !state.isAgente;
+        
+        if (btnDescargarPDF) {
+          btnDescargarPDF.style.display = canDownloadPDF ? "inline-block" : "none";
+          btnDescargarPDF.disabled = !canDownloadPDF;
+        }
+
+        if (!hasSesion) {
+          aplicarHint.textContent = "Selecciona una sesión.";
+          return;
+        }
+
+        if (state.sesionEstatus !== "ABIERTA") {
+          aplicarHint.textContent = `No se puede aplicar: sesión ${safeText(state.sesionEstatus)}.`;
+          return;
+        }
+
+        if (validados === 0) {
+          aplicarHint.textContent = "No hay productos validados para aplicar.";
+          return;
+        }
+
+        if (conflictos > 0) {
+          aplicarHint.textContent = `Listo para aplicar ${validados} validado(s). ${conflictos} conflicto(s) serán ignorados.`;
+          return;
+        }
+
+        aplicarHint.textContent = `Listo para aplicar ${validados} producto(s) validado(s).`;
+      };
+
+      // MISIÓN 4: Función para filtrar y ordenar la tabla del dashboard
+      const filtrarYOrdenarTabla = () => {
+        if (!state.filasOriginales || state.filasOriginales.length === 0) {
+          return;
+        }
+
+        let filasFiltradas = [...state.filasOriginales];
+
+        // Filtrar por categoría
+        const categoriaSeleccionada = filterCategoriaAuditor?.value || "";
+        if (categoriaSeleccionada) {
+          filasFiltradas = filasFiltradas.filter(f => {
+            // Buscar la categoría del producto en el catálogo
+            const variante = state.varianteById.get(f.varianteId);
+            return variante && String(variante.categoriaid) === categoriaSeleccionada;
+          });
+        }
+
+        // Ordenar según selección
+        const ordenSeleccionado = filterOrden?.value || "cronologico";
+        
+        if (ordenSeleccionado === "az") {
+          // A-Z por nombre de producto
+          filasFiltradas.sort((a, b) => {
+            const nombreA = (a.nombreProducto || "").toLowerCase();
+            const nombreB = (b.nombreProducto || "").toLowerCase();
+            return nombreA.localeCompare(nombreB);
+          });
+        } else if (ordenSeleccionado === "za") {
+          // Z-A por nombre de producto
+          filasFiltradas.sort((a, b) => {
+            const nombreA = (a.nombreProducto || "").toLowerCase();
+            const nombreB = (b.nombreProducto || "").toLowerCase();
+            return nombreB.localeCompare(nombreA);
+          });
+        }
+        // Si es "cronologico", mantener el orden original (no hacer nada)
+
+        // Actualizar state.filas con las filas filtradas/ordenadas
+        state.filas = filasFiltradas;
+
+        // Re-renderizar la tabla
+        renderDashboardTable();
+      };
+
+      const renderDashboard = (data) => {
+        dashboardTbody.innerHTML = "";
+        const filas = Array.isArray(data?.filas) ? data.filas : [];
+        state.filas = filas;
+        state.filasOriginales = [...filas]; // MISIÓN 4: Guardar copia del orden original
+        state.sesionEstatus = data?.sesion?.estatus || null;
+        state.sesionCreadorNombre = data?.sesion?.creadorNombre || 'Administrador'; // Guardar nombre del creador
+
+        sesionEstatus.textContent = safeText(state.sesionEstatus || "—");
+
+        const stats = data?.stats || {};
+        sesionStats.textContent = `Total: ${safeText(stats.total || 0)} · Validados: ${safeText(
+          stats.validados || 0
+        )} · Conflictos: ${safeText(stats.conflictos || 0)} · Pendientes: ${safeText(
+          stats.pendientes || 0
+        )}`;
+
+        // MISIÓN 3: Mostrar admin responsable (desde el backend, no localStorage)
+        const sesionAdminResponsable = document.getElementById("sesionAdminResponsable");
+        if (sesionAdminResponsable) {
+          const creadorNombre = data?.sesion?.creadorNombre || 'Administrador';
+          sesionAdminResponsable.querySelector('span').textContent = creadorNombre;
+        }
+
+        // MISIÓN 4: Poblar filtro de categorías dinámicamente
+        if (filterCategoriaAuditor && state.catalogo.length > 0) {
+          const categoriasUnicas = new Set();
+          state.filasOriginales.forEach(f => {
+            const variante = state.varianteById.get(f.varianteId);
+            if (variante && variante.categoriaid) {
+              categoriasUnicas.add(variante.categoriaid);
+            }
+          });
+
+          // Limpiar opciones existentes (excepto "Todas")
+          filterCategoriaAuditor.innerHTML = '<option value="">Todas las categorías</option>';
+          
+          // Agregar categorías únicas
+          const categorias = Array.from(state.productoById.values())
+            .filter(p => categoriasUnicas.has(p.categoriaid))
+            .reduce((acc, p) => {
+              if (!acc.has(p.categoriaid)) {
+                acc.set(p.categoriaid, p);
+              }
+              return acc;
+            }, new Map());
+
+          // Obtener nombres de categorías del catálogo
+          categorias.forEach((producto, categoriaId) => {
+            const opt = document.createElement("option");
+            opt.value = categoriaId;
+            // Intentar obtener el nombre de la categoría del producto
+            opt.textContent = `Categoría ${categoriaId}`;
+            filterCategoriaAuditor.appendChild(opt);
+          });
+        }
+
+        // Mostrar filtros avanzados si hay datos
+        if (filtrosAvanzados) {
+          filtrosAvanzados.style.display = filas.length > 0 ? "block" : "none";
+        }
+
+        if (!filas.length) {
+          dashboardTable.style.display = "none";
+          updateControls();
+          return;
+        }
+
+        dashboardTable.style.display = "table";
+        renderDashboardTable();
+        updateControls();
+      };
+
+      // MISIÓN 4: Función separada para renderizar la tabla (permite re-renderizar sin recargar datos)
+      const renderDashboardTable = () => {
+        dashboardTbody.innerHTML = "";
+        
+        for (const f of state.filas) {
+          const tr = document.createElement("tr");
+
+          // Colores: Validado (verde), Conflicto (rojo), Pendiente (amarillo)
+          if (f.estatusFila === "VALIDADO") {
+            tr.style.background = "rgba(34, 197, 94, 0.10)";
+          } else if (f.estatusFila === "CONFLICTO") {
+            tr.style.background = "rgba(239, 68, 68, 0.10)";
+          } else {
+            tr.style.background = "rgba(245, 158, 11, 0.10)";
+          }
+
+          const tdSku = document.createElement("td");
+          tdSku.textContent = safeText(f.sku);
+
+          const tdProd = document.createElement("td");
+          tdProd.textContent = safeText(f.nombreProducto);
+
+          // MISIÓN 1: Extract Medida from variant data
+          const tdMedida = document.createElement("td");
+          let medidaText = "-";
+          if (f.medidas) {
+            medidaText = safeText(f.medidas);
+          } else if (f.dimension) {
+            medidaText = safeText(f.dimension);
+          } else if (f.varianteId && state.varianteById.has(f.varianteId)) {
+            const variante = state.varianteById.get(f.varianteId);
+            medidaText = variante.medidas || variante.dimension || "-";
+          }
+          tdMedida.textContent = medidaText;
+          tdMedida.style.fontWeight = "600";
+
+          // MISIÓN 1: Extract Color from variant data
+          const tdColor = document.createElement("td");
+          let colorText = "-";
+          if (f.color) {
+            colorText = safeText(f.color);
+          } else if (f.varianteId && state.varianteById.has(f.varianteId)) {
+            const variante = state.varianteById.get(f.varianteId);
+            colorText = variante.color || "-";
+          }
+          tdColor.textContent = colorText;
+          tdColor.style.fontWeight = "600";
+
+          const tdEstatus = document.createElement("td");
+          tdEstatus.textContent = safeText(f.estatusFila);
+
+          const tdDetalle = document.createElement("td");
+          if (f.estatusFila === "CONFLICTO") {
+            const aTxt = f.conteoA == null ? "🔒" : safeText(f.conteoA);
+            const bTxt = f.conteoB == null ? "🔒" : safeText(f.conteoB);
+            tdDetalle.textContent = `A: ${aTxt} · B: ${bTxt}`;
+          } else if (f.estatusFila === "VALIDADO") {
+            tdDetalle.textContent = `Final: ${safeText(f.cantidadFinal)}`;
+          } else {
+            tdDetalle.textContent = "Pendiente";
+          }
+
+          tr.appendChild(tdSku);
+          tr.appendChild(tdProd);
+          tr.appendChild(tdMedida);
+          tr.appendChild(tdColor);
+          tr.appendChild(tdEstatus);
+          tr.appendChild(tdDetalle);
+          dashboardTbody.appendChild(tr);
+        }
+      };
+
+      const fillSesionesSelect = (sesiones, preferId) => {
+        const current = sesionSelect.value;
+        sesionSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Selecciona una sesión…";
+        sesionSelect.appendChild(placeholder);
+
+        for (const s of sesiones) {
+          const option = document.createElement("option");
+          option.value = String(s.sesion_id);
+          const agenteInfo = s.agente_nombre ? ` [${s.agente_nombre}]` : '';
+          option.textContent = `#${s.sesion_id} — ${safeText(s.nombre)} (${safeText(
+            s.estatus
+          )})${agenteInfo}`;
+          option.setAttribute('data-agente-nombre', s.agente_nombre || '');
+          sesionSelect.appendChild(option);
+        }
+
+        const targetId = preferId || (current ? Number.parseInt(current, 10) : null);
+        if (Number.isInteger(targetId) && targetId > 0) {
+          const exists = Array.from(sesionSelect.options).some(
+            (o) => o.value === String(targetId)
+          );
+          if (exists) {
+            sesionSelect.value = String(targetId);
+            state.sesionId = targetId;
+            // Cargar detalles frescos de la sesión seleccionada
+            loadSesionDetailFromDB(targetId);
+          }
+        }
+      };
+
+      // MISIÓN 1: Función para cargar detalles frescos de la sesión desde DB
+      const loadSesionDetailFromDB = async (sesionId) => {
+        // Validación crítica: evitar llamadas con undefined
+        if (!sesionId || !Number.isInteger(sesionId) || sesionId <= 0) {
+          console.warn(`⚠️ [VALIDACIÓN] sesionId inválido: ${sesionId}`);
+          return;
+        }
+        
+        try {
+          console.log(`🔍 [DB QUERY] Cargando detalles frescos de sesión ${sesionId}...`);
+          
+          const resp = await apiCall(`/admin/auditoria-inventario/sesiones/${sesionId}`, {
+            method: "GET"
+          });
+
+          // Validación estricta de respuesta
+          if (!resp) {
+            throw new Error("No se recibió respuesta del servidor");
+          }
+
+          if (!resp.ok) {
+            const errorMsg = resp.data?.message || "Error al cargar sesión";
+            console.error('❌ [SESIÓN ERROR]', { status: resp.status, error: errorMsg });
+            throw new Error(errorMsg);
+          }
+
+          const sesion = resp.data?.data;
+          if (!sesion) {
+            throw new Error("Datos de sesión incompletos");
+          }
+
+          // Actualizar UI con datos frescos de la DB
+          const agenteNombreEl = document.getElementById('agenteAsignadoNombre');
+          const btnAsignar = document.getElementById('btnAsignarAgente');
+          
+          const agenteNombre = sesion.agente_nombre || '';
+          
+          if (agenteNombreEl) {
+            if (agenteNombre && agenteNombre !== 'Sin Asignar') {
+              agenteNombreEl.textContent = agenteNombre;
+              agenteNombreEl.style.color = '#F97316';
+              console.log(`✅ [AGENTE CARGADO] ${agenteNombre} asignado a sesión ${sesionId}`);
+            } else {
+              agenteNombreEl.textContent = 'Sin asignar';
+              agenteNombreEl.style.color = '#dc2626';
+              console.log(`⚠️ [SIN AGENTE] Sesión ${sesionId} no tiene agente asignado`);
+            }
+          }
+          
+          if (btnAsignar) {
+            btnAsignar.style.display = 'block';
+            btnAsignar.textContent = (agenteNombre && agenteNombre !== 'Sin Asignar') ? 'Reasignar Agente' : 'Asignar Agente';
+          }
+
+          // Guardar en state para referencia
+          state.sesionEstatus = sesion.estatus;
+          
+        } catch (error) {
+          console.error('❌ [ERROR CARGA SESIÓN]', error);
+          
+          // MISIÓN 3: Manejo de errores con botón de reintentar
+          let errorMessage = error.message || "Error al cargar detalles de la sesión";
+          
+          if (error.code === 'EAI_AGAIN' || error.message.includes('getaddrinfo')) {
+            errorMessage = "Error de conexión con el servidor. Verifica tu conexión a internet.";
+          } else if (!navigator.onLine) {
+            errorMessage = "Sin conexión a internet. Verifica tu red.";
+          }
+          
+          toast("error", errorMessage);
+          
+          // MISIÓN 3: Mostrar botón de reintentar en lugar de solo texto de error
+          const agenteNombreEl = document.getElementById('agenteAsignadoNombre');
+          if (agenteNombreEl) {
+            agenteNombreEl.innerHTML = `
+              <span style="color: #dc2626; font-size: 0.875rem;">Error al cargar</span>
+              <button 
+                onclick="loadSesionDetailFromDB(${sesionId})" 
+                style="
+                  margin-left: 0.5rem;
+                  padding: 0.25rem 0.5rem;
+                  font-size: 0.75rem;
+                  background: #F97316;
+                  color: white;
+                  border: none;
+                  border-radius: 0.375rem;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+                onmouseover="this.style.background='#ea580c'"
+                onmouseout="this.style.background='#F97316'"
+              >
+                🔄 Reintentar
+              </button>
+            `;
+          }
+        }
+      };
+
+      const updateAgenteDisplay = () => {
+        const selectedOption = sesionSelect.options[sesionSelect.selectedIndex];
+        const agenteNombre = selectedOption ? selectedOption.getAttribute('data-agente-nombre') : '';
+        
+        const agenteNombreEl = document.getElementById('agenteAsignadoNombre');
+        const btnAsignar = document.getElementById('btnAsignarAgente');
+        
+        if (agenteNombreEl) {
+          if (agenteNombre) {
+            agenteNombreEl.textContent = agenteNombre;
+            agenteNombreEl.style.color = '#F97316';
+          } else {
+            agenteNombreEl.textContent = 'Sin asignar';
+            agenteNombreEl.style.color = '#dc2626';
+          }
+        }
+        
+        if (btnAsignar && state.sesionId) {
+          btnAsignar.style.display = 'block';
+          btnAsignar.textContent = agenteNombre ? 'Reasignar Agente' : 'Asignar Agente';
+        }
+      };
+
+      const loadSesiones = async (preferId) => {
+        try {
+          // Usar el nuevo endpoint de inventario con control de acceso
+          const resp = await apiCall(
+            "/admin/auditoria-inventario/sesiones?estatus=ABIERTA&limit=50",
+            { method: "GET" }
+          );
+
+          if (!resp.ok) {
+            throw new Error(resp.data?.message || "No se pudieron cargar sesiones");
+          }
+
+          const sesiones = Array.isArray(resp.data?.data?.sesiones)
+            ? resp.data.data.sesiones
+            : [];
+
+          fillSesionesSelect(sesiones, preferId);
+          updateControls();
+        } catch (error) {
+          console.error(error);
+          toast("warning", "No se pudieron cargar las sesiones");
+        }
+      };
+
+      const loadDashboard = async () => {
+        if (!state.sesionId) return;
+        if (state.isAgente) return;
+        setDashboardLoading(true);
+
+        const targetSesionId = state.sesionId; // Capturar ID antes de la llamada async
+
+        try {
+          const resp = await apiCall(
+            `/admin/auditoria-inventario/dashboard/${encodeURIComponent(targetSesionId)}`,
+            { method: "GET" }
+          );
+
+          // MISIÓN 4: Validación estricta de respuesta con manejo de errores de red
+          if (!resp) {
+            throw new Error("Error de conexión con el servidor. Verifica tu conexión a internet e intenta nuevamente.");
+          }
+
+          if (!resp.ok) {
+            const errorMsg = resp.data?.message || resp.error || "Error al cargar dashboard";
+            console.error('❌ [DASHBOARD ERROR]', { status: resp.status, error: errorMsg });
+            
+            // Detectar errores específicos
+            if (resp.status === 403) {
+              throw new Error("No tienes permiso para acceder a esta sesión de inventario.");
+            } else if (resp.status === 404) {
+              throw new Error("Sesión de inventario no encontrada.");
+            }
+            
+            throw new Error(errorMsg);
+          }
+
+          // MISIÓN 2: Verificar que no cambió la sesión durante la carga
+          if (state.sesionId !== targetSesionId) {
+            console.warn('⚠️ [RACE CONDITION] Sesión cambió durante carga, descartando datos');
+            return;
+          }
+
+          // Validar estructura de datos
+          const data = resp.data?.data;
+          if (!data || !data.sesion) {
+            console.error('❌ [INVALID DASHBOARD DATA]', resp.data);
+            throw new Error("Datos de dashboard incompletos");
+          }
+
+          console.log(`✅ [DASHBOARD] Cargado para sesión ${targetSesionId}`);
+          renderDashboard(data);
+        } catch (error) {
+          console.error('❌ [DASHBOARD LOAD ERROR]', error);
+          
+          // MISIÓN 4: Mensajes de error más descriptivos
+          let errorMessage = error.message || "Error al cargar dashboard";
+          
+          // Detectar errores de red específicos
+          if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+            errorMessage = "La solicitud tardó demasiado. Verifica tu conexión e intenta nuevamente.";
+          } else if (error.code === 'EAI_AGAIN' || error.message.includes('getaddrinfo')) {
+            errorMessage = "Error de conexión con el servidor Azure. Verifica tu conexión a internet.";
+          } else if (!navigator.onLine) {
+            errorMessage = "Sin conexión a internet. Verifica tu red e intenta nuevamente.";
+          }
+          
+          toast("error", errorMessage);
+        } finally {
+          setDashboardLoading(false);
+        }
+      };
+
+      const crearSesion = async () => {
+        if (state.isAgente) {
+          toast("error", "No tienes permisos para crear sesiones");
+          return;
+        }
+        const nombre = safeText(sesionNombre.value).trim();
+        if (!nombre) {
+          toast("warning", "Escribe un nombre de sesión");
+          return;
+        }
+
+        try {
+          btnCrearSesion.disabled = true;
+          
+          // Crear sesión en el endpoint de auditoría de inventario
+          const resp = await apiCall("/admin/auditoria-inventario/crear-sesion", {
+            method: "POST",
+            body: JSON.stringify({ nombre }),
+          });
+
+          if (!resp.ok) {
+            throw new Error(resp.data?.message || "No se pudo crear sesión");
+          }
+
+          const sesion = resp.data?.data?.sesion;
+          if (!sesion?.sesion_id) {
+            throw new Error("Respuesta inválida del servidor");
+          }
+
+          const option = document.createElement("option");
+          option.value = String(sesion.sesion_id);
+          option.textContent = `#${sesion.sesion_id} — ${safeText(sesion.nombre)}`;
+          sesionSelect.appendChild(option);
+
+          // Seleccionar la sesión recién creada
+          sesionSelect.value = String(sesion.sesion_id);
+          state.sesionId = sesion.sesion_id;
+          state.sesionEstatus = sesion.estatus;
+
+          toast("success", "Sesión creada exitosamente");
+          sesionNombre.value = "";
+
+          // IMPORTANTE: Actualizar controles antes de cargar datos
+          updateControls();
+
+          // IMPORTANTE: Mostrar modal de asignación de agente
+          await mostrarModalAsignarAgente();
+
+          // CRÍTICO: Cargar dashboard para modo auditor
+          if (!state.isAgente) {
+            await loadDashboard();
+          }
+
+          // CRÍTICO: Recargar catálogo de productos para modo operador
+          // Esto asegura que los productos se muestren sin necesidad de recargar la página
+          await loadProductCatalog();
+          
+          console.log(`✅ [SESIÓN CREADA] Sesión #${sesion.sesion_id} seleccionada y cargada automáticamente`);
+        } catch (error) {
+          console.error(error);
+          toast("error", error.message || "Error al crear sesión");
+        } finally {
+          btnCrearSesion.disabled = false;
+          updateControls();
+        }
+      };
+
+      // Función para mostrar modal de asignación de agente
+      window.mostrarModalAsignarAgente = async function() {
+        if (!state.sesionId) {
+          toast("warning", "Selecciona una sesión primero");
+          return;
+        }
+
+        try {
+          // Obtener lista de agentes disponibles
+          const resp = await apiCall("/admin/auditoria-inventario/agentes-disponibles", {
+            method: "GET"
+          });
+
+          if (!resp.ok) {
+            throw new Error(resp.data?.message || "No se pudieron cargar los agentes");
+          }
+
+          const agentes = Array.isArray(resp.data?.data?.agentes) ? resp.data.data.agentes : [];
+
+          if (agentes.length === 0) {
+            await Swal.fire({
+              icon: "warning",
+              title: "No hay agentes disponibles",
+              text: "No se encontraron agentes activos para asignar a esta sesión.",
+              confirmButtonColor: "#F97316"
+            });
+            return;
+          }
+
+          // Crear HTML para la lista de agentes
+          const agentesHTML = agentes.map(agente => {
+            const iniciales = `${agente.nombre.charAt(0)}${agente.apellido.charAt(0)}`.toUpperCase();
+            return `
+              <div class="agente-selectable" data-agente-id="${agente.agenteId}" style="
+                background: white;
+                border: 2px solid #e5e7eb;
+                border-radius: 0.75rem;
+                padding: 1rem;
+                margin-bottom: 0.75rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+              ">
+                <div style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 50%;
+                  background: #F97316;
+                  color: white;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-weight: 700;
+                  font-size: 1.125rem;
+                  flex-shrink: 0;
+                ">${iniciales}</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: #1f2937; font-size: 1rem;">${escapeHtml(agente.nombre)} ${escapeHtml(agente.apellido)}</div>
+                  <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">${escapeHtml(agente.email || 'Sin email')}</div>
+                  <div style="font-size: 0.8rem; color: #9ca3af; margin-top: 0.125rem;">Código: ${escapeHtml(agente.codigoAgente || 'N/A')}</div>
+                </div>
+                <i class="bi bi-check-circle" style="font-size: 1.5rem; color: #10b981; display: none;"></i>
+              </div>
+            `;
+          }).join('');
+
+          const result = await Swal.fire({
+            title: '<strong style="color: #1f2937;">Asignar Agente a Sesión</strong>',
+            html: `
+              <div style="text-align: left; margin-bottom: 1rem;">
+                <p style="color: #6b7280; font-size: 0.95rem; margin: 0;">Selecciona el agente responsable de esta sesión de inventario. El agente recibirá una notificación y solo él podrá acceder a esta sesión.</p>
+              </div>
+              <div id="agentesContainer" style="max-height: 400px; overflow-y: auto; text-align: left;">
+                ${agentesHTML}
+              </div>
+            `,
+            showCancelButton: true,
+            confirmButtonText: 'Asignar Agente',
+            cancelButtonText: 'Cancelar',
+            confirmButtonColor: '#F97316',
+            cancelButtonColor: '#6b7280',
+            width: '600px',
+            didOpen: () => {
+              let selectedAgenteId = null;
+              
+              // Agregar event listeners a cada agente
+              const agenteDivs = document.querySelectorAll('.agente-selectable');
+              agenteDivs.forEach(div => {
+                div.addEventListener('click', function() {
+                  // Remover selección previa
+                  agenteDivs.forEach(d => {
+                    d.style.borderColor = '#e5e7eb';
+                    d.style.background = 'white';
+                    d.querySelector('i').style.display = 'none';
+                  });
+                  
+                  // Marcar como seleccionado
+                  this.style.borderColor = '#F97316';
+                  this.style.background = 'linear-gradient(135deg, #fff7ed 0%, #ffffff 100%)';
+                  this.querySelector('i').style.display = 'block';
+                  
+                  selectedAgenteId = parseInt(this.getAttribute('data-agente-id'));
+                });
+                
+                // Efecto hover
+                div.addEventListener('mouseenter', function() {
+                  if (this.style.borderColor !== 'rgb(249, 115, 22)') {
+                    this.style.borderColor = '#F97316';
+                    this.style.background = '#fff7ed';
+                  }
+                });
+                
+                div.addEventListener('mouseleave', function() {
+                  if (this.style.borderColor !== 'rgb(249, 115, 22)') {
+                    this.style.borderColor = '#e5e7eb';
+                    this.style.background = 'white';
+                  }
+                });
+              });
+              
+              // Guardar el ID seleccionado en el botón de confirmar
+              const confirmButton = Swal.getConfirmButton();
+              confirmButton.onclick = async () => {
+                if (!selectedAgenteId) {
+                  Swal.showValidationMessage('Por favor selecciona un agente');
+                  return false;
+                }
+                
+                Swal.close();
+                await asignarAgenteASesion(selectedAgenteId);
+              };
+            },
+            preConfirm: () => {
+              return true;
+            }
+          });
+
+        } catch (error) {
+          console.error(error);
+          await Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message || "No se pudo cargar la lista de agentes",
+            confirmButtonColor: "#F97316"
+          });
+        }
+      };
+
+      // Función para asignar agente a la sesión
+      async function asignarAgenteASesion(agenteId) {
+        if (!state.sesionId) {
+          toast("warning", "No hay sesión seleccionada");
+          return;
+        }
+
+        try {
+          const resp = await apiCall(`/admin/auditoria-inventario/sesiones/${state.sesionId}/asignar-agente`, {
+            method: "PUT",
+            body: JSON.stringify({ agenteId })
+          });
+
+          // MISIÓN 4: Validación estricta de respuesta de API
+          if (!resp) {
+            throw new Error("No se recibió respuesta del servidor. Verifica tu conexión a internet.");
+          }
+
+          if (!resp.ok) {
+            const errorMsg = resp.data?.message || resp.error || "No se pudo asignar el agente";
+            console.error('❌ [API ERROR]', { status: resp.status, error: errorMsg, data: resp.data });
+            throw new Error(errorMsg);
+          }
+
+          // Validar que la respuesta tenga los datos esperados
+          const data = resp.data?.data;
+          if (!data || !data.agenteId || !data.agenteNombre) {
+            console.error('❌ [INVALID RESPONSE]', resp.data);
+            throw new Error("Respuesta del servidor incompleta. La asignación puede no haberse guardado.");
+          }
+          
+          await Swal.fire({
+            icon: "success",
+            title: "Agente Asignado",
+            html: `<p style="color: #6b7280;">${escapeHtml(data.agenteNombre)} ha sido asignado exitosamente a esta sesión.</p><p style="color: #9ca3af; font-size: 0.9rem; margin-top: 0.5rem;">El agente recibirá una notificación en su dashboard.</p>`,
+            confirmButtonColor: "#F97316"
+          });
+
+          // MISIÓN 1 CRÍTICA: Cargar detalles frescos desde DB para confirmar persistencia
+          await loadSesionDetailFromDB(state.sesionId);
+          
+          // También recargar la lista de sesiones para actualizar el dropdown
+          await loadSesiones(state.sesionId);
+
+          toast("success", "Agente asignado correctamente");
+
+          console.log(`✅ [PERSISTENCIA CONFIRMADA] Agente ${data.agenteNombre} asignado a sesión ${state.sesionId} y verificado en DB`);
+
+        } catch (error) {
+          console.error('❌ [ERROR ASIGNACIÓN]', error);
+          
+          // MISIÓN 4: Mensajes de error específicos
+          let errorMessage = error.message || "No se pudo asignar el agente.";
+          
+          if (error.code === 'EAI_AGAIN' || error.message.includes('getaddrinfo')) {
+            errorMessage = "Error de conexión con el servidor Azure. Verifica tu conexión a internet e intenta nuevamente.";
+          } else if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+            errorMessage = "La solicitud tardó demasiado. Verifica tu conexión e intenta nuevamente.";
+          } else if (!navigator.onLine) {
+            errorMessage = "Sin conexión a internet. Verifica tu red e intenta nuevamente.";
+          }
+          
+          await Swal.fire({
+            icon: "error",
+            title: "Error al Asignar Agente",
+            text: errorMessage,
+            confirmButtonColor: "#F97316"
+          });
+        }
+      }
+
+
+      // MISIÓN 1: Función para generar PDF con 3 tablas clasificadas por semáforo
+      const descargarPDFClasificado = async () => {
+        if (!state.sesionId || !state.filas || state.filas.length === 0) {
+          toast("warning", "No hay datos para generar el PDF");
+          return;
+        }
+
+        try {
+          // Clasificar productos en 3 categorías
+          const validados = state.filas.filter(f => 
+            f.estatusFila === "VALIDADO" && 
+            f.conteoA !== null && 
+            f.conteoB !== null
+          );
+          
+          const conflictos = state.filas.filter(f => 
+            f.estatusFila === "CONFLICTO"
+          );
+          
+          const pendientes = state.filas.filter(f => 
+            f.estatusFila === "PENDIENTE_A" || 
+            f.estatusFila === "PENDIENTE_B"
+          );
+
+          // Inicializar jsPDF
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF('landscape', 'mm', 'a4');
+          
+          // Obtener información de la sesión
+          const sesionNombre = document.querySelector('#sesionSelect option:checked')?.textContent || `Sesión #${state.sesionId}`;
+          const fechaGeneracion = new Date().toLocaleDateString('es-MX', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+
+          // MISIÓN 1: Cargar logo una sola vez y guardarlo para reutilizar
+          let logoImgData = null;
+          try {
+            const logoImg = new Image();
+            logoImg.src = '/icon/Logo_Razo.png';
+            
+            // Esperar a que la imagen cargue
+            await new Promise((resolve, reject) => {
+              logoImg.onload = () => {
+                // Convertir imagen a data URL para reutilizar
+                const canvas = document.createElement('canvas');
+                canvas.width = logoImg.width;
+                canvas.height = logoImg.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(logoImg, 0, 0);
+                logoImgData = canvas.toDataURL('image/png');
+                console.log('✅ Logo cargado correctamente');
+                resolve();
+              };
+              logoImg.onerror = () => {
+                console.warn('⚠️ No se pudo cargar el logo, continuando sin él');
+                resolve();
+              };
+              setTimeout(() => resolve(), 2000);
+            });
+          } catch (error) {
+            console.warn('Error al cargar logo:', error);
+          }
+
+          // MISIÓN 3: Obtener nombre del admin responsable desde state (viene del backend)
+          const adminNombre = state.sesionCreadorNombre || 'Administrador';
+
+          // MISIÓN 1: Función para dibujar encabezado (se llamará en cada página)
+          const dibujarEncabezado = (doc) => {
+            // Logo en esquina superior izquierda
+            if (logoImgData) {
+              try {
+                doc.addImage(logoImgData, 'PNG', 14, 8, 20, 20);
+              } catch (e) {
+                console.warn('Error al agregar logo:', e);
+              }
+            }
+
+            // Título centrado
+            doc.setFontSize(18);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(0, 0, 0);
+            doc.text('Reporte de Auditoría de Inventario', 148, 15, { align: 'center' });
+            
+            // Información de sesión
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`${sesionNombre}`, 148, 22, { align: 'center' });
+            doc.text(`Generado: ${fechaGeneracion}`, 148, 28, { align: 'center' });
+            
+            // MISIÓN 3: Nombre del admin responsable
+            doc.setFontSize(9);
+            doc.setTextColor(100, 100, 100);
+            doc.text(`Responsable: ${adminNombre}`, 148, 33, { align: 'center' });
+          };
+
+          // Dibujar encabezado en la primera página
+          dibujarEncabezado(doc);
+
+          // MISIÓN 2: Ajustar posición inicial para evitar solapamiento (después del encabezado)
+          let yPosition = 40;
+
+          // Función helper para crear tabla
+          const crearTabla = (titulo, datos, colorFondo, colorTexto) => {
+            if (datos.length === 0) {
+              return yPosition;
+            }
+
+            // Título de la sección
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(colorTexto[0], colorTexto[1], colorTexto[2]);
+            doc.text(titulo, 14, yPosition);
+            yPosition += 2;
+
+            // Preparar datos para la tabla
+            const tableData = datos.map(f => {
+              const medida = f.medidas || f.dimension || '-';
+              const color = f.color || '-';
+              const conteoAdmin = f.conteoA !== null ? f.conteoA : '-';
+              const conteoAgente = f.conteoB !== null ? f.conteoB : '-';
+              const diferencia = (f.conteoA !== null && f.conteoB !== null) 
+                ? (f.conteoA - f.conteoB) 
+                : '-';
+
+              return [
+                f.sku || '-',
+                f.nombreProducto || '-',
+                medida,
+                color,
+                conteoAdmin,
+                conteoAgente,
+                diferencia
+              ];
+            });
+
+            // MISIÓN 1: Calcular ancho total de la tabla
+            const anchoTabla = 30 + 60 + 25 + 25 + 25 + 25 + 25; // 215mm
+            const anchoPagina = 297; // A4 landscape
+            const margenIzquierdo = (anchoPagina - anchoTabla) / 2; // Centrar
+
+            // Generar tabla con autoTable (centrada con didDrawPage)
+            doc.autoTable({
+              startY: yPosition,
+              head: [['SKU', 'Producto', 'Medida', 'Color', 'Conteo Admin', 'Conteo Agente', 'Diferencia']],
+              body: tableData,
+              theme: 'grid',
+              headStyles: {
+                fillColor: colorFondo,
+                textColor: [255, 255, 255],
+                fontStyle: 'bold',
+                fontSize: 9,
+                halign: 'center'
+              },
+              bodyStyles: {
+                fontSize: 8,
+                cellPadding: 2
+              },
+              columnStyles: {
+                0: { cellWidth: 30 },  // SKU
+                1: { cellWidth: 60 },  // Producto
+                2: { cellWidth: 25 },  // Medida
+                3: { cellWidth: 25 },  // Color
+                4: { cellWidth: 25, halign: 'center' },  // Conteo Admin
+                5: { cellWidth: 25, halign: 'center' },  // Conteo Agente
+                6: { cellWidth: 25, halign: 'center' }   // Diferencia
+              },
+              // MISIÓN 2: Margin top 50 para respetar encabezado en TODAS las páginas
+              margin: { 
+                left: margenIzquierdo, 
+                right: margenIzquierdo,
+                top: 50  // Espacio reservado para el encabezado
+              },
+              // MISIÓN 1: Hook didDrawPage para encabezado en TODAS las páginas
+              didDrawPage: (data) => {
+                // Si es una página nueva (no la primera), dibujar encabezado
+                if (data.pageNumber > 1) {
+                  dibujarEncabezado(doc);
+                }
+                yPosition = data.cursor.y + 8;
+              }
+            });
+
+            return yPosition;
+          };
+
+          // TABLA VERDE: Validados
+          if (validados.length > 0) {
+            yPosition = crearTabla(
+              `Validado (${validados.length} productos)`,
+              validados,
+              [34, 197, 94],  // Verde
+              [22, 163, 74]   // Verde oscuro para texto
+            );
+          }
+
+          // Verificar si necesitamos nueva página
+          if (yPosition > 180 && (conflictos.length > 0 || pendientes.length > 0)) {
+            doc.addPage();
+            yPosition = 15;
+          }
+
+          // TABLA ROJA: En Conflicto
+          if (conflictos.length > 0) {
+            yPosition = crearTabla(
+              `En Conflicto (${conflictos.length} productos)`,
+              conflictos,
+              [239, 68, 68],  // Rojo
+              [220, 38, 38]   // Rojo oscuro para texto
+            );
+          }
+
+          // Verificar si necesitamos nueva página
+          if (yPosition > 180 && pendientes.length > 0) {
+            doc.addPage();
+            yPosition = 15;
+          }
+
+          // TABLA AMARILLA: Pendiente 2do Conteo
+          if (pendientes.length > 0) {
+            yPosition = crearTabla(
+              `Pendiente 2do Conteo (${pendientes.length} productos)`,
+              pendientes,
+              [245, 158, 11], // Naranja/Amarillo
+              [217, 119, 6]   // Naranja oscuro para texto
+            );
+          }
+
+          // Pie de página en todas las páginas
+          const pageCount = doc.internal.getNumberOfPages();
+          for (let i = 1; i <= pageCount; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.setTextColor(150, 150, 150);
+            doc.text(
+              `RazoConnect - Página ${i} de ${pageCount}`,
+              148,
+              200,
+              { align: 'center' }
+            );
+          }
+
+          // Descargar PDF
+          const fileName = `Inventario_Sesion_${state.sesionId}_${new Date().toISOString().split('T')[0]}.pdf`;
+          doc.save(fileName);
+
+          toast("success", "PDF generado exitosamente");
+
+        } catch (error) {
+          console.error("Error generando PDF:", error);
+          await Swal.fire({
+            icon: "error",
+            title: "Error al generar PDF",
+            text: error.message || "No se pudo generar el reporte PDF",
+            confirmButtonColor: "#F97316"
+          });
+        }
+      };
+
+      // MISIÓN 2: Función para cerrar sesión de inventario
+      const cerrarSesion = async () => {
+        if (!state.sesionId) return;
+        if (state.isAgente) {
+          toast("error", "No tienes permisos para cerrar sesiones");
+          return;
+        }
+
+        const validados = state.filas.filter((f) => f.estatusFila === "VALIDADO").length;
+        const conflictos = state.filas.filter((f) => f.estatusFila === "CONFLICTO").length;
+        const pendientes = state.filas.filter((f) => f.estatusFila === "PENDIENTE_A" || f.estatusFila === "PENDIENTE_B").length;
+
+        // Validar que haya al menos productos validados
+        if (validados === 0 && conflictos === 0 && pendientes === 0) {
+          toast("warning", "No hay productos contados en esta sesión");
+          return;
+        }
+
+        let confirmText = `¿Deseas cerrar esta sesión de inventario?<br><br>`;
+        confirmText += `<strong>Resumen:</strong><br>`;
+        confirmText += `✅ ${validados} producto(s) validado(s)<br>`;
+        if (conflictos > 0) {
+          confirmText += `⚠️ ${conflictos} producto(s) en conflicto<br>`;
+        }
+        if (pendientes > 0) {
+          confirmText += `⏳ ${pendientes} producto(s) pendientes<br>`;
+        }
+        confirmText += `<br><small style="color: #6b7280;">Una vez cerrada, la sesión no permitirá más ediciones y podrás generar el reporte PDF.</small>`;
+
+        const confirm = await Swal.fire({
+          icon: conflictos > 0 ? "warning" : "question",
+          title: "Cerrar Sesión de Inventario",
+          html: confirmText,
+          showCancelButton: true,
+          confirmButtonText: conflictos > 0 ? "Cerrar de todas formas" : "Cerrar Sesión",
+          cancelButtonText: "Cancelar",
+          confirmButtonColor: conflictos > 0 ? "#f59e0b" : "#10b981",
+        });
+
+        if (!confirm.isConfirmed) return;
+
+        try {
+          btnCerrarSesion.disabled = true;
+          const resp = await apiCall(
+            `/admin/auditoria-inventario/finalizar-sesion/${encodeURIComponent(state.sesionId)}`,
+            { 
+              method: "POST",
+              body: JSON.stringify({ forzar: conflictos > 0 })
+            }
+          );
+
+          if (!resp.ok) {
+            if (resp.status === 409 && resp.data?.data?.requiereConfirmacion) {
+              // Mostrar confirmación adicional si hay conflictos
+              const stats = resp.data.data.stats;
+              const reconfirm = await Swal.fire({
+                icon: "warning",
+                title: "Hay productos en conflicto",
+                html: `Esta sesión tiene <strong>${stats.conflictos}</strong> producto(s) con diferencias entre conteos.<br><br>¿Confirmas que deseas cerrar la sesión de todas formas?`,
+                showCancelButton: true,
+                confirmButtonText: "Sí, cerrar",
+                cancelButtonText: "Cancelar",
+                confirmButtonColor: "#f59e0b",
+              });
+
+              if (!reconfirm.isConfirmed) {
+                btnCerrarSesion.disabled = false;
+                return;
+              }
+
+              // Reintentar con forzar = true
+              const resp2 = await apiCall(
+                `/admin/auditoria-inventario/finalizar-sesion/${encodeURIComponent(state.sesionId)}`,
+                { 
+                  method: "POST",
+                  body: JSON.stringify({ forzar: true })
+                }
+              );
+
+              if (!resp2.ok) {
+                throw new Error(resp2.data?.message || "Error al cerrar sesión");
+              }
+            } else {
+              throw new Error(resp.data?.message || "Error al cerrar sesión");
+            }
+          }
+
+          await Swal.fire({
+            icon: "success",
+            title: "Sesión Cerrada",
+            html: "La sesión de inventario ha sido cerrada exitosamente.<br><br>Ahora puedes generar el reporte PDF desde el historial de sesiones.",
+            confirmButtonColor: "#10b981",
+          });
+
+          // Recargar dashboard para mostrar modo histórico
+          await loadDashboard();
+          await loadSesiones(state.sesionId);
+        } catch (error) {
+          console.error(error);
+          await Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message || "No se pudo cerrar la sesión",
+            confirmButtonColor: "#F97316",
+          });
+          btnCerrarSesion.disabled = false;
+        } finally {
+          updateControls();
+        }
+      };
+
+      const aplicarInventario = async () => {
+        if (!state.sesionId) return;
+        if (state.isAgente) {
+          toast("error", "No tienes permisos para aplicar inventario");
+          return;
+        }
+
+        const validados = state.filas.filter((f) => f.estatusFila === "VALIDADO").length;
+        const conflictos = state.filas.filter((f) => f.estatusFila === "CONFLICTO").length;
+        const pendientes = state.filas.filter((f) => f.estatusFila === "PENDIENTE_A" || f.estatusFila === "PENDIENTE_B").length;
+
+        if (validados === 0) {
+          toast("warning", "No hay productos validados para aplicar");
+          return;
+        }
+
+        let confirmText = `Se aplicará el inventario de ${validados} producto(s) VALIDADO(S).`;
+        if (conflictos > 0) {
+          confirmText += `\n\nLos ${conflictos} producto(s) en CONFLICTO serán ignorados y quedarán registrados en esta sesión cerrada.`;
+        }
+        if (pendientes > 0) {
+          confirmText += `\n\nLos ${pendientes} producto(s) PENDIENTES también serán ignorados.`;
+        }
+        confirmText += "\n\n¿Desea continuar?";
+
+        const confirm = await Swal.fire({
+          icon: "warning",
+          title: "Aplicar inventario parcial",
+          html: confirmText.replace(/\n/g, "<br>"),
+          showCancelButton: true,
+          confirmButtonText: "Aplicar",
+          cancelButtonText: "Cancelar",
+          confirmButtonColor: "#F97316",
+        });
+
+        if (!confirm.isConfirmed) return;
+
+        try {
+          btnAplicar.disabled = true;
+          const resp = await apiCall(
+            `/admin/auditoria-inventario/aplicar/${encodeURIComponent(state.sesionId)}`,
+            { method: "POST" }
+          );
+
+          if (!resp.ok) {
+            if (resp.status === 409) {
+              throw new Error(resp.data?.message || "No se puede aplicar");
+            }
+            throw new Error(resp.data?.message || "Error al aplicar");
+          }
+
+          const result = resp.data?.data || {};
+          let successMsg = `Inventario aplicado: ${result.filasProcesadas || validados} producto(s) actualizado(s).`;
+          if (conflictos > 0 || pendientes > 0) {
+            successMsg += ` ${conflictos + pendientes} ítem(s) no aplicado(s) quedaron registrados.`;
+          }
+
+          await Swal.fire({
+            icon: "success",
+            title: "Aplicado",
+            html: successMsg.replace(/\. /g, ".<br>"),
+            confirmButtonColor: "#F97316",
+          });
+
+          await loadDashboard();
+        } catch (error) {
+          console.error(error);
+          await Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error.message || "No se pudo aplicar",
+            confirmButtonColor: "#F97316",
+          });
+        } finally {
+          updateControls();
+        }
+      };
+
+      btnCrearSesion.addEventListener("click", crearSesion);
+      sesionNombre.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") crearSesion();
+      });
+
+      sesionSelect.addEventListener("change", async () => {
+        let val = sesionSelect.value;
+        
+        // MISIÓN 1: Limpiar formato compuesto si existe (ej: "1:1" -> "1")
+        if (val && val.includes(':')) {
+          val = val.split(':')[0];
+          console.warn(`⚠️ [FORMATO CORREGIDO] Valor compuesto detectado, usando solo ID: ${val}`);
+        }
+        
+        // Limpiar estado antes de cambiar de sesión
+        clearSessionState();
+        
+        if (!val) {
+          state.sesionId = null;
+          console.log('🔄 [CAMBIO SESIÓN] Sesión deseleccionada');
+          
+          const agenteNombreEl = document.getElementById('agenteAsignadoNombre');
+          const btnAsignar = document.getElementById('btnAsignarAgente');
+          if (agenteNombreEl) {
+            agenteNombreEl.textContent = '—';
+            agenteNombreEl.style.color = '#6b7280';
+          }
+          if (btnAsignar) {
+            btnAsignar.style.display = 'none';
+          }
+          updateControls();
+          return;
+        }
+        
+        const newSesionId = Number.parseInt(val, 10);
+        
+        // MISIÓN 1: Validación estricta del ID parseado
+        if (!Number.isInteger(newSesionId) || newSesionId <= 0) {
+          console.error(`❌ [ERROR PARSING] sesionId inválido: ${val} -> ${newSesionId}`);
+          toast('error', 'ID de sesión inválido');
+          return;
+        }
+        
+        console.log(`🔄 [CAMBIO SESIÓN] De ${state.sesionId} a ${newSesionId}`);
+        
+        state.sesionId = newSesionId;
+        
+        // MISIÓN 1 CRÍTICA: Consulta fresca a DB para obtener agente asignado actual
+        await loadSesionDetailFromDB(newSesionId);
+        
+        updateControls();
+        
+        if (!state.isAgente) {
+          await loadDashboard();
+        }
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", onSearchChange);
+      }
+      if (filterCategoria) {
+        filterCategoria.addEventListener("change", applyFilters);
+      }
+      if (filterMedida) {
+        filterMedida.addEventListener("change", applyFilters);
+      }
+
+      btnRefrescar.addEventListener("click", loadDashboard);
+      btnAplicar.addEventListener("click", aplicarInventario);
+      if (btnCerrarSesion) {
+        btnCerrarSesion.addEventListener("click", cerrarSesion);
+      }
+      if (btnDescargarPDF) {
+        btnDescargarPDF.addEventListener("click", async (e) => {
+          const originalText = btnDescargarPDF.innerHTML;
+          btnDescargarPDF.disabled = true;
+          btnDescargarPDF.innerHTML = '<span class="spinner" style="display: inline-block;"></span> Descargando...';
+          try {
+            await descargarPDFClasificado();
+          } finally {
+            btnDescargarPDF.disabled = false;
+            btnDescargarPDF.innerHTML = originalText;
+          }
+        });
+      }
+
+      // MISIÓN 4: Event listeners para filtros avanzados
+      if (filterCategoriaAuditor) {
+        filterCategoriaAuditor.addEventListener("change", filtrarYOrdenarTabla);
+      }
+      if (filterOrden) {
+        filterOrden.addEventListener("change", filtrarYOrdenarTabla);
+      }
+
+      // MISIÓN CRÍTICA: Switcheo manual 100% JavaScript puro (Bypass total de Bootstrap)
+      const btnOperador = document.getElementById('operador-tab');
+      const btnAuditor = document.getElementById('auditor-tab');
+      const contenedorOperador = document.getElementById('operador');
+      const contenedorAuditor = document.getElementById('auditor');
+      
+      // Función para alternar visibilidad y estilos manualmente
+      function cambiarVistaInventario(modo) {
+        if (modo === 'auditor') {
+          // 1. Ocultar operador, mostrar auditor
+          contenedorOperador.classList.add('d-none');
+          contenedorAuditor.classList.remove('d-none');
+          
+          // 2. Actualizar feedback visual de botones
+          btnOperador.classList.remove('active');
+          btnAuditor.classList.add('active');
+          
+          console.log('🔄 [TAB SWITCH] Cambiando a Modo Auditor');
+          
+          // 3. Cargar datos frescos del dashboard
+          if (state.sesionId) {
+            console.log(`📊 [AUDITOR MODE] Cargando dashboard fresco para sesión ${state.sesionId}`);
+            loadDashboard().catch(err => {
+              console.error('Error al cargar dashboard:', err);
+              toast('error', 'Error al cargar el dashboard');
+            });
+          } else {
+            console.warn('⚠️ [AUDITOR MODE] No hay sesión seleccionada');
+            toast('warning', 'Selecciona una sesión primero');
+          }
+        } else {
+          // Modo Operador (Inverso)
+          contenedorAuditor.classList.add('d-none');
+          contenedorOperador.classList.remove('d-none');
+          
+          btnAuditor.classList.remove('active');
+          btnOperador.classList.add('active');
+          
+          console.log('🔄 [TAB SWITCH] Cambiando a Modo Operador');
+        }
+      }
+      
+      // Event Listeners Directos (Sin Bootstrap)
+      if (btnOperador && btnAuditor && contenedorOperador && contenedorAuditor) {
+        btnOperador.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          cambiarVistaInventario('operador');
+        });
+        
+        btnAuditor.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          cambiarVistaInventario('auditor');
+        });
+        
+        console.log('✅ [INIT] Sistema de tabs manual inicializado correctamente');
+      } else {
+        console.error('❌ [INIT] No se encontraron todos los elementos necesarios para tabs');
+      }
+
+      updateControls();
+      applyRoleRestrictions();
+
+      (async function init() {
+        await loadCategorias();
+        await loadMedidas();
+        await loadProductCatalog();
+
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const sesionIdParam = Number.parseInt(params.get("sesionId"), 10);
+          if (Number.isInteger(sesionIdParam) && sesionIdParam > 0) {
+            await loadSesiones(sesionIdParam);
+            if (state.sesionId && !state.isAgente) {
+              await loadDashboard();
+            }
+          } else {
+            await loadSesiones(null);
+          }
+        } catch (e) {
+          await loadSesiones(null);
+        }
+      })();
+    </script>
+  </body>
+</html>

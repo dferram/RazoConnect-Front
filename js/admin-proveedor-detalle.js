@@ -471,7 +471,7 @@ async function init() {
       text: "Falta el parámetro ?id= en la URL.",
       confirmButtonColor: "#F97316",
     });
-    window.location.href = "/admin-proveedores.html";
+    window.location.href = "/admin/proveedores.html";
     return;
   }
 
@@ -499,7 +499,7 @@ async function init() {
       confirmButtonColor: "#F97316",
     });
 
-    window.location.href = "/admin-proveedores.html";
+    window.location.href = "/admin/proveedores.html";
   } finally {
     loadingData.style.display = "none";
   }

@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Pedidos - Admin RazoConnect</title>
+    <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Core Scripts - ORDEN CRÍTICO: api.js debe cargarse primero -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard-admin.js"></script>
+    
+
+    <!-- SISTEMA DE RENOVACIÓN DE TOKENS -->
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/admin-ajuste-pedidos.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
+    <style>
+      /* Fix SweetAlert z-index to appear above modals */
+      .swal2-container {
+        z-index: 10000 !important;
+      }
+    </style>
+  </head>
+  <body data-page-title="Gestión de pedidos">
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar-container"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <div id="admin-header-container"></div>
+
+        <div class="admin-content">
+          <!-- Instructional Banner -->
+          <div id="instructionalBanner" class="instructional-banner">
+            <p>
+              💡 <strong>Gestión de Pedidos:</strong> Visualiza y administra todos los pedidos de tus clientes. Puedes filtrar por estatus, cliente o prioridad VIP. Usa la estrella para dar prioridad a pedidos urgentes y el sistema reasignará el stock automáticamente.
+            </p>
+            <button class="instructional-banner-close" title="Cerrar">
+              ×
+            </button>
+          </div>
+
+          <!-- Priority System Info Panel
+          <div class="admin-table-container" style="margin-bottom: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); border-left: 4px solid var(--razo-orange);">
+            <div style="display: flex; align-items: start; gap: 1rem;">
+              <div style="font-size: 2rem; flex-shrink: 0;">⭐</div>
+              <div style="flex: 1;">
+                <h3 style="margin: 0 0 0.5rem 0; color: var(--razo-orange); font-size: 1.125rem; display: flex; align-items: center; gap: 0.5rem;">
+                  Sistema de Prioridad VIP
+                  <button onclick="togglePriorityHelp()" style="background: none; border: none; cursor: pointer; font-size: 1.25rem; opacity: 0.7;" title="Ver ayuda">ℹ️</button>
+                </h3>
+                <p style="margin: 0; font-size: 0.875rem; color: #78350f; line-height: 1.5;">
+                  <strong>¿Qué hace?</strong> Permite dar prioridad manual a pedidos urgentes de clientes importantes. Los pedidos VIP (⭐) se surten primero, incluso si hay pedidos más antiguos esperando.
+                </p>
+                <div id="priorityHelpExpanded" style="display: none; margin-top: 1rem; padding: 1rem; background: white; border-radius: 0.5rem; font-size: 0.875rem;">
+                  <p style="margin: 0 0 0.75rem 0;"><strong>📋 Cómo usar:</strong></p>
+                  <ol style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                    <li>Busca el pedido urgente en la tabla</li>
+                    <li>Haz clic en la <strong>estrella vacía (☆)</strong> en la columna "Prioridad"</li>
+                    <li>Confirma la acción en el modal</li>
+                    <li>El sistema reasignará automáticamente el stock disponible</li>
+                  </ol>
+                  <p style="margin: 0.75rem 0 0 0;"><strong>⚠️ Importante:</strong> Si el stock es limitado, otros pedidos pueden pasar a backorder. Verás un resumen de los cambios en el detalle del pedido.</p>
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+          <!-- Filters -->
+          <div
+            class="admin-table-container"
+            style="margin-bottom: 1.5rem; padding: 1rem"
+          >
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 250px;">
+                <label for="clientSearchFilter" style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Buscar por cliente:</label>
+                <input
+                  type="text"
+                  id="clientSearchFilter"
+                  placeholder="Escribe el nombre del cliente..."
+                  style="
+                    width: 100%;
+                    padding: 0.5rem 1rem;
+                    border: 2px solid var(--razo-gray-light);
+                    border-radius: 0.5rem;
+                    font-family: 'Inter', sans-serif;
+                  "
+                />
+              </div>
+              <div>
+                <label for="statusFilter" style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Filtrar por estatus:</label>
+                <select
+                  id="statusFilter"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid var(--razo-gray-light);
+                    border-radius: 0.5rem;
+                    font-family: 'Inter', sans-serif;
+                  "
+                >
+                  <option value="">Todos</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Confirmado">Confirmado</option>
+                  <option value="Pendiente de Confirmación">🔵 Pendiente de Confirmación</option>
+                  <option value="Parcialmente Surtido">🟡 Parcialmente Surtido</option>
+                  <option value="Enviado">Enviado</option>
+                  <option value="Entregado">Entregado</option>
+                  <option value="Cancelado">Cancelado</option>
+                </select>
+              </div>
+              <div>
+                <label for="priorityFilter" style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Filtrar por prioridad:</label>
+                <select
+                  id="priorityFilter"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid var(--razo-gray-light);
+                    border-radius: 0.5rem;
+                    font-family: 'Inter', sans-serif;
+                  "
+                >
+                  <option value="">Todos</option>
+                  <option value="vip">⭐ Solo VIP</option>
+                  <option value="normal">☆ Solo Normales</option>
+                </select>
+              </div>
+              <div style="align-self: flex-end;">
+                <button
+                  class="btn btn-secondary"
+                  onclick="loadOrders()"
+                  style="padding: 0.5rem 1.5rem"
+                >
+                  Actualizar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Table -->
+          <div class="admin-table-container">
+            <div class="admin-table-header">
+              <h2 class="admin-table-title">Todos los pedidos</h2>
+            </div>
+
+            <div id="loadingOrders" class="loading">
+              <div class="spinner"></div>
+            </div>
+
+            <div style="overflow-x: auto">
+              <table class="admin-table" id="ordersTable" style="display: none">
+                <thead>
+                  <tr>
+                    <th>#ID</th>
+                    <th>Prioridad</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th id="thTotal">Total</th>
+                    <th>Agente</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <!-- Orders will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+
+            <div id="emptyOrders" class="empty-state" style="display: none">
+              <div class="empty-state-icon">📦</div>
+              <h3 class="empty-state-title">No hay pedidos</h3>
+              <p class="empty-state-text">
+                Los pedidos aparecerán aquí cuando los clientes realicen compras
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODALS FOR PROOF OF DELIVERY - COMMENTED OUT FOR FUTURE USE -->
+    <!-- ============================================================ -->
+    <!--
+    <div id="evidenciaModal" class="modal">
+      <div class="modal-content modal-content--xl">
+        <div class="modal-header">
+          <h2 class="modal-title">Subir Evidencia de Entrega</h2>
+          <button class="modal-close-btn" onclick="cerrarModalEvidencia()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin-bottom: 1.5rem">
+            <strong style="font-size: 1.125rem">Pedido #<span id="evidenciaPedidoId"></span></strong><br />
+            <span style="color: var(--text-secondary); font-size: 0.875rem">
+              Sube la foto de la remisión firmada por el cliente
+            </span>
+          </p>
+
+          <div class="form-group" style="margin-bottom: 1.5rem">
+            <label class="form-label" style="font-weight: 600; margin-bottom: 0.5rem; display: block">
+              Seleccionar archivo:
+            </label>
+            <input 
+              type="file" 
+              id="evidenciaFile" 
+              accept="image/jpeg,image/jpg,image/png,image/heic,image/heif,.heic,.heif,application/pdf"
+              class="form-input"
+              style="width: 100%; padding: 0.75rem; font-size: 1rem"
+            />
+            <div style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; display: flex; align-items: start; gap: 0.5rem;">
+              <i class="bi bi-info-circle" style="color: #3b82f6; font-size: 1rem; margin-top: 0.1rem;"></i>
+              <span><strong>Tamaño máximo: 10MB por archivo.</strong> Formatos: JPG, PNG, PDF, HEIC.</span>
+            </div>
+          </div>
+
+          <div style="background: var(--razo-cream); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--razo-orange); margin-bottom: 1.5rem;">
+            <p style="font-size: 0.875rem; margin: 0">
+              <strong>ℹ️ Nota:</strong> Al subir la evidencia, el pedido se marcará automáticamente como "Entregado" y se registrará la fecha de entrega.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem; margin-bottom: 1rem">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModalEvidencia()" style="flex: 1">
+              Cancelar
+            </button>
+            <button class="btn btn-primary" onclick="subirEvidencia()" id="btnSubirEvidencia" style="flex: 1">
+              <span id="btnSubirEvidenciaText">Subir Evidencia</span>
+              <div class="spinner" id="btnSubirEvidenciaSpinner" style="display: none"></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="verEvidenciaModal" class="modal">
+      <div class="modal-content modal-content--xl">
+        <div class="modal-header">
+          <h2 class="modal-title">Evidencia de Entrega</h2>
+          <button class="modal-close-btn" onclick="cerrarModalVerEvidencia()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="text-align: center;">
+            <img id="evidenciaImagen" src="" alt="Evidencia de entrega" style="max-width: 100%; max-height: 70vh; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+          </div>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem; margin-bottom: 1rem">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModalVerEvidencia()" style="flex: 1">
+              Cerrar
+            </button>
+            <a id="evidenciaDownloadLink" href="" target="_blank" class="btn btn-primary" style="flex: 1; text-align: center; text-decoration: none;">
+              Descargar Evidencia
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- Modal para ajustar pedido -->
+    <div id="ajusteModal" class="modal">
+      <div class="modal-content modal-content--xl" style="max-width: 1200px; width: 95%;">
+        <div class="modal-header">
+          <h2 class="modal-title">Ajustar Pedido #<span id="ajustePedidoId"></span></h2>
+          <button class="modal-close-btn" onclick="cerrarModalAjuste()">&times;</button>
+        </div>
+        <div class="modal-body">
+          
+          <div style="background: #fff3cd; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ffc107; margin-bottom: 1.5rem;">
+            <p style="font-size: 0.875rem; margin: 0;">
+              <strong>⚠️ Importante:</strong> Los cambios afectarán el inventario y el total del pedido. El sistema sincronizará automáticamente el stock.
+            </p>
+          </div>
+
+          <!-- Productos actuales del pedido -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--razo-gray-dark);">Productos en el Pedido</h3>
+            <div id="loadingProductosActuales" class="loading" style="display: none;">
+              <div class="spinner"></div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="admin-table" id="tablaProductosActuales" style="display: none;">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Presentación</th>
+                    <th>Estado</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unit.</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="productosActualesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Agregar productos -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--razo-gray-dark);">Agregar Productos</h3>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 250px;">
+                <label class="form-label" style="font-weight: 600; margin-bottom: 0.5rem; display: block;">Buscar Producto (SKU o Nombre):</label>
+                <input 
+                  type="text" 
+                  id="buscarProductoInput" 
+                  class="form-input" 
+                  placeholder="Escribe para buscar..."
+                  style="width: 100%; padding: 0.75rem; font-size: 1rem;"
+                />
+              </div>
+            </div>
+
+            <div id="resultadosBusqueda" style="display: none; margin-bottom: 1rem; max-height: 300px; overflow-y: auto; border: 1px solid var(--razo-gray-light); border-radius: 0.5rem; padding: 0.5rem;"></div>
+
+            <div id="productosParaAgregar" style="display: none; margin-top: 1rem;">
+              <h4 style="font-size: 1rem; margin-bottom: 0.75rem;">Productos Seleccionados para Agregar:</h4>
+              <div style="overflow-x: auto;">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Producto</th>
+                      <th>Presentación</th>
+                      <th>Cantidad</th>
+                      <th>Stock Disponible</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productosAgregarBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen de cambios -->
+          <div id="resumenCambios" style="display: none; background: var(--razo-cream); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem; color: var(--razo-gray-dark);">Resumen de Cambios</h3>
+            <div id="resumenCambiosContenido"></div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModalAjuste()" style="flex: 1;">
+              Cancelar
+            </button>
+            <button class="btn btn-primary" onclick="aplicarAjustePedido()" id="btnAplicarAjuste" style="flex: 1;">
+              <span id="btnAplicarAjusteText">Aplicar Ajustes</span>
+              <div class="spinner" id="btnAplicarAjusteSpinner" style="display: none;"></div>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para seleccionar presentación -->
+    <div id="modalSeleccionPaquete" class="modal">
+      <div class="modal-content" style="max-width: 500px; width: 90%;">
+        <div class="modal-header">
+          <h2 class="modal-title">Seleccionar Presentación</h2>
+          <button class="modal-close-btn" onclick="cerrarModalSeleccionPaquete()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem;" id="modalPaqueteProducto"></div>
+            <div style="font-size: 0.875rem; color: var(--razo-gray-warm);" id="modalPaqueteSKU"></div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label class="form-label" style="font-weight: 600; margin-bottom: 0.75rem; display: block;">Selecciona el tamaño de paquete:</label>
+            <div id="modalPaqueteOpciones" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem; margin-bottom: 1rem;">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModalSeleccionPaquete()" style="flex: 1;">
+              Cancelar
+            </button>
+            <button class="btn btn-primary" onclick="confirmarSeleccionPaquete()" id="btnConfirmarPaquete" style="flex: 1;">
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para cambiar estatus -->
+    <div id="statusModal" class="modal">
+      <div class="modal-content modal-content--xl">
+        <div class="modal-header">
+          <h2 class="modal-title">Confirmar Pedido con Stock Disponible</h2>
+          <button class="modal-close-btn" onclick="closeStatusModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+
+        <p style="margin-bottom: 1.5rem">
+          <strong style="font-size: 1.125rem"
+            >Pedido #<span id="modalPedidoId"></span></strong
+          ><br />
+          <span style="color: var(--text-secondary); font-size: 0.875rem">
+            Cliente: <span id="modalClienteNombre"></span>
+          </span>
+        </p>
+
+        <div class="form-group" style="margin-bottom: 1.5rem">
+          <label
+            class="form-label"
+            style="font-weight: 600; margin-bottom: 0.5rem; display: block"
+            >Nuevo Estatus:</label
+          >
+          <select
+            id="modalNuevoEstatus"
+            class="form-input"
+            style="width: 100%; padding: 0.75rem; font-size: 1rem"
+          >
+            <option value="Surtido">✅ Con Stock (Confirmar y Reducir Inventario)</option>
+            <option value="Enviado">Enviado</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+
+        <div
+          style="
+            background: var(--razo-cream);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--razo-orange);
+            margin-bottom: 1.5rem;
+          "
+        >
+          <p style="font-size: 0.875rem; margin: 0">
+            <strong>⚠️ Importante:</strong> Al confirmar con stock disponible:
+            <br>• Se reducirá automáticamente el inventario
+            <br>• Se generará la cuenta por cobrar (CXC) si es a crédito
+            <br>• No se puede confirmar si hay productos en "Bajo Pedido"
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; margin-bottom: 1rem">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeStatusModal()"
+            style="flex: 1"
+          >
+            Cancelar
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="updateOrderStatus()"
+            id="btnConfirmar"
+            style="flex: 1"
+          >
+            <span id="btnConfirmarText">Confirmar Pedido</span>
+            <div class="spinner" id="btnConfirmarSpinner" style="display: none"></div>
+          </button>
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Utilidades compartidas -->
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
+    <script src="/js/shared/file-validator.js"></script>
+    
+    <script src="/js/token-validator.js"></script>
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/sidebar-toggle.js" defer></script>
+    <script src="/js/auth-manager.js"></script><script src="/js/components/admin-header-loader.js"></script>
+    <script src="/js/components/admin-sidebar-loader.js"></script>
+    <script src="/js/components/user-profile.js"></script>
+    <script src="/js/admin-header-dropdown.js"></script>
+    <script src="/js/admin-generar-remision.js"></script>
+    <script src="/js/admin-ajuste-pedidos.js"></script>
+    <script src="/js/instructional-banner.js"></script>
+    <script>
+      // Authentication check - Wait for auth guard to complete
+      function checkAuthBeforeLoad() {
+        const adminToken = localStorage.getItem("razoconnect_admin_token");
+        if (!adminToken) {
+          window.location.href = "/login.html";
+          return false;
+        }
+        return true;
+      }
+
+      // Wait for auth verification to complete before loading data
+      function waitForAuthThenLoad() {
+        if (!checkAuthBeforeLoad()) return;
+        
+        // Check if auth verification is complete
+        if (window.adminAuthVerified) {
+          // Auth verified, safe to load
+          return;
+        } else if (window.adminAuthVerifying) {
+          // Initialize on page load
+          document.addEventListener("DOMContentLoaded", () => {
+            loadOrders();
+            
+            // 🔍 ADD EVENT LISTENERS FOR SEARCH AND FILTERS
+            const clientSearchEl = document.getElementById("clientSearchFilter");
+            const statusFilterEl = document.getElementById("statusFilter");
+            const priorityFilterEl = document.getElementById("priorityFilter");
+            
+            if (clientSearchEl) {
+              clientSearchEl.addEventListener("input", () => {
+                loadOrders();
+              });
+            }
+            
+            if (statusFilterEl) {
+              statusFilterEl.addEventListener("change", () => {
+                loadOrders();
+              });
+            }
+            
+            if (priorityFilterEl) {
+              priorityFilterEl.addEventListener("change", () => {
+                loadOrders();
+              });
+            }
+            
+            // Validación de archivo de evidencia
+            const evidenciaFileInput = document.getElementById('evidenciaFile');
+            if (evidenciaFileInput) {
+              evidenciaFileInput.addEventListener('change', function(e) {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                
+                // Usar FileValidator para validar el archivo
+                if (window.FileValidator) {
+                  const validation = window.FileValidator.validateFile(file, 'DELIVERY_EVIDENCE');
+                  
+                  if (!validation.valid) {
+                    Swal.fire({
+                      icon: 'error',
+                      title: 'Archivo no válido',
+                      html: validation.error.replace(/\n/g, '<br>'),
+                      confirmButtonColor: '#F97316'
+                    });
+                    e.target.value = '';
+                  }
+                }
+              });
+            }
+          });
+        } else {
+          // Auth guard hasn't started yet, wait
+          setTimeout(waitForAuthThenLoad, 100);
+        }
+      }
+
+      // Start the auth check process
+      waitForAuthThenLoad();
+
+      // FASE 3 - TASK 2: Get user role
+      function getUserRole() {
+        try {
+          const adminData = JSON.parse(localStorage.getItem('razoconnect_admin') || '{}');
+          return (adminData.rol || adminData.role || '').toString().toLowerCase().trim();
+        } catch (error) {
+          return 'admin';
+        }
+      }
+
+      // FASE 3 - TASK 2: Setup role-based visibility on page load
+      function setupRoleBasedVisibility() {
+        const userRole = getUserRole();
+        const isInventarios = userRole === 'inventarios';
+        
+        // Hide "Total" column for inventarios role
+        const thTotal = document.getElementById('thTotal');
+        if (thTotal && isInventarios) {
+          thTotal.style.display = 'none';
+          console.log('🚫 [PEDIDOS] Ocultando columna "Total" para rol inventarios');
+        }
+      }
+
+      // Normaliza el estatus a un valor canónico para comparaciones
+      function normalizeStatus(estatus) {
+        const value = (estatus || "").toString().toLowerCase().trim()
+          .replace(/_/g, ' ')  // Reemplazar guiones bajos con espacios
+          .replace(/\s+/g, ' '); // Normalizar espacios múltiples
+
+        // Mapear variantes a valores canónicos
+        if (value === "pendiente") return "pendiente";
+        if (value === "confirmado" || value === "surtido") return "confirmado";
+        // LEGACY - Mapear Surtido Parcial a Combinado
+        if (value === "parcialmente surtido" || value === "surtido parcial" || value === "surtido parcial") return "combinado";
+        if (value === "enviado" || value === "en ruta" || value === "en-ruta") return "enviado";
+        if (value === "entregado" || value === "completado") return "entregado";
+        if (value === "cancelado") return "cancelado";
+        if (value === "pendiente de confirmación" || value === "pendiente de confirmacion") return "pendiente de confirmación";
+        if (value === "revisión de almacén" || value === "revision de almacen") return "revisión de almacén";
+
+        return value; // Retornar valor normalizado si no hay mapeo específico
+      }
+
+      // Función para mostrar estado en UI (con capitalización correcta)
+      // Mapea estados legacy a nuevos valores y mantiene formato capitalizado
+      function getDisplayStatus(estatus) {
+        const normalized = normalizeStatus(estatus);
+        const displayMap = {
+          'bajo pedido': 'Bajo pedido',
+          'combinado': 'Combinado',
+          'completo': 'Completo',
+          'listo para remisionar': 'Listo para remisionar',
+          'surtido completo': 'Surtido completo',
+          'pendiente': 'Pendiente',
+          'confirmado': 'Confirmado',
+          'enviado': 'Enviado',
+          'entregado': 'Entregado',
+          'cancelado': 'Cancelado'
+        };
+        return displayMap[normalized] || estatus;
+      }
+
+      // Mapea el estatus del pedido a un badge normalizado con diseño admin-badge info
+      // Sistema de 6 estados: BAJO PEDIDO | COMBINADO | COMPLETO | LISTO PARA REMISIONAR | SURTIDO COMPLETO
+      function getPedidoStatusBadgeClass(estatus) {
+        const value = (estatus || "").toString().toLowerCase().trim();
+
+        // Nuevos estados dinámicos (PRIORIDAD ALTA)
+        if (value === "bajo pedido") return "pedido-estatus-badge danger";           // 🔴 Rojo
+        if (value === "combinado") return "pedido-estatus-badge warning";           // 🟠 Naranja
+        if (value === "completo") return "pedido-estatus-badge warning";            // 🟡 Amarillo
+        if (value === "listo para remisionar") return "pedido-estatus-badge primary"; // 🔵 Azul
+        if (value === "surtido completo") return "pedido-estatus-badge success";    // 🟢 Verde
+
+        // Estados legacy (compatibilidad - mapear a equivalente nuevo)
+        if (value === "surtido parcial" || value === "parcialmente surtido" || value === "parcialmente_surtido") 
+          return "pedido-estatus-badge warning"; // Mapear a COMBINADO color
+        if (value === "pendiente") return "pedido-estatus-badge pendiente";
+        if (value === "pendiente de confirmación" || value === "pendiente de confirmacion") return "pedido-estatus-badge pendiente-confirmacion";
+        if (value === "confirmado" || value === "surtido") return "pedido-estatus-badge confirmado";
+        if (
+          value === "enviado" ||
+          value === "en ruta" ||
+          value === "en_ruta" ||
+          value === "en-ruta"
+        ) {
+          return "pedido-estatus-badge enviado";
+        }
+        if (value === "entregado" || value === "completado") return "pedido-estatus-badge entregado";
+        if (value === "cancelado") return "pedido-estatus-badge cancelado";
+
+        return "pedido-estatus-badge pendiente";
+      }
+
+      let currentOrders = [];
+      let selectedOrderId = null;
+      let selectedOrderStatus = null;
+
+      // Load orders
+      async function loadOrders() {
+        // CRITICAL FIX: Get admin token from localStorage
+        const adminToken = localStorage.getItem("razoconnect_admin_token");
+        if (!adminToken) {
+          console.error("No admin token found");
+          window.location.href = "/login.html";
+          return;
+        }
+
+        document.getElementById("loadingOrders").style.display = "flex";
+        document.getElementById("ordersTable").style.display = "none";
+        document.getElementById("emptyOrders").style.display = "none";
+        const ordersTableBody = document.getElementById("ordersTableBody");
+        const statusFilterEl = document.getElementById("statusFilter");
+        const clientSearchEl = document.getElementById("clientSearchFilter");
+
+        if (!ordersTableBody || !statusFilterEl) {
+          console.error("Required elements not found in DOM");
+          return;
+        }
+
+        const statusFilter = statusFilterEl ? statusFilterEl.value : "";
+        const clientSearch = clientSearchEl ? clientSearchEl.value.toLowerCase().trim() : "";
+
+        try {
+          loadingOrders.style.display = "flex";
+          ordersTable.style.display = "none";
+          emptyOrders.style.display = "none";
+
+          const response = await fetch(`${API_BASE_URL}/admin/pedidos`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${adminToken}`,
+              "Content-Type": "application/json",
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Error al cargar pedidos");
+          }
+
+          const data = await response.json();
+          if (data.success) {
+            currentOrders = data.data;
+
+            // Filter by status, client name, and priority
+            let filteredOrders = currentOrders;
+            
+            if (statusFilter) {
+              // CRITICAL FIX: Normalize both sides to match all status variants
+              const normalizedFilterStatus = normalizeStatus(statusFilter);
+              filteredOrders = filteredOrders.filter(
+                (order) => normalizeStatus(order.estatus) === normalizedFilterStatus
+              );
+            }
+            
+            if (clientSearch) {
+              filteredOrders = filteredOrders.filter(
+                (order) => (order.clienteNombre || '').toLowerCase().includes(clientSearch)
+              );
+            }
+
+            const priorityFilterEl = document.getElementById("priorityFilter");
+            const priorityFilter = priorityFilterEl ? priorityFilterEl.value : "";
+            if (priorityFilter === "vip") {
+              filteredOrders = filteredOrders.filter(order => order.es_prioritario === true);
+            } else if (priorityFilter === "normal") {
+              filteredOrders = filteredOrders.filter(order => !order.es_prioritario);
+            }
+
+            // FASE 3 - TASK 2: Get user role for conditional rendering
+            const userRole = getUserRole();
+            const isInventarios = userRole === 'inventarios';
+            
+            // RESTRICCIÓN: Inventario no debe ver pedidos "Surtido Completo" (su ciclo ya terminó)
+            if (isInventarios) {
+              filteredOrders = filteredOrders.filter(order => {
+                const estatusNormalizado = normalizeStatus(order.estatus);
+                return estatusNormalizado !== 'surtido completo' && estatusNormalizado !== 'surtido_completo';
+              });
+            }
+
+            if (filteredOrders.length === 0) {
+              emptyOrders.style.display = "block";
+            } else {
+              ordersTableBody.innerHTML = filteredOrders
+                .map((order) => {
+                  const badgeClass = getPedidoStatusBadgeClass(order.estatus);
+
+                  const fecha = new Date(order.fechaPedido).toLocaleDateString(
+                    "es-MX"
+                  );
+
+                  const esPrioritario = order.es_prioritario || false;
+                  const puedeTogglePrioridad = ['Pendiente', 'Aprobado', 'Parcialmente Surtido'].includes(order.estatus);
+                  
+                  // FASE 3 - TASK 2: Add green highlight for 'Surtido' status
+                  const estatusLower = (order.estatus || '').toString().toLowerCase().trim();
+                  const isSurtido = estatusLower === 'surtido' || estatusLower === 'confirmado';
+                  const rowStyle = isSurtido ? 'background-color: #d1e7dd !important;' : '';
+                  
+                  return `
+                <tr style="${rowStyle}">
+                  <td><strong>#${order.pedidoId}</strong></td>
+                  <td style="text-align: center;">
+                    ${puedeTogglePrioridad ? `
+                      <button 
+                        onclick="togglePrioridad(${order.pedidoId}, ${esPrioritario})"
+                        style="
+                          background: none;
+                          border: none;
+                          cursor: pointer;
+                          font-size: 1.5rem;
+                          padding: 0.25rem;
+                          transition: transform 0.2s;
+                        "
+                        onmouseover="this.style.transform='scale(1.2)'"
+                        onmouseout="this.style.transform='scale(1)'"
+                        title="${esPrioritario ? 'Remover prioridad (volver a FIFO normal)' : 'Marcar como prioritario (saltar fila FIFO)'}">
+                        ${esPrioritario ? '⭐' : '☆'}
+                      </button>
+                    ` : `
+                      <span style="font-size: 1.5rem; opacity: 0.3;" title="No se puede cambiar prioridad en este estado">☆</span>
+                    `}
+                  </td>
+                  <td>
+                    <div style="font-weight: 600;">${order.clienteNombre}</div>
+                    ${order.clienteEmail ? `<div style="font-size: 0.875rem; color: var(--razo-gray-warm);">${order.clienteEmail}</div>` : ''}
+                  </td>
+                  <td>${fecha}</td>
+                  ${!isInventarios ? `<td><strong>${formatCurrency(order.montoTotal || 0)}</strong></td>` : ''}
+                  <td>${order.agente ? `${order.agente.nombre} ${order.agente.apellido || ''}`.trim() : "-"}</td>
+                  <td><span class="${badgeClass}">${getDisplayStatus(order.estatus)}</span></td>
+                  <td>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
+                      <button 
+                        class="btn btn-primary" 
+                        style="padding: 0.5rem 1rem; font-size: 0.875rem;"
+                        onclick="verDetallePedido(${order.pedidoId})">
+                        Ver detalle
+                      </button>
+                      
+                    </div>
+                  </td>
+                </tr>
+              `;
+                })
+                .join("");
+
+              ordersTable.style.display = "table";
+            }
+          }
+        } catch (error) {
+          console.error("Error loading orders:", error);
+          
+          // MISIÓN 5: Handle network errors specifically
+          if (error.message.includes('EAI_AGAIN') || error.message.includes('ENOTFOUND') || error.message.includes('fetch')) {
+            showToast("Error de red: No se pudo conectar al servidor. Verifica tu conexión.", "error");
+          } else {
+            showToast("Error al cargar pedidos", "error");
+          }
+          emptyOrders.style.display = "block";
+        } finally {
+          loadingOrders.style.display = "none";
+        }
+      }
+
+      // Format currency
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat("es-MX", {
+          style: "currency",
+          currency: "MXN",
+        }).format(amount || 0);
+      }
+
+      // Navigate to order detail page
+      function verDetallePedido(pedidoId) {
+        // Establecer flags de navegación
+        sessionStorage.setItem("_navigating", "true");
+        localStorage.setItem("_nav_timestamp", Date.now().toString());
+        // Redirigir inmediatamente
+        window.location.href = `/admin/pedido-detalle.html?id=${pedidoId}`;
+      }
+
+      // Pedido surtido (marcar como completamente surtido)
+      async function surtirPedido(pedidoId) {
+        // CRITICAL FIX: Get admin token from localStorage
+        const adminToken = localStorage.getItem("razoconnect_admin_token");
+        if (!adminToken) {
+          console.error("No admin token found");
+          window.location.href = "/login.html";
+          return;
+        }
+
+        const result = await Swal.fire({
+          icon: 'question',
+          title: '¿Marcar pedido como surtido?',
+          html: `
+            <p>¿Confirmas que todos los productos de este pedido tienen stock disponible?</p>
+            <p style="margin-top: 1rem; color: #dc2626; font-weight: 600;">
+              ⚠️ Esta acción marcará el pedido como listo para finanzas.
+            </p>
+          `,
+          showCancelButton: true,
+          confirmButtonText: 'Sí, pedido surtido',
+          cancelButtonText: 'Cancelar',
+          confirmButtonColor: '#16a34a',
+          cancelButtonColor: '#6b7280'
+        });
+
+        if (!result.isConfirmed) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/admin/pedidos/${pedidoId}/surtir`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${adminToken}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Error al surtir el pedido');
+          }
+
+          await Swal.fire({
+            icon: 'success',
+            title: 'Pedido surtido',
+            text: 'El pedido ha sido marcado como completamente surtido y ahora aparecerá en Clientes y Facturación.',
+            confirmButtonColor: '#16a34a'
+          });
+
+          // Recargar la lista de pedidos
+          loadOrders();
+
+        } catch (error) {
+          console.error('Error al marcar pedido como surtido:', error);
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.message || 'No se pudo surtir el pedido. Verifica que todos los productos tengan stock disponible.',
+            confirmButtonColor: '#dc2626'
+          });
+        }
+      }
+
+      // Open status modal
+      function openStatusModal(pedidoId, clienteNombre, estatusActual) {
+        selectedOrderId = pedidoId;
+        selectedOrderStatus = estatusActual || null;
+        
+        const modalPedidoId = document.getElementById("modalPedidoId");
+        const modalClienteNombre = document.getElementById("modalClienteNombre");
+        const modalNuevoEstatus = document.getElementById("modalNuevoEstatus");
+        const statusModal = document.getElementById("statusModal");
+
+        if (modalPedidoId) modalPedidoId.textContent = pedidoId;
+        if (modalClienteNombre) modalClienteNombre.textContent = clienteNombre;
+        if (modalNuevoEstatus) modalNuevoEstatus.value = estatusActual;
+        if (statusModal) statusModal.style.display = "flex";
+      }
+
+      // Close status modal
+      function closeStatusModal() {
+        const statusModal = document.getElementById("statusModal");
+        if (statusModal) statusModal.style.display = "none";
+        selectedOrderId = null;
+      }
+
+      // Update order status
+      async function updateOrderStatus(confirmarBackorder = false) {
+        if (!selectedOrderId) {
+          console.error("No order ID selected");
+          showToast("Error: No se seleccionó ningún pedido", "error");
+          return;
+        }
+
+        const modalNuevoEstatus = document.getElementById("modalNuevoEstatus");
+        const btnConfirmar = document.getElementById("btnConfirmar");
+        const btnConfirmarText = document.getElementById("btnConfirmarText");
+        const btnConfirmarSpinner = document.getElementById("btnConfirmarSpinner");
+
+        // Validate elements exist
+        if (!modalNuevoEstatus || !btnConfirmar) {
+          console.error("Required elements not found in DOM");
+          showToast("Error: Elementos del formulario no encontrados", "error");
+          return;
+        }
+
+        const nuevoEstatus = modalNuevoEstatus.value;
+        if (!nuevoEstatus) {
+          showToast("Por favor selecciona un estatus", "warning");
+          return;
+        }
+
+        const estatusActual = selectedOrderStatus || "";
+        const nuevoLower = (nuevoEstatus || "").toString().toLowerCase();
+        const actualLower = (estatusActual || "").toString().toLowerCase();
+
+        let swalConfig = null;
+        let fallbackMessage = "¿Deseas actualizar el estatus y notificar al cliente?";
+
+        if (
+          typeof Swal !== "undefined" &&
+          Swal &&
+          typeof Swal.fire === "function"
+        ) {
+          if (nuevoLower === "cancelado" && actualLower !== "cancelado") {
+            swalConfig = {
+              icon: "warning",
+              title: "¿Cancelar pedido?",
+              text:
+                "⚠️ Se devolverán los productos al inventario y se enviará un correo de cancelación al cliente.",
+              showCancelButton: true,
+              confirmButtonText: "Sí, cancelar",
+              cancelButtonText: "No, mantener",
+              confirmButtonColor: "#dc3545",
+              cancelButtonColor: "#6c757d",
+            };
+            fallbackMessage = swalConfig.text;
+          } else if (
+            actualLower === "cancelado" &&
+            nuevoLower !== "cancelado"
+          ) {
+            swalConfig = {
+              icon: "question",
+              title: "¿Reactivar pedido?",
+              text:
+                "⚠️ Se volverá a descontar el stock. Asegúrate de tener existencias.",
+              showCancelButton: true,
+              confirmButtonText: "Sí, reactivar",
+              cancelButtonText: "No, mantener cancelado",
+              confirmButtonColor: "#0d6efd",
+              cancelButtonColor: "#6c757d",
+            };
+            fallbackMessage = swalConfig.text;
+          } else {
+            swalConfig = {
+              icon: "question",
+              title: "Actualizar estatus",
+              text:
+                "¿Deseas actualizar el estatus y notificar al cliente?",
+              showCancelButton: true,
+              confirmButtonText: "Sí, actualizar",
+              cancelButtonText: "Cancelar",
+              confirmButtonColor: "#F97316",
+              cancelButtonColor: "#6c757d",
+            };
+            fallbackMessage = swalConfig.text;
+          }
+
+          const result = await Swal.fire(swalConfig);
+          if (!result.isConfirmed) {
+            return;
+          }
+        } else {
+          const confirmed = window.confirm(fallbackMessage);
+          if (!confirmed) {
+            return;
+          }
+        }
+
+        try {
+          btnConfirmar.disabled = true;
+          if (btnConfirmarText) btnConfirmarText.style.display = "none";
+          if (btnConfirmarSpinner) btnConfirmarSpinner.style.display = "block";
+
+          console.log(`Updating order ${selectedOrderId} to status: ${nuevoEstatus}`);
+
+          const response = await fetch(
+            `${API_BASE_URL}/admin/pedidos/${selectedOrderId}`,
+            {
+              method: "PUT",
+              headers: {
+                Authorization: `Bearer ${adminToken}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ 
+                estatus: nuevoEstatus,
+                confirmarBackorder: confirmarBackorder
+              }),
+            }
+          );
+
+          let data;
+          try {
+            data = await response.json();
+          } catch (parseError) {
+            console.error("Error parsing response:", parseError);
+            throw new Error("Respuesta inválida del servidor");
+          }
+
+          console.log("Server response:", data);
+
+          // MISIÓN 2: Handle stock validation response (409 Conflict)
+          if (response.status === 409 && data.requiresConfirmation) {
+            // Re-enable button for retry
+            if (btnConfirmar) btnConfirmar.disabled = false;
+            if (btnConfirmarText) btnConfirmarText.style.display = "inline";
+            if (btnConfirmarSpinner) btnConfirmarSpinner.style.display = "none";
+
+            // Build HTML table with stock issues
+            const itemsHtml = data.data.itemsConStockInsuficiente.map(item => `
+              <tr>
+                <td style="padding: 0.5rem; border: 1px solid #ddd;">${item.sku}</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd;">${item.producto}</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; text-align: center;">${item.necesario}</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; text-align: center; color: red; font-weight: bold;">${item.disponible}</td>
+                <td style="padding: 0.5rem; border: 1px solid #ddd; text-align: center; color: red;">${item.faltante}</td>
+              </tr>
+            `).join('');
+
+            const confirmResult = await Swal.fire({
+              icon: 'warning',
+              title: '⚠️ ATENCIÓN: Stock Insuficiente',
+              html: `
+                <div style="text-align: left;">
+                  <p style="margin-bottom: 1rem; font-weight: bold; color: #dc3545;">
+                    Se detectaron ${data.data.itemsConProblemas} productos con stock insuficiente:
+                  </p>
+                  <div style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;">
+                    <table class="admin-table" style="font-size: 0.875rem;">
+                      <thead>
+                        <tr>
+                          <th>SKU</th>
+                          <th>Producto</th>
+                          <th style="text-align: center;">Solicitado</th>
+                          <th style="text-align: center;">Disponible</th>
+                          <th style="text-align: center;">Faltante</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${itemsHtml}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p style="background: #fff3cd; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ffc107;">
+                    <strong>¿Confirmas que este Backorder ya fue gestionado manualmente para envío?</strong>
+                  </p>
+                </div>
+              `,
+              showCancelButton: true,
+              confirmButtonText: 'Sí, confirmar envío de Backorder',
+              cancelButtonText: 'No, cancelar',
+              confirmButtonColor: '#dc3545',
+              cancelButtonColor: '#6c757d',
+              width: '800px'
+            });
+
+            if (confirmResult.isConfirmed) {
+              // Retry with confirmation flag
+              return updateOrderStatus(true);
+            }
+            return;
+          }
+
+          if (response.ok && data.success) {
+            showToast(
+              `Pedido #${selectedOrderId} actualizado a ${nuevoEstatus}`,
+              "success"
+            );
+            closeStatusModal();
+            loadOrders(); // Reload orders
+          } else {
+            const errorMsg = data.message || data.error || "Error al actualizar pedido";
+            console.error("Update failed:", errorMsg);
+            showToast(errorMsg, "error");
+          }
+        } catch (error) {
+          console.error("Error updating order:", error);
+          const errorMessage = error.message || "Error al conectar con el servidor";
+          showToast(errorMessage, "error");
+          
+          // Show detailed error in console for debugging
+          console.error("Full error details:", {
+            message: error.message,
+            stack: error.stack,
+            orderId: selectedOrderId,
+            newStatus: nuevoEstatus
+          });
+        } finally {
+          if (btnConfirmar) btnConfirmar.disabled = false;
+          if (btnConfirmarText) btnConfirmarText.style.display = "inline";
+          if (btnConfirmarSpinner) btnConfirmarSpinner.style.display = "none";
+        }
+      }
+
+      async function generarRemision(pedidoId) {
+        // CRITICAL FIX: Get admin token from localStorage
+        const adminToken = localStorage.getItem("razoconnect_admin_token");
+        if (!adminToken) {
+          console.error("No admin token found");
+          window.location.href = "/login.html";
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/pedidos/${pedidoId}/remision`,
+            {
+              method: "GET",
+              headers: {
+                Authorization: `Bearer ${adminToken}`,
+                "Content-Type": "application/json",
+              },
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error("Error al obtener datos de remisión");
+          }
+
+          const data = await response.json();
+          if (data.success) {
+            generarPDFRemision(data.data.pedido);
+          } else {
+            showToast(data.message || "Error al generar remisión", "error");
+          }
+        } catch (error) {
+          console.error("Error al generar remisión:", error);
+          showToast("Error al generar remisión", "error");
+        }
+      }
+
+      // Función para descargar PDF de remisión
+      async function descargarPDFPedido(pedidoId) {
+        const token = localStorage.getItem('razoconnect_admin_token');
+        if (!token) {
+          showToast('Debes iniciar sesión para descargar el PDF', 'error');
+          return;
+        }
+
+        // Obtener botón y guardar texto original
+        const botonDescarga = event?.target?.closest('button');
+        const originalText = botonDescarga?.innerHTML || '';
+        
+        // Mostrar animación de cargando
+        if (botonDescarga) {
+          botonDescarga.disabled = true;
+          botonDescarga.innerHTML = '<span class="spinner" style="display: inline-block;"></span> Descargando...';
+        }
+
+        try {
+          console.log('Downloading PDF for order:', pedidoId);
+          console.log('Using admin token:', token.substring(0, 20) + '...');
+          
+          // Hacer petición con token de autenticación de admin
+          const response = await fetch(`${API_BASE_URL}/admin/pedidos/${pedidoId}/pdf`, {
+            method: 'GET',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (!response.ok) {
+            // Intentar obtener el mensaje de error del servidor
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+              const errorData = await response.json();
+              const errorMsg = errorData.message || errorData.error || 'Error al generar el PDF';
+              console.error('Error del servidor:', errorData);
+              throw new Error(errorMsg);
+            } else {
+              throw new Error(`Error del servidor: ${response.status} ${response.statusText}`);
+            }
+          }
+
+          // Convertir respuesta a blob
+          const blob = await response.blob();
+          
+          // Verificar que el blob no esté vacío
+          if (blob.size === 0) {
+            throw new Error('El PDF generado está vacío');
+          }
+          
+          // Crear URL temporal del blob
+          const blobUrl = window.URL.createObjectURL(blob);
+          
+          // Crear elemento <a> para descargar
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = `Remision_Pedido_${pedidoId}.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          // Liberar URL después de un tiempo
+          setTimeout(() => window.URL.revokeObjectURL(blobUrl), 100);
+          
+          showToast('PDF descargado correctamente', 'success');
+        } catch (error) {
+          console.error('Error al descargar PDF:', error);
+          showToast(error.message || 'Error al generar el PDF. Intenta de nuevo.', 'error');
+        } finally {
+          // Restaurar botón a su estado original
+          if (botonDescarga) {
+            botonDescarga.disabled = false;
+            botonDescarga.innerHTML = originalText;
+          }
+        }
+      }
+
+      async function descargarFacturaPedido(pedidoId) {
+        const token = localStorage.getItem('razoconnect_admin_token');
+        if (!token) {
+          showToast('Debes iniciar sesión para descargar la factura', 'error');
+          return;
+        }
+
+        // Mostrar alerta sobre el IVA
+        const result = await Swal.fire({
+          icon: 'info',
+          title: 'Información sobre la Factura',
+          html: `
+            <div style="text-align: left;">
+              <p><strong>⚠️ Importante:</strong></p>
+              <ul style="margin-left: 1rem;">
+                <li>Esta factura incluye el <strong>IVA (16%)</strong> aplicable.</li>
+                <li>Es un documento interno para control administrativo.</li>
+                <li><strong>No es un CFDI fiscal válido</strong> ante el SAT.</li>
+              </ul>
+              <p style="margin-top: 1rem;">¿Deseas continuar con la descarga?</p>
+            </div>
+          `,
+          showCancelButton: true,
+          confirmButtonText: 'Sí, descargar',
+          cancelButtonText: 'Cancelar',
+          confirmButtonColor: '#dc2626',
+          cancelButtonColor: '#6b7280'
+        });
+
+        if (!result.isConfirmed) {
+          return;
+        }
+
+        // Obtener botón y guardar texto original
+        const botonDescarga = event?.target?.closest('button');
+        const originalText = botonDescarga?.innerHTML || '';
+        
+        // Mostrar animación de cargando
+        if (botonDescarga) {
+          botonDescarga.disabled = true;
+          botonDescarga.innerHTML = '<span class="spinner" style="display: inline-block;"></span> Descargando...';
+        }
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/admin/pedidos/${pedidoId}/factura`, {
+            method: 'GET',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (!response.ok) {
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+              const errorData = await response.json();
+              throw new Error(errorData.message || errorData.error || 'Error al generar la factura');
+            } else {
+              throw new Error(`Error del servidor: ${response.status} ${response.statusText}`);
+            }
+          }
+
+          const blob = await response.blob();
+          
+          if (blob.size === 0) {
+            throw new Error('La factura generada está vacía');
+          }
+          
+          const blobUrl = window.URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = `Factura-Pedido-${pedidoId}.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          setTimeout(() => window.URL.revokeObjectURL(blobUrl), 100);
+          
+          showToast('Factura descargada correctamente', 'success');
+        } catch (error) {
+          console.error('Error al descargar factura:', error);
+          showToast(error.message || 'Error al generar la factura. Intenta de nuevo.', 'error');
+        } finally {
+          // Restaurar botón a su estado original
+          if (botonDescarga) {
+            botonDescarga.disabled = false;
+            botonDescarga.innerHTML = originalText;
+          }
+        }
+      }
+
+      function generarPDFRemision(pedido) {
+        const ventana = window.open("", "_blank");
+        
+        const html = `
+          <!DOCTYPE html>
+          <html lang="es">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Remisión - Pedido #${pedido.pedidoId}</title>
+            <style>
+              * { 
+                margin: 0; 
+                padding: 0; 
+                box-sizing: border-box; 
+              }
+              
+              @page {
+                margin: 1cm;
+                size: letter;
+              }
+              
+              body { 
+                font-family: Arial, sans-serif; 
+                padding: 1rem; 
+                max-width: 800px; 
+                margin: 0 auto;
+                line-height: 1.4;
+                height: auto !important;
+              }
+              
+              .header { 
+                text-align: center; 
+                margin-bottom: 0.75rem; 
+                border-bottom: 3px solid #F97316;
+                padding-bottom: 0.5rem;
+              }
+              
+              .header h1 { 
+                color: #F97316; 
+                font-size: 1.75rem; 
+                margin-bottom: 0.25rem; 
+              }
+              
+              .info-section { 
+                margin-bottom: 0.5rem;
+                display: block;
+              }
+              
+              .info-section h2 { 
+                color: #333; 
+                font-size: 1rem; 
+                margin-bottom: 0.25rem;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 0.15rem;
+              }
+              
+              .info-row { 
+                margin-bottom: 0.15rem;
+                font-size: 0.9rem;
+              }
+              
+              .info-label { 
+                font-weight: bold; 
+                display: inline-block;
+                width: 140px; 
+                color: #555;
+              }
+              
+              .info-value { 
+                display: inline;
+              }
+              
+              .info-section:last-of-type {
+                margin-bottom: 0.75rem;
+              }
+              
+              table { 
+                width: 100%; 
+                border-collapse: collapse; 
+                margin: 0.5rem 0 0 0;
+                font-size: 0.85rem;
+                page-break-inside: auto;
+              }
+              
+              th, td { 
+                border: 1px solid #ddd; 
+                padding: 0.35rem 0.5rem; 
+                text-align: left;
+              }
+              
+              th { 
+                background-color: #F97316; 
+                color: white; 
+                font-weight: bold;
+              }
+              
+              tr:nth-child(even) { 
+                background-color: #f9f9f9; 
+              }
+              
+              .total { 
+                text-align: right; 
+                font-size: 1rem; 
+                font-weight: bold; 
+                margin: 0.5rem 0 0 0;
+                padding: 0.5rem;
+                background: #f5f5f5;
+                border-radius: 0.25rem;
+                display: block;
+              }
+              
+              .total > div:last-child {
+                font-size: 1.25rem;
+                color: #F97316;
+                margin-top: 0.25rem;
+              }
+              
+              .badge-backorder {
+                background: #dc3545;
+                color: white;
+                padding: 0.15rem 0.4rem;
+                border-radius: 0.25rem;
+                font-size: 0.75rem;
+                font-weight: bold;
+                margin-left: 0.5rem;
+              }
+              
+              .firma-section { 
+                margin-top: 1.5rem; 
+                padding-top: 1rem;
+                border-top: 2px solid #eee;
+                page-break-inside: avoid;
+              }
+              
+              .firma-section h2 {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+              }
+              
+              .firma-section p {
+                margin: 0.5rem 0;
+                font-size: 0.9rem;
+              }
+              
+              .firma-box { 
+                margin-top: 1.5rem; 
+                border-top: 2px solid #333; 
+                padding-top: 0.5rem;
+                text-align: center;
+              }
+              
+              .firma-label { 
+                font-weight: bold; 
+                margin-top: 0.5rem;
+                font-size: 0.9rem;
+              }
+              
+              .firma-grid {
+                margin-top: 1rem;
+              }
+              
+              .firma-grid > div {
+                display: inline-block;
+                width: 48%;
+                margin: 0 1%;
+                vertical-align: top;
+              }
+              
+              @media print {
+                body { 
+                  padding: 0.5rem;
+                  line-height: 1.3;
+                  height: auto !important;
+                }
+                .no-print { 
+                  display: none !important; 
+                }
+                .header { 
+                  margin-bottom: 0.5rem;
+                }
+                .info-section { 
+                  margin-bottom: 0.4rem;
+                  display: block;
+                }
+                table { 
+                  margin-top: 0.25rem;
+                  page-break-inside: auto;
+                }
+                .total { 
+                  margin-top: 0.25rem;
+                  display: block;
+                }
+                .firma-section {
+                  margin-top: 1rem;
+                  padding-top: 0.75rem;
+                  page-break-inside: avoid;
+                }
+                .firma-box {
+                  margin-top: 1rem;
+                  page-break-inside: avoid;
+                }
+              }
+              
+              @media screen {
+                .btn-print {
+                  background: #F97316;
+                  color: white;
+                  border: none;
+                  padding: 1rem 2rem;
+                  font-size: 1rem;
+                  border-radius: 0.5rem;
+                  cursor: pointer;
+                  margin: 1rem 0;
+                }
+                .btn-print:hover { 
+                  background: #e86305; 
+                }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="no-print">
+              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Remisión</button>
+            </div>
+
+            <div class="header">
+              <h1>REMISIÓN DE ENTREGA</h1>
+              <p>RazoConnect - Sistema de Gestión</p>
+            </div>
+
+            <div class="info-section">
+              <h2>Información del Pedido</h2>
+              <div class="info-row">
+                <span class="info-label">Pedido #:</span>
+                <span class="info-value">${pedido.pedidoId}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Fecha:</span>
+                <span class="info-value">${new Date(pedido.fechaPedido).toLocaleDateString('es-MX', { 
+                  year: 'numeric', month: 'long', day: 'numeric' 
+                })}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Estatus:</span>
+                <span class="info-value">${pedido.estatus}</span>
+              </div>
+            </div>
+
+            <div class="info-section">
+              <h2>Datos del Cliente</h2>
+              <div class="info-row">
+                <span class="info-label">Nombre:</span>
+                <span class="info-value">${pedido.cliente.nombre}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">${pedido.cliente.email}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Teléfono:</span>
+                <span class="info-value">${pedido.cliente.telefono || 'N/A'}</span>
+              </div>
+            </div>
+
+            <div class="info-section">
+              <h2>Dirección de Entrega</h2>
+              <div class="info-row">
+                <span class="info-label">Receptor:</span>
+                <span class="info-value">${pedido.direccion.receptor}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Dirección:</span>
+                <span class="info-value">${pedido.direccion.calle}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Ciudad:</span>
+                <span class="info-value">${pedido.direccion.ciudad}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Estado:</span>
+                <span class="info-value">${pedido.direccion.estado}</span>
+              </div>
+            </div>
+
+            ${pedido.agente ? `
+            <div class="info-section">
+              <h2>Agente de Ventas</h2>
+              <div class="info-row">
+                <span class="info-label">Nombre:</span>
+                <span class="info-value">${pedido.agente.nombre}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Código:</span>
+                <span class="info-value">${pedido.agente.codigo}</span>
+              </div>
+            </div>
+            ` : ''}
+
+            <div class="info-section">
+              <h2>Detalle de Productos</h2>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>CANT</th>
+                  <th>DESCRIPCIÓN</th>
+                  <th>TAMAÑO</th>
+                  <th>ESTADO</th>
+                  <th>P. UNIT</th>
+                  <th>TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pedido.items && pedido.items.length > 0 ? pedido.items.map(item => `
+                  <tr>
+                    <td>${item.cantidad}</td>
+                    <td>${item.nombreProducto}<br><small style="color: #666;">${item.sku} - Color: ${item.dimensiones || 'N/A'}</small></td>
+                    <td>${item.tamano}</td>
+                    <td><span class="badge-stock surtido">SURTIDO</span></td>
+                    <td>$${item.precioUnitario.toFixed(2)}</td>
+                    <td>$${item.subtotal.toFixed(2)}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" style="text-align: center; color: #999;">No hay productos confirmados</td></tr>'}
+              </tbody>
+            </table>
+
+            <div class="total">
+              <div>Costo de Envío: $${pedido.costoEnvio.toFixed(2)}</div>
+              <div><strong>Total: $${(pedido.montoSurtido || 0).toFixed(2)} MXN</strong></div>
+            </div>
+
+            <div class="firma-section">
+              <h2>Confirmación de Recepción</h2>
+              <p style="margin: 1rem 0;">
+                Yo, <strong>${pedido.direccion.receptor}</strong>, confirmo haber recibido 
+                la mercancía descrita en esta remisión en buen estado y conforme a lo solicitado.
+              </p>
+              
+              <div class="firma-box">
+                <div style="height: 80px;"></div>
+                <div class="firma-label">Firma del Cliente</div>
+              </div>
+
+              <div class="firma-grid">
+                <div>
+                  <div class="firma-box">
+                    <div class="firma-label">Nombre y Firma</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="firma-box">
+                    <div class="firma-label">Fecha de Recepción</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print" style="margin-top: 2rem; text-align: center;">
+              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Remisión</button>
+            </div>
+          </body>
+          </html>
+        `;
+
+        ventana.document.write(html);
+        ventana.document.close();
+      }
+
+      // Toggle priority for an order - NEW FLOW WITH SIMULATION
+      async function togglePrioridad(pedidoId, esPrioritarioActual) {
+        try {
+          // STEP 1: If removing priority, no simulation needed
+          if (esPrioritarioActual) {
+            const result = await Swal.fire({
+              title: 'Remover Prioridad',
+              html: `
+                <p style="margin-bottom: 1rem;">¿Estás seguro de remover la prioridad del Pedido #${pedidoId}?</p>
+                <p style="font-size: 0.875rem; color: #666; background: #f0fdf4; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #16a34a;">
+                  <strong>✅ Sin impacto negativo:</strong> Este pedido volverá al orden FIFO normal. Otros pedidos podrían recuperar stock.
+                </p>
+              `,
+              icon: 'info',
+              showCancelButton: true,
+              confirmButtonColor: '#F97316',
+              cancelButtonColor: '#6c757d',
+              confirmButtonText: 'Sí, remover prioridad',
+              cancelButtonText: 'Cancelar'
+            });
+
+            if (!result.isConfirmed) return;
+            
+            await applyPriorityChange(pedidoId, false);
+            return;
+          }
+
+          // STEP 2: Simulate impact BEFORE showing confirmation
+          Swal.fire({
+            title: 'Analizando impacto...',
+            html: 'Calculando qué pedidos serían afectados...',
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            }
+          });
+
+          const token = localStorage.getItem("razoconnect_admin_token");
+          const simulationResponse = await fetch(`/api/admin/pedidos/${pedidoId}/simulate-priority`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          const simulationData = await simulationResponse.json();
+
+          if (!simulationResponse.ok) {
+            throw new Error(simulationData.message || "Error al simular impacto");
+          }
+
+          // STEP 3: Show impact modal
+          if (simulationData.noImpact) {
+            // No negative impact - show green confirmation
+            const result = await Swal.fire({
+              title: '✅ Sin Conflictos de Inventario',
+              html: `
+                <p style="margin-bottom: 1rem;">El Pedido #${pedidoId} puede ser marcado como VIP sin afectar a otros pedidos.</p>
+                <p style="font-size: 0.875rem; color: #666; background: #f0fdf4; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #16a34a;">
+                  <strong>✅ Stock suficiente:</strong> Hay inventario disponible para surtir este pedido sin quitar stock de pedidos existentes.
+                </p>
+              `,
+              icon: 'success',
+              showCancelButton: true,
+              confirmButtonColor: '#F97316',
+              cancelButtonColor: '#6c757d',
+              confirmButtonText: 'Sí, marcar como VIP',
+              cancelButtonText: 'Cancelar'
+            });
+
+            if (!result.isConfirmed) return;
+            await applyPriorityChange(pedidoId, true);
+            
+          } else {
+            // IMPACT DETECTED - Show warning modal with affected orders table
+            const impactedOrders = simulationData.impactedOrders || [];
+            
+            const tableRows = impactedOrders.map(order => {
+              const itemsList = order.itemsAfectados.map(item => 
+                `<li style="font-size: 0.8rem;">${item.producto} (${item.dimensiones}) - ${item.piezas} pzs</li>`
+              ).join('');
+              
+              return `
+                <tr>
+                  <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb;">
+                    <strong>#${order.pedidoId}</strong>
+                  </td>
+                  <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb;">
+                    ${order.clienteNombre}
+                  </td>
+                  <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb;">
+                    <span style="color: #16a34a; font-weight: 600;">✅ ${order.estadoAnterior}</span>
+                  </td>
+                  <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb;">
+                    <span style="color: #dc2626; font-weight: 600;">❌ ${order.estadoNuevo}</span>
+                  </td>
+                  <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb; text-align: left;">
+                    <ul style="margin: 0; padding-left: 1.25rem;">${itemsList}</ul>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+
+            const result = await Swal.fire({
+              title: '⚠️ Conflicto de Inventario Detectado',
+              html: `
+                <div style="text-align: left; max-height: 400px; overflow-y: auto;">
+                  <p style="margin-bottom: 1rem; font-size: 0.95rem;">
+                    Si marcas el Pedido #${pedidoId} como VIP, los siguientes <strong>${impactedOrders.length} pedido(s)</strong> perderán su stock asignado:
+                  </p>
+                  
+                  <div style="overflow-x: auto; margin-bottom: 1rem;">
+                    <table class="admin-table" style="font-size: 0.875rem;">
+                      <thead>
+                        <tr>
+                          <th>Pedido</th>
+                          <th>Cliente</th>
+                          <th>Estado Actual</th>
+                          <th>Estado Nuevo</th>
+                          <th>Items Afectados</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${tableRows}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div style="background: #fef2f2; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #dc2626; font-size: 0.875rem;">
+                    <strong>⚠️ Advertencia:</strong> Esta acción redistribuirá el stock disponible. Los pedidos afectados pasarán a backorder hasta que haya más inventario.
+                  </div>
+                </div>
+              `,
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#dc2626',
+              cancelButtonColor: '#6c757d',
+              confirmButtonText: 'Sí, confirmar prioridad VIP',
+              cancelButtonText: 'Cancelar',
+              width: '900px',
+              customClass: {
+                popup: 'swal-wide'
+              }
+            });
+
+            if (!result.isConfirmed) return;
+            await applyPriorityChange(pedidoId, true);
+          }
+
+        } catch (error) {
+          console.error("Error in priority flow:", error);
+          Swal.fire({
+            title: 'Error',
+            text: error.message || 'No se pudo procesar la solicitud',
+            icon: 'error',
+            confirmButtonColor: '#F97316'
+          });
+        }
+      }
+
+      // Apply the priority change after confirmation
+      async function applyPriorityChange(pedidoId, newPriorityState) {
+        try {
+          Swal.fire({
+            title: 'Aplicando cambios...',
+            html: 'Recalculando asignación de stock...',
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            }
+          });
+
+          const token = localStorage.getItem("razoconnect_admin_token");
+          const response = await fetch(`/api/admin/pedidos/${pedidoId}/toggle-priority`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Error al cambiar la prioridad");
+          }
+
+          await Swal.fire({
+            title: '¡Éxito!',
+            html: `
+              <p>${data.message}</p>
+              ${newPriorityState ? '<p style="margin-top: 1rem; font-size: 0.875rem; color: #666;">⭐ La reasignación de stock se completó exitosamente.</p>' : ''}
+            `,
+            icon: 'success',
+            confirmButtonColor: '#F97316',
+            timer: 3000
+          });
+
+          loadOrders();
+
+        } catch (error) {
+          console.error("Error applying priority change:", error);
+          Swal.fire({
+            title: 'Error',
+            text: error.message || 'No se pudo aplicar el cambio de prioridad',
+            icon: 'error',
+            confirmButtonColor: '#F97316'
+          });
+        }
+      }
+
+      // Toggle priority help panel
+      function togglePriorityHelp() {
+        const helpPanel = document.getElementById('priorityHelpExpanded');
+        if (helpPanel.style.display === 'none') {
+          helpPanel.style.display = 'block';
+        } else {
+          helpPanel.style.display = 'none';
+        }
+      }
+
+      // Initialize
+      // FASE 3 - TASK 2: Setup role-based visibility first
+      setupRoleBasedVisibility();
+      loadOrders();
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const statusModal = document.getElementById("statusModal");
+        // Commented out evidencia modals - not in use
+        // const evidenciaModal = document.getElementById("evidenciaModal");
+        // const verEvidenciaModal = document.getElementById("verEvidenciaModal");
+
+        if (event.target == statusModal) {
+          closeStatusModal();
+        }
+        // if (event.target == evidenciaModal) {
+        //   cerrarModalEvidencia();
+        // }
+        // if (event.target == verEvidenciaModal) {
+        //   cerrarModalVerEvidencia();
+        // }
+      };
+
+    </script>
+
+    <style>
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        overflow-y: auto;
+      }
+
+      .modal-content {
+        animation: modalSlideIn 0.3s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--razo-gray-light);
+      }
+
+      .modal-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--razo-gray-dark);
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: var(--razo-gray-warm);
+        line-height: 1;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+
+      .modal-close:hover {
+        background-color: var(--razo-gray-light);
+        color: var(--razo-orange);
+      }
+
+      .modal-body {
+        margin-bottom: 0;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .modal-content {
+          max-width: 95% !important;
+          padding: 1.5rem !important;
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -17,19 +17,19 @@
         {
           label: 'Dashboard',
           icon: '📊',
-          href: '/agente-dashboard.html',
+          href: '/agente/dashboard.html',
           modules: []
         },
         {
           label: 'Mi cartera',
           icon: '📇',
-          href: '/agente-cartera.html',
+          href: '/agente/cartera.html',
           modules: ['clientes', 'ventas']
         },
         {
           label: 'Notificaciones',
           icon: '🔔',
-          href: '/staff-notificaciones.html',
+          href: '/staff/notificaciones.html',
           modules: [],
           badge: true
         }
@@ -41,31 +41,31 @@
         {
           label: 'Pedidos',
           icon: '🚚',
-          href: '/agente-pedidos.html',
+          href: '/agente/pedidos.html',
           modules: ['ventas', 'pedidos']
         },
         {
           label: 'Cuentas por cobrar',
           icon: '💵',
-          href: '/agente-cxc.html',
+          href: '/agente/cxc.html',
           modules: ['cobranza', 'finanzas']
         },
         {
           label: 'Auditoría (Conteo)',
           icon: '📋',
-          href: '/agente-toma-inventario.html',
+          href: '/agente/toma-inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Mis comisiones',
           icon: '💰',
-          href: '/agente-comisiones.html',
+          href: '/agente/comisiones.html',
           modules: ['comisiones']
         },
         {
           label: 'Datos de cobranza',
           icon: '💳',
-          href: '/agente-numcuenta.html',
+          href: '/agente/numcuenta.html',
           modules: []
         }
       ]
@@ -138,7 +138,7 @@
     return `
       <aside class="admin-sidebar">
         <div class="admin-brand">
-          <a href="/agente-dashboard.html" class="admin-brand-logo">
+          <a href="/agente/dashboard.html" class="admin-brand-logo">
             <img src="/icon/Logo_Razo.png" class="titulo-emoji-reemplazo" alt="Razo">
             RazoConnect
           </a>

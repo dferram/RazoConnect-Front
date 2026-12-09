@@ -840,7 +840,7 @@ function obtenerReferenciaHTML(ajuste) {
     }
     
     return `<div style="display: flex; align-items: center; gap: 0.25rem;">
-      <a href="/admin-ordenes-compra.html" class="referencia-origen" title="Ver Orden de Compra #${ajuste.ordenCompraNumero}" onclick="event.preventDefault(); window.location.href='/admin-ordenes-compra.html';">
+      <a href="/admin/ordenes-compra.html" class="referencia-origen" title="Ver Orden de Compra #${ajuste.ordenCompraNumero}" onclick="event.preventDefault(); window.location.href='/admin/ordenes-compra.html';">
         <i class="bi bi-box-arrow-up-right"></i> OC #${ajuste.ordenCompraNumero}
       </a>
       ${estadoBadge}
@@ -848,13 +848,13 @@ function obtenerReferenciaHTML(ajuste) {
   }
   
   if (ajuste.sesionAuditoriaId) {
-    return `<a href="/admin-inventario-detalle.html?sesionId=${ajuste.sesionAuditoriaId}" class="referencia-origen" title="Ver Sesión: ${ajuste.sesionNombre || 'Sin nombre'}">
+    return `<a href="/admin/inventario-detalle.html?sesionId=${ajuste.sesionAuditoriaId}" class="referencia-origen" title="Ver Sesión: ${ajuste.sesionNombre || 'Sin nombre'}">
       <i class="bi bi-box-arrow-up-right"></i> ${ajuste.sesionNombre || `Sesión #${ajuste.sesionAuditoriaId}`}
     </a>`;
   }
   
   if (ajuste.pedidoId) {
-    return `<a href="admin-pedido-detalle.html?id=${ajuste.pedidoId}" target="_blank" class="referencia-origen" style="color:#dc3545;font-weight:bold;" title="Ver Pedido #${ajuste.pedidoNumero}">
+    return `<a href="/admin/pedido-detalle.html?id=${ajuste.pedidoId}" target="_blank" class="referencia-origen" style="color:#dc3545;font-weight:bold;" title="Ver Pedido #${ajuste.pedidoNumero}">
       Pedido #${ajuste.pedidoNumero}<br>
       <small class="text-muted">${ajuste.clienteNombre || ''}</small>
     </a>`;

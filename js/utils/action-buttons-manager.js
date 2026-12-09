@@ -219,7 +219,7 @@ class ActionButtonsManager {
    * @param {string[]} requiredModules - Módulos requeridos
    * @param {string} redirectUrl - URL de redirección si no tiene acceso
    */
-  checkPageAccess(requiredModules, redirectUrl = '/admin-dashboard.html') {
+  checkPageAccess(requiredModules, redirectUrl = '/admin/dashboard.html') {
     if (!this.initialized) {
       console.warn('⚠️ ActionButtonsManager no inicializado');
       return true;

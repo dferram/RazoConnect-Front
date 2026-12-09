@@ -17,23 +17,23 @@
     menu.style.display = "none";
 
     const menuItems = `
-      <a href="/agente-dashboard.html" class="admin-dropdown-item">
+      <a href="/agente/dashboard.html" class="admin-dropdown-item">
         <span class="admin-dropdown-icon">📊</span>
         <span>Dashboard</span>
       </a>
-      <a href="/agente-cartera.html" class="admin-dropdown-item">
+      <a href="/agente/cartera.html" class="admin-dropdown-item">
         <span class="admin-dropdown-icon">👥</span>
         <span>Mi cartera</span>
       </a>
-      <a href="/agente-pedidos.html" class="admin-dropdown-item">
+      <a href="/agente/pedidos.html" class="admin-dropdown-item">
         <span class="admin-dropdown-icon">📦</span>
         <span>Mis pedidos</span>
       </a>
-      <a href="/agente-comisiones.html" class="admin-dropdown-item">
+      <a href="/agente/comisiones.html" class="admin-dropdown-item">
         <span class="admin-dropdown-icon">💰</span>
         <span>Mis comisiones</span>
       </a>
-      <a href="/staff-notificaciones.html" class="admin-dropdown-item">
+      <a href="/staff/notificaciones.html" class="admin-dropdown-item">
         <span class="admin-dropdown-icon">🔔</span>
         <span>Notificaciones</span>
       </a>

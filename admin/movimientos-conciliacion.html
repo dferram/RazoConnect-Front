@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conciliación de Inventario - RazoConnect</title>
+  <link rel="icon" type="image/png" href="/icon/Logo_Razo.png">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Core Scripts - ORDEN CRÍTICO: api.js debe cargarse primero -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard-admin.js"></script>
+    
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/mobile-responsive.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    .filter-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .totales-card {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 2px solid #F97316;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .total-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(249, 115, 22, 0.2);
+    }
+    
+    .total-item:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .total-label {
+      color: #6b5d57;
+      font-weight: 500;
+    }
+    
+    .total-value {
+      color: #F97316;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .badge-tipo {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+    
+    .badge-entrada {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+    
+    .badge-salida {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    
+    .badge-merma {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    
+    .badge-ajuste {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+    
+    /* Badges de Origen */
+    .badge-origen {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    
+    .badge-origen-oc {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+    
+    .badge-origen-auditoria {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+    
+    .badge-origen-ajuste {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    
+    .badge-origen-merma {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    
+    .badge-origen-adicion {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+    
+    /* Badges de Usuario */
+    .usuario-badge {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      background: #F3F4F6;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    
+    .usuario-badge:hover {
+      background: #F97316;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(249, 115, 22, 0.3);
+    }
+    
+    .usuario-badge.active {
+      background: #F97316;
+      color: white;
+      border-color: #EA580C;
+    }
+    
+    /* Indicadores de Dirección */
+    .direccion-movimiento {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-weight: 600;
+    }
+    
+    .direccion-entrada {
+      color: #059669;
+    }
+    
+    .direccion-salida {
+      color: #DC2626;
+    }
+    
+    /* Referencia clickeable */
+    .referencia-origen {
+      color: #2563EB;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .referencia-origen:hover {
+      color: #1D4ED8;
+      text-decoration: underline;
+    }
+    
+    .btn-filter {
+      background: #F97316;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn-filter:hover {
+      background: #EA580C;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+    
+    .btn-clear {
+      background: #6B7280;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .btn-clear:hover {
+      background: #4B5563;
+    }
+    
+    .table-responsive {
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    
+    .admin-table {
+      margin-bottom: 0;
+    }
+    
+    .admin-table tbody tr:hover {
+      background: #FFF7ED;
+      cursor: pointer;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #6B7280;
+    }
+    
+    .empty-state i {
+      font-size: 4rem;
+      color: #D1D5DB;
+      margin-bottom: 1rem;
+    }
+    
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    
+    .loading-spinner {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+    }
+    
+    .resumen-tipo-card {
+      background: white;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #F97316;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .btn-pdf-export {
+      background: #8B1538;
+      color: white;
+      border: none;
+      transition: all 0.3s;
+    }
+    
+    .btn-pdf-export:hover {
+      background: #6B0F2A;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(139, 21, 56, 0.3);
+    }
+  </style>
+</head>
+<body data-sidebar="admin" data-page-title="Auditoría mensual">
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-3 mb-0">Cargando datos...</p>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <div id="admin-sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="admin-main-content">
+      <div id="admin-header-container"></div>
+
+      <div class="admin-content">
+        <!-- Instructional Banner -->
+        <div id="instructionalBanner" class="instructional-banner">
+          <p>
+            💡 <strong>Conciliación de Inventario:</strong> Consulta y concilia todos los movimientos de inventario: <strong>Entradas de Almacén</strong> (recepciones de órdenes de compra), <strong>Sesiones de Auditoría</strong> (conteos físicos), y <strong>Ajustes Manuales</strong> (mermas/adiciones). Filtra por tipo, fecha y referencia para cuadrar contra documentos fuente.
+          </p>
+          <button class="instructional-banner-close" title="Cerrar">
+            ×
+          </button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="mb-1">
+              <i class="bi bi-clipboard-data text-primary"></i>
+              Conciliación de Inventario
+            </h2>
+            <p class="text-muted mb-0">Filtros avanzados para auditoría y reconciliación de movimientos</p>
+          </div>
+        </div>
+
+        <!-- Sección de Ayuda -->
+        <div class="alert alert-info" role="alert">
+          <h5 class="alert-heading">
+            <i class="bi bi-info-circle"></i>
+            ¿Cómo usar esta página?
+          </h5>
+          <p class="mb-2"><strong>Objetivo:</strong> Conciliar (cuadrar) los movimientos de inventario contra documentos fuente.</p>
+          <hr>
+          <p class="mb-1"><strong>Tipos de Movimientos:</strong></p>
+          <ul class="mb-2">
+            <li><strong>Entradas de Almacén:</strong> Recepciones de Órdenes de Compra (productos que llegan de proveedores)</li>
+            <li><strong>Sesiones de Auditoría:</strong> Conteos físicos de inventario (ajustes por diferencias encontradas)</li>
+            <li><strong>Ajustes Manuales:</strong> Mermas, adiciones u otros ajustes registrados manualmente</li>
+          </ul>
+          <p class="mb-1"><strong>Pasos:</strong></p>
+          <ol class="mb-0">
+            <li><strong>Seleccionar Tipo:</strong> Filtra por "Entrada de Almacén" (OC), "Sesión de Auditoría" o "Ajuste Manual"</li>
+            <li><strong>Filtrar por Fecha:</strong> Define el rango de fechas a analizar</li>
+            <li><strong>Revisar Tabla:</strong> Verifica cantidades, valores y referencias contra tu documento fuente</li>
+            <li><strong>Exportar PDF:</strong> Descarga el reporte con totales para conciliación física</li>
+          </ol>
+        </div>
+
+        <!-- Filtros Avanzados -->
+        <div class="filter-card">
+          <h5 class="mb-3">
+            <i class="bi bi-funnel"></i>
+            Filtros de Búsqueda
+          </h5>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label for="filtroFechaInicio" class="form-label">Fecha Inicio</label>
+              <input type="date" id="filtroFechaInicio" class="form-control" title="Selecciona la fecha de inicio del rango a filtrar">
+            </div>
+            <div class="col-md-3">
+              <label for="filtroFechaFin" class="form-label">Fecha Fin</label>
+              <input type="date" id="filtroFechaFin" class="form-control" title="Selecciona la fecha de fin del rango a filtrar">
+            </div>
+            <div class="col-md-3">
+              <label for="filtroTipoMovimiento" class="form-label">
+                <i class="bi bi-filter-circle"></i> Tipo de Movimiento
+              </label>
+              <select id="filtroTipoMovimiento" class="form-select" title="Filtra por tipo de movimiento de inventario">
+                <option value="">Todos los movimientos</option>
+                <option value="ORDEN_COMPRA">Entradas de Almacén (OC)</option>
+                <option value="AUDITORIA">Sesiones de Auditoría</option>
+                <option value="AJUSTE_MANUAL">Ajustes Manuales</option>
+                <option value="MERMA">Mermas</option>
+                <option value="ADICION">Adiciones</option>
+                <option value="VENTA">Salidas por Venta (Pedidos Surtidos)</option>
+                <option value="SALIDA_PEDIDO">Salidas de Almacén (Legacy)</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="filtroSesion" class="form-label">
+                <i class="bi bi-clipboard-check"></i> Sesión de Auditoría
+              </label>
+              <select id="filtroSesion" class="form-select" title="Filtra por sesión de auditoría específica (solo para movimientos de tipo AUDITORIA)">
+                <option value="">Todas las sesiones</option>
+              </select>
+              <small class="text-muted">Solo aplica para Sesiones de Auditoría</small>
+            </div>
+            <div class="col-md-3">
+              <label for="filtroOrdenCompra" class="form-label">
+                <i class="bi bi-box-seam"></i> Orden de Compra
+              </label>
+              <select id="filtroOrdenCompra" class="form-select" title="Filtra por orden de compra específica (solo para movimientos de tipo ORDEN_COMPRA)">
+                <option value="">Todas las órdenes</option>
+              </select>
+              <small class="text-muted">Solo aplica para Entradas de Almacén</small>
+            </div>
+            <div class="col-md-3" id="filtroPedidoContainer" style="display: none;">
+              <label for="filtroPedido" class="form-label">
+                <i class="bi bi-bag-check"></i> Pedido Surtido
+              </label>
+              <select id="filtroPedido" class="form-select" title="Filtra por pedido surtido específico">
+                <option value="">Todos los pedidos</option>
+              </select>
+              <small class="text-muted">Solo pedidos con estatus Surtido, Enviado o Entregado</small>
+            </div>
+            <div class="col-md-2">
+              <label for="filtroReferencia" class="form-label">Búsqueda</label>
+              <input type="text" id="filtroReferencia" class="form-control" placeholder="Producto, SKU..." title="Busca por producto o SKU">
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button id="btnFiltrar" class="btn btn-filter">
+              <i class="bi bi-search"></i>
+              Filtrar
+            </button>
+            <button id="btnLimpiar" class="btn btn-clear">
+              <i class="bi bi-x-circle"></i>
+              Limpiar Filtros
+            </button>
+            <button id="btnExportarPDF" class="btn btn-pdf-export ms-auto">
+              <i class="bi bi-file-earmark-pdf"></i>
+              Exportar PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Totales de Conciliación -->
+        <div class="totales-card" id="totalesCard" style="display: none;">
+          <h5 class="mb-3">
+            <i class="bi bi-calculator"></i>
+            Totales de Conciliación
+          </h5>
+          <div class="row">
+          <div class="col-md-4">
+            <div class="total-item">
+              <span class="total-label">Total Paquetes:</span>
+              <span class="total-value" id="totalPaquetes">0</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="total-item">
+              <span class="total-label">Total Piezas:</span>
+              <span class="total-value" id="totalPiezas">0</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="total-item">
+              <span class="total-label">Valor Total:</span>
+              <span class="total-value" id="valorTotal">$0.00</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="total-item">
+              <span class="total-label">Costo Total:</span>
+              <span class="total-value text-danger" id="costoTotal">$0.00</span>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Resumen por Tipo y Usuarios -->
+        <div class="row mb-4">
+          <!-- Resumen por Tipo -->
+          <div class="col-md-8" id="resumenTipoContainer" style="display: none;">
+            <h5 class="mb-3">
+              <i class="bi bi-pie-chart"></i>
+              Resumen por Tipo de Ajuste
+            </h5>
+            <div class="row" id="resumenTipoCards"></div>
+          </div>
+          
+          <!-- Usuarios que Afectaron -->
+          <div class="col-md-4" id="usuariosContainer" style="display: none;">
+            <h5 class="mb-3">
+              <i class="bi bi-people"></i>
+              Usuarios
+            </h5>
+            <div id="usuariosBadges" class="d-flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Tabla de Resultados -->
+        <div class="table-responsive">
+          <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width: 70px;">Fecha</th>
+              <th style="width: 180px;">Producto</th>
+              <th style="width: 90px;">Color</th>
+              <th style="width: 60px;">Dim.</th>
+              <th style="width: 90px;">Dirección</th>
+              <th style="width: 110px;">Origen</th>
+              <th style="width: 130px;">Referencia</th>
+              <th class="text-end" style="width: 60px;">Cant.</th>
+              <th class="text-end" style="width: 60px;">Piezas</th>
+              <th class="text-end" style="width: 85px;">Valor</th>
+              <th class="text-end" style="width: 85px;">Costo</th>
+            </tr>
+          </thead>
+          <tbody id="tablaAjustes">
+            <tr>
+              <td colspan="11" class="text-center text-muted">
+                Selecciona los filtros y presiona "Filtrar" para ver resultados
+              </td>
+            </tr>
+          </tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <i class="bi bi-inbox"></i>
+          <h5>No se encontraron resultados</h5>
+          <p>Intenta ajustar los filtros de búsqueda</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="/js/token-validator.js"></script>
+    <script src="/js/auth-manager.js"></script><script src="/js/layout.js" defer></script>
+  <script src="/js/sidebar-toggle.js" defer></script>16752
+  <script src="/js/components/admin-header-loader.js"></script>
+  <script src="/js/components/admin-sidebar-loader.js"></script>
+  <script src="/js/instructional-banner.js"></script>
+  <script src="/js/admin-movimientos-conciliacion.js"></script>
+</body>
+</html>

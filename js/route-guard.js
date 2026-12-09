@@ -13,58 +13,58 @@
    */
   const PAGE_PERMISSIONS = {
     // Dashboard - Todos los roles autenticados
-    'admin-dashboard.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios', 'catalogo', 'finanzas', 'gerente_finanzas', 'compras'],
+    '/admin/dashboard.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios', 'catalogo', 'finanzas', 'gerente_finanzas', 'compras'],
     
     // VENTAS - Admin y rol 'inventarios' (para gestión de pedidos)
-    'admin-pedidos.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
-    'admin-pedido-detalle.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios', 'finanzas', 'gerente_finanzas'],
-    'admin-remisiones.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
+    '/admin/pedidos.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/pedido-detalle.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios', 'finanzas', 'gerente_finanzas'],
+    '/admin/remisiones.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
     'admin-clientes.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
-    'admin-cliente-detalle.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-clientes-facturacion.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-agentes.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
-    'admin-cupones.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
-    'admin-comisiones.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
+    '/admin/cliente-detalle.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/clientes-facturacion.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/agentes.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
+    '/admin/cupones.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
+    '/admin/comisiones.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
     
     // CATÁLOGO - Admin y rol 'catalogo'
-    'admin-agregar-producto.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
-    'admin-producto-editar.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
-    'admin-categorias.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
-    'admin-catalogo-visual.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
-    'admin-landing-editor.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
+    '/admin/agregar-producto.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
+    '/admin/producto-editar.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
+    '/admin/categorias.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
+    '/admin/catalogo-visual.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
+    '/admin/landing-editor.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'catalogo'],
     
     // FINANZAS - Admin y rol 'finanzas' o 'gerente_finanzas'
-    'admin-aprobaciones.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-cxc.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-validar-pagos.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-edocuenta.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-cuentaspagar.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-cuentaspagadas.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/aprobaciones.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/cxc.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/validar-pagos.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/edocuenta.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/cuentaspagar.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/cuentaspagadas.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
     
     // INVENTARIO - Admin y rol 'inventarios'
-    'admin-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
-    'admin-ajuste-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
-    'admin-historial-ajustes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
-    'admin-toma-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
-    'admin-auditoria-mensual.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/ajuste-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/historial-ajustes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/toma-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/auditoria-mensual.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
     
     // COMPRAS - Admin y rol 'compras'
-    'admin-proveedores.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
-    'admin-ordenes-compra.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
-    'admin-crear-oc.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
-    'admin-grupos-ordenes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
-    'admin-recibir-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
+    '/admin/proveedores.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
+    '/admin/ordenes-compra.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
+    '/admin/crear-oc.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
+    '/admin/grupos-ordenes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
+    '/admin/recibir-inventario.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
     
     // REPORTES - Admin, finanzas, gerente_finanzas
-    'admin-reportes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
-    'admin-inventario-reportes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
-    'admin-movimientos-conciliacion.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
-    'admin-reportes-ordenes-compra.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
+    '/admin/reportes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas'],
+    '/admin/inventario-reportes.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'inventarios'],
+    '/admin/movimientos-conciliacion.html': ['super_admin', 'superadmin', 'super admin', 'admin'],
+    '/admin/reportes-ordenes-compra.html': ['super_admin', 'superadmin', 'super admin', 'admin', 'compras'],
     
     // SISTEMA - Solo super_admin
-    'admin-bitacora.html': ['super_admin', 'superadmin', 'super admin'],
-    'admin-numcuenta.html': ['super_admin', 'superadmin', 'super admin'],
-    'admin-nuevo-admin.html': ['super_admin', 'superadmin', 'super admin']
+    '/admin/bitacora.html': ['super_admin', 'superadmin', 'super admin'],
+    '/admin/numcuenta.html': ['super_admin', 'superadmin', 'super admin'],
+    '/admin/nuevo-admin.html': ['super_admin', 'superadmin', 'super admin']
   };
 
   /**
@@ -72,8 +72,7 @@
    */
   function getCurrentPage() {
     const path = window.location.pathname;
-    const parts = path.split('/');
-    return parts[parts.length - 1] || 'admin-dashboard.html';
+    return path === '/' ? '/admin/dashboard.html' : path;
   }
 
   /**

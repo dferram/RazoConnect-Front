@@ -155,7 +155,7 @@
           value: 'Ver Pedidos',
           subtitle: 'Gestiona pedidos para surtir',
           color: 'orange',
-          link: '/admin-pedidos.html'
+          link: '/admin/pedidos.html'
         },
         {
           title: 'Inventario Físico',
@@ -163,7 +163,7 @@
           value: 'Ver Inventario',
           subtitle: 'Consulta stock disponible',
           color: 'blue',
-          link: '/admin-inventario.html'
+          link: '/admin/inventario.html'
         },
         {
           title: 'Ajustes y Mermas',
@@ -171,7 +171,7 @@
           value: 'Registrar',
           subtitle: 'Ajustes de inventario',
           color: 'yellow',
-          link: '/admin-ajuste-inventario.html'
+          link: '/admin/ajuste-inventario.html'
         },
         {
           title: 'Toma de Inventario',
@@ -179,7 +179,7 @@
           value: 'Iniciar Conteo',
           subtitle: 'Auditoría de stock',
           color: 'green',
-          link: '/admin-toma-inventario.html'
+          link: '/admin/toma-inventario.html'
         }
       ],
       'catalogo': [
@@ -205,7 +205,7 @@
           value: 'Cargando...',
           subtitle: 'Gestiona cobranza de clientes',
           color: 'turquoise',
-          link: '/admin-cxc.html',
+          link: '/admin/cxc.html',
           id: 'card-cxc'
         },
         {
@@ -214,7 +214,7 @@
           value: 'Cargando...',
           subtitle: 'Gestiona pagos a proveedores',
           color: 'red',
-          link: '/admin-cuentaspagar.html',
+          link: '/admin/cuentaspagar.html',
           id: 'card-cxp'
         },
         {
@@ -223,7 +223,7 @@
           value: 'Cargando...',
           subtitle: 'Comisiones de agentes',
           color: 'yellow',
-          link: '/admin-comisiones.html',
+          link: '/admin/comisiones.html',
           id: 'card-comisiones'
         },
         {
@@ -232,7 +232,7 @@
           value: 'Revisar',
           subtitle: 'Validación de comprobantes',
           color: 'green',
-          link: '/admin-validar-pagos.html',
+          link: '/admin/validar-pagos.html',
           id: 'card-pagos'
         }
       ],
@@ -243,7 +243,7 @@
           value: 'Cargando...',
           subtitle: 'Órdenes sin recibir',
           color: 'orange',
-          link: '/admin-ordenes-compra.html',
+          link: '/admin/ordenes-compra.html',
           id: 'card-ordenes-pendientes'
         },
         {
@@ -252,7 +252,7 @@
           value: 'Cargando...',
           subtitle: 'Órdenes en camino',
           color: 'blue',
-          link: '/admin-ordenes-compra.html',
+          link: '/admin/ordenes-compra.html',
           id: 'card-ordenes-transito'
         },
         {
@@ -261,7 +261,7 @@
           value: 'Cargando...',
           subtitle: 'Inversión en tránsito',
           color: 'turquoise',
-          link: '/admin-ordenes-compra.html',
+          link: '/admin/ordenes-compra.html',
           id: 'card-valor-activas'
         },
         {
@@ -270,7 +270,7 @@
           value: 'Iniciar',
           subtitle: 'Recepciones del mes',
           color: 'green',
-          link: '/admin-recibir-inventario.html',
+          link: '/admin/recibir-inventario.html',
           id: 'card-recepciones'
         }
       ]

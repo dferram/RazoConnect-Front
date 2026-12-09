@@ -16,7 +16,7 @@
       if (!pedidoId) return;
       sessionStorage.setItem("_navigating", "true");
       localStorage.setItem("_nav_timestamp", Date.now().toString());
-      window.location.href = `/agente-pedido-detalle.html?id=${pedidoId}`;
+      window.location.href = `/agente/pedido-detalle.html?id=${pedidoId}`;
     };
 
     const ventasMesEl = document.getElementById("statVentasMes");

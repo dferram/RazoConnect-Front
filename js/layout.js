@@ -210,7 +210,7 @@
       return "/components/sidebar-agente.html";
     }
 
-    // Detectar rol desde el token para páginas compartidas (staff-notificaciones.html)
+    // Detectar rol desde el token para páginas compartidas (/staff/notificaciones.html)
     const token = localStorage.getItem("razoconnect_admin_token");
     if (token) {
       const payload = decodeJWT(token);

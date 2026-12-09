@@ -313,7 +313,7 @@
         }).then(() => {
           const msg = (error.message || "").toLowerCase();
           if (msg.includes("acceso denegado") || msg.includes("super")) {
-            window.location.href = "/admin-dashboard.html";
+            window.location.href = "/admin/dashboard.html";
           }
         });
       }

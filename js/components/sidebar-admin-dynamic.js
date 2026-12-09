@@ -21,7 +21,7 @@
         {
           label: 'Dashboard',
           icon: '📊',
-          href: '/admin-dashboard.html',
+          href: '/admin/dashboard.html',
           modules: [] // Siempre visible para usuarios autenticados
         }
       ]
@@ -32,7 +32,7 @@
         {
           label: 'Pedidos',
           icon: '📦',
-          href: '/admin-pedidos.html',
+          href: '/admin/pedidos.html',
           modules: ['ventas', 'pedidos']
         },
         {
@@ -44,13 +44,13 @@
         {
           label: 'Agentes',
           icon: '💼',
-          href: '/admin-agentes.html',
+          href: '/admin/agentes.html',
           modules: ['agentes', 'ventas']
         },
         {
           label: 'Cupones',
           icon: '🎟️',
-          href: '/admin-cupones.html',
+          href: '/admin/cupones.html',
           modules: ['cupones', 'marketing']
         }
       ]
@@ -61,25 +61,25 @@
         {
           label: 'Productos',
           icon: '🎁',
-          href: '/admin-agregar-producto.html',
+          href: '/admin/agregar-producto.html',
           modules: ['productos', 'catalogo']
         },
         {
           label: 'Categorías',
           icon: '🏷️',
-          href: '/admin-categorias.html',
+          href: '/admin/categorias.html',
           modules: ['productos', 'catalogo']
         },
         {
           label: 'Vista Tienda (Cliente)',
           icon: '📚',
-          href: '/admin-catalogo-visual.html',
+          href: '/admin/catalogo-visual.html',
           modules: ['productos', 'catalogo', 'marketing']
         },
         {
           label: 'Editor Portada',
           icon: '🎨',
-          href: '/admin-landing-editor.html',
+          href: '/admin/landing-editor.html',
           modules: ['marketing', 'catalogo']
         }
       ]
@@ -90,44 +90,44 @@
         {
           label: 'Comisiones',
           icon: '💰',
-          href: '/admin-comisiones.html',
+          href: '/admin/comisiones.html',
           modules: ['comisiones', 'finanzas']
         },
         {
           label: 'Gestión de Créditos',
           icon: '✅',
-          href: '/admin-aprobaciones.html',
+          href: '/admin/aprobaciones.html',
           modules: ['credito', 'finanzas']
         },
         {
           label: 'Cuentas por cobrar',
           icon: '💳',
-          href: '/admin-cxc.html',
+          href: '/admin/cxc.html',
           modules: ['cobranza', 'finanzas']
         },
         {
           label: 'Validar pagos',
           icon: '✓',
-          href: '/admin-validar-pagos.html',
+          href: '/admin/validar-pagos.html',
           modules: ['finanzas', 'cobranza'],
           iconClass: 'bi bi-file-earmark-check'
         },
         {
           label: 'Edo. Cuenta Proveedores',
           icon: '🏦',
-          href: '/admin-edocuenta.html',
+          href: '/admin/edocuenta.html',
           modules: ['finanzas', 'compras']
         },
         {
           label: 'Cuentas por pagar',
           icon: '🧮',
-          href: '/admin-cuentaspagar.html',
+          href: '/admin/cuentaspagar.html',
           modules: ['finanzas']
         },
         {
           label: 'Historial Pagados',
           icon: '✅',
-          href: '/admin-cuentaspagadas.html',
+          href: '/admin/cuentaspagadas.html',
           modules: ['finanzas']
         }
       ]
@@ -138,31 +138,31 @@
         {
           label: 'Inventario',
           icon: '📈',
-          href: '/admin-inventario.html',
+          href: '/admin/inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Ajustes y Mermas',
           icon: '📝',
-          href: '/admin-ajuste-inventario.html',
+          href: '/admin/ajuste-inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Historial de Ajustes',
           icon: '📋',
-          href: '/admin-historial-ajustes.html',
+          href: '/admin/historial-ajustes.html',
           modules: ['inventario', 'auditoria']
         },
         {
           label: 'Toma de Inventario',
           icon: '🧾',
-          href: '/admin-toma-inventario.html',
+          href: '/admin/toma-inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Auditoría Mensual',
           icon: '🔍',
-          href: '/admin-auditoria-mensual.html',
+          href: '/admin/auditoria-mensual.html',
           modules: ['inventario', 'auditoria']
         }
       ]
@@ -173,32 +173,32 @@
         {
           label: 'Proveedores',
           icon: '🏭',
-          href: '/admin-proveedores.html',
+          href: '/admin/proveedores.html',
           modules: ['compras', 'proveedores']
         },
         {
           label: 'Órdenes de compra',
           icon: '📄',
-          href: '/admin-ordenes-compra.html',
+          href: '/admin/ordenes-compra.html',
           modules: ['compras']
         },
         {
           label: 'Crear Orden Compra',
           icon: '📋',
-          href: '/admin-crear-oc.html',
+          href: '/admin/crear-oc.html',
           modules: ['compras']
         },
         {
           label: 'Consolidación de Compras',
           icon: '📦',
-          href: '/admin-grupos-ordenes.html',
+          href: '/admin/grupos-ordenes.html',
           modules: ['compras'],
           iconClass: 'bi bi-collection'
         },
         {
           label: 'Recibir inventario',
           icon: '📥',
-          href: '/admin-recibir-inventario.html',
+          href: '/admin/recibir-inventario.html',
           modules: ['compras', 'inventario']
         }
       ]
@@ -209,25 +209,25 @@
         {
           label: 'Reportes',
           icon: '📑',
-          href: '/admin-reportes.html',
+          href: '/admin/reportes.html',
           modules: ['reportes_financieros', 'reportes_ventas']
         },
         {
           label: 'Reportes de Inventario',
           icon: '📋',
-          href: '/admin-inventario-reportes.html',
+          href: '/admin/inventario-reportes.html',
           modules: ['reportes_inventario', 'inventario']
         },
         {
           label: 'Conciliación',
           icon: '🔍',
-          href: '/admin-movimientos-conciliacion.html',
+          href: '/admin/movimientos-conciliacion.html',
           modules: ['conciliacion', 'inventario', 'auditoria']
         },
         {
           label: 'Reportes de Recepciones',
           icon: '📊',
-          href: '/admin-reportes-ordenes-compra.html',
+          href: '/admin/reportes-ordenes-compra.html',
           modules: ['reportes_recepciones', 'compras']
         }
       ]
@@ -239,13 +239,13 @@
         {
           label: 'Bitácora',
           icon: '🔍',
-          href: '/admin-bitacora.html',
+          href: '/admin/bitacora.html',
           modules: ['auditoria']
         },
         {
           label: 'Datos Bancarios',
           icon: '💳',
-          href: '/admin-numcuenta.html',
+          href: '/admin/numcuenta.html',
           modules: []
         }
       ]
@@ -355,7 +355,7 @@
     return `
       <aside class="admin-sidebar">
         <div class="admin-brand">
-          <a href="/admin-dashboard.html" class="admin-brand-logo">
+          <a href="/admin/dashboard.html" class="admin-brand-logo">
             <img src="/icon/Logo_Razo.png" class="titulo-emoji-reemplazo" alt="Razo">
             RazoConnect
           </a>

@@ -74,7 +74,7 @@
 
     // Opciones comunes para todos
     menuItems += `
-      <a href="/staff-notificaciones.html" class="admin-dropdown-item">
+      <a href="/staff/notificaciones.html" class="admin-dropdown-item">
         <span class="admin-dropdown-icon">🔔</span>
         <span>Notificaciones</span>
       </a>
@@ -84,7 +84,7 @@
     // Si es super-admin, agregar opción de crear administrador
     if (isSuperAdmin()) {
       menuItems += `
-        <a href="/admin-nuevo-admin.html" class="admin-dropdown-item">
+        <a href="/admin/nuevo-admin.html" class="admin-dropdown-item">
           <span class="admin-dropdown-icon">👤</span>
           <span>Agregar Admin</span>
         </a>

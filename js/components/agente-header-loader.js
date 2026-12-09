@@ -159,7 +159,7 @@
       divider1.className = "dropdown-divider";
 
       const linkNotificaciones = document.createElement("a");
-      linkNotificaciones.href = "/staff-notificaciones.html";
+      linkNotificaciones.href = "/staff/notificaciones.html";
       linkNotificaciones.className = "dropdown-item";
       linkNotificaciones.innerHTML = `<i class="bi bi-bell"></i> Notificaciones`;
 

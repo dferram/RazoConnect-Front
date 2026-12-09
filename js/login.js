@@ -226,7 +226,7 @@ function checkExistingAuth() {
       .then((data) => {
         if (data.success) {
           sessionStorage.setItem("_navigating", "true");
-          window.location.href = "/admin-dashboard.html";
+          window.location.href = "/admin/dashboard.html";
         } else {
           localStorage.removeItem("razoconnect_admin_token");
           localStorage.removeItem("razoconnect_admin");
@@ -338,13 +338,13 @@ async function handleLoginSubmit(e) {
           showToast("¡Bienvenido Agente!", "success");
           setTimeout(() => {
             sessionStorage.setItem("_navigating", "true");
-            window.location.href = "/agente-dashboard.html";
+            window.location.href = "/agente/dashboard.html";
           }, 500);
         } else {
           showToast("¡Bienvenido Administrador!", "success");
           setTimeout(() => {
             sessionStorage.setItem("_navigating", "true");
-            window.location.href = "/admin-dashboard.html";
+            window.location.href = "/admin/dashboard.html";
           }, 500);
         }
         loginSuccessful = true;
@@ -389,7 +389,7 @@ async function handleLoginSubmit(e) {
 
             showToast("¡Bienvenido Agente!", "success");
             setTimeout(() => {
-              window.location.href = "/agente-dashboard.html";
+              window.location.href = "/agente/dashboard.html";
             }, 500);
           } else {
             const { accessToken, refreshToken, token } = clientData.data;

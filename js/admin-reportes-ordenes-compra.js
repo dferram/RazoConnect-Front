@@ -167,7 +167,7 @@ function renderizarOrdenes() {
       <td style="text-align: center;">
         <div style="display: flex; gap: 0.5rem; justify-content: center;">
           <button 
-            onclick="window.location.href='admin-entrada-almacen-detalle.html?id=${orden.ordencompraid}'"
+            onclick="window.location.href='/admin/entrada-almacen-detalle.html?id=${orden.ordencompraid}'"
             style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.375rem; cursor: pointer; transition: all 0.3s ease; font-weight: 600; font-size: 0.875rem;"
             onmouseover="this.style.background='#2563eb'"
             onmouseout="this.style.background='#3b82f6'"

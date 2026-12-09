@@ -107,15 +107,15 @@
     // Mapa de links permitidos por rol dentro de secciones
     const roleLinkPermissions = {
       'finanzas': {
-        'Ventas': ['admin-clientes-facturacion.html'], // Acceso a clientes y facturación
-        'Reportes': ['admin-reportes.html'] // Solo el reporte general
+        'Ventas': ['/admin/clientes-facturacion.html'], // Acceso a clientes y facturación
+        'Reportes': ['/admin/reportes.html'] // Solo el reporte general
       },
       'gerente_finanzas': {
-        'Ventas': ['admin-clientes-facturacion.html'], // Acceso a clientes y facturación
-        'Reportes': ['admin-reportes.html'] // Solo el reporte general
+        'Ventas': ['/admin/clientes-facturacion.html'], // Acceso a clientes y facturación
+        'Reportes': ['/admin/reportes.html'] // Solo el reporte general
       },
       'compras': {
-        'Reportes': ['admin-reportes-ordenes-compra.html'] // Solo reportes de recepciones
+        'Reportes': ['/admin/reportes-ordenes-compra.html'] // Solo reportes de recepciones
       }
     };
 
@@ -141,7 +141,7 @@
         allLinks.forEach(link => {
           const href = link.getAttribute('href') || '';
           // Usar href en lugar de texto para identificar Pedidos de manera confiable
-          if (href.includes('admin-pedidos.html')) {
+          if (href.includes('/admin/pedidos.html')) {
             link.style.setProperty('display', 'flex', 'important');
             link.style.visibility = 'visible';
             link.style.opacity = '1';

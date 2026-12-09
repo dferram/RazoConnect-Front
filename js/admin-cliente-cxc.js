@@ -230,7 +230,7 @@
       const remisionFolio = mov.remision_folio || mov.remisionFolio || (mov.remision_id ? `REM-${mov.remision_id}` : '');
 
       const pedidoCell = pedidoId
-        ? `<a href="/admin-pedido-detalle.html?id=${pedidoId}" class="folio-link" target="_blank"><i class="bi bi-box-seam"></i>#${pedidoId}</a>`
+        ? `<a href="/admin/pedido-detalle.html?id=${pedidoId}" class="folio-link" target="_blank"><i class="bi bi-box-seam"></i>#${pedidoId}</a>`
         : '<span style="color:#d1d5db;">—</span>';
 
       const remisionCell = remisionFolio

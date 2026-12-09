@@ -440,12 +440,12 @@
                                finalUsuario.codigoAgente;
               
               if (esAgente) {
-                window.location.href = '/agente-dashboard.html';
+                window.location.href = '/agente/dashboard.html';
               } else {
-                window.location.href = '/admin-dashboard.html';
+                window.location.href = '/admin/dashboard.html';
               }
             } else if (userRole === 'agente') {
-              window.location.href = '/agente-dashboard.html';
+              window.location.href = '/agente/dashboard.html';
             } else {
               location.reload();
             }

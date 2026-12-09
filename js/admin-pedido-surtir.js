@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
       text: 'No se especificó el ID del pedido',
       confirmButtonColor: '#F97316'
     }).then(() => {
-      window.location.href = 'admin-pedidos.html';
+      window.location.href = '/admin/pedidos.html';
     });
     return;
   }
@@ -410,7 +410,7 @@ async function enviarAFinanzas() {
       });
 
       // Redirigir a lista de pedidos
-      window.location.href = 'admin-pedidos.html';
+      window.location.href = '/admin/pedidos.html';
     }
 
   } catch (error) {

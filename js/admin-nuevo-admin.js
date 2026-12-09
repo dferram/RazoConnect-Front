@@ -232,7 +232,7 @@
         // Limpiar formulario
         adminForm.reset();
         // Redirigir al dashboard
-        window.location.href = "/admin-dashboard.html";
+        window.location.href = "/admin/dashboard.html";
       });
     } catch (error) {
       console.error("Error al crear administrador:", error);

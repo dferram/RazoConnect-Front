@@ -311,7 +311,7 @@ function verDetalleSesion(sesionId) {
     }
 
     console.log(`🔄 [NAVEGACIÓN] Redirigiendo a detalle de sesión ${sesionId}`);
-    window.location.href = `/admin-inventario-detalle.html?sesionId=${sesionId}`;
+    window.location.href = `/admin/inventario-detalle.html?sesionId=${sesionId}`;
 }
 
 async function descargarReportePDF(sesionId, nombreSesion) {

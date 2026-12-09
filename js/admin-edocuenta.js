@@ -105,7 +105,7 @@
         btn.addEventListener("click", () => {
           const proveedorId = Number.parseInt(p.proveedorId, 10);
           if (!Number.isInteger(proveedorId) || proveedorId <= 0) return;
-          window.location.href = `/admin-edocuenta-detalle.html?proveedorId=${encodeURIComponent(
+          window.location.href = `/admin/edocuenta-detalle.html?proveedorId=${encodeURIComponent(
             proveedorId
           )}`;
         });

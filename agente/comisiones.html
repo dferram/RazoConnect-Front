@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Comisiones - RazoConnect</title>
+    <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
+
+    <!-- Protección de autenticación -->
+    <script src="/js/auth-guard-agent.js"></script>
+    <script src="/js/api.js"></script>
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+      <link rel="stylesheet" href="/css/mobile-responsive.css" />
+  </head>
+  <body data-sidebar="agent" data-page-title="Mis comisiones">
+    <div class="admin-layout">
+      <div id="sidebar-container"></div>
+
+      <main class="admin-main">
+        <div id="admin-header-container"></div>
+
+        <div class="admin-content">
+          <!-- Instructional Banner -->
+          <div id="instructionalBanner" class="instructional-banner">
+            <p>
+              💡 <strong>Mis comisiones:</strong> Revisa el historial completo de tus comisiones. Puedes ver el total pagado y pendiente, así como el detalle de cada comisión asociada a los pedidos de tus clientes. Las comisiones se calculan automáticamente cuando los pedidos son entregados.
+            </p>
+            <button class="instructional-banner-close" title="Cerrar">
+              ×
+            </button>
+          </div>
+
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Total pagado</h3>
+                  <div class="admin-stat-value" id="totalPagado">$0.00</div>
+                  <div class="admin-stat-change positive" id="totalPagadoCount">
+                    0 comisiones
+                  </div>
+                </div>
+                <div class="admin-stat-icon green">💵</div>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-content">
+                  <h3>Total pendiente</h3>
+                  <div class="admin-stat-value" id="totalPendiente">$0.00</div>
+                  <div
+                    class="admin-stat-change warning"
+                    id="totalPendienteCount"
+                  >
+                    0 comisiones
+                  </div>
+                </div>
+                <div class="admin-stat-icon orange">⏳</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title">Historial de comisiones</h2>
+              <p class="admin-card-subtitle">
+                Revisa cada comisión asociada a tus pedidos y su estado actual.
+              </p>
+            </div>
+            <div class="admin-card-body">
+              <div class="admin-table-container">
+                <div
+                  class="admin-table-header"
+                  style="justify-content: flex-end"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="btnRefrescarComisiones"
+                  >
+                    Refrescar
+                  </button>
+                </div>
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>ID Pedido</th>
+                      <th>Monto</th>
+                      <th>Estatus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaComisionesBody">
+                    <tr id="tablaComisionesEmpty">
+                      <td colspan="4" class="table-empty-state">
+                        Cargando comisiones...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/layout.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Utilidades compartidas -->
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
+    
+    <script src="/js/components/agente-header-loader.js"></script>
+    <script src="/js/components/user-profile.js"></script>
+    <script src="/js/mobile-nav.js"></script>
+    <script src="/js/agente-comisiones.js"></script>
+    <script src="/js/instructional-banner.js"></script>
+  </body>
+</html>

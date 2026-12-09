@@ -456,7 +456,7 @@
   }
 
   window.verDetalleCliente = function(clienteId) {
-    window.location.href = `/admin-cliente-cxc.html?id=${clienteId}`;
+    window.location.href = `/admin/cliente-cxc.html?id=${clienteId}`;
   };
 
 })();

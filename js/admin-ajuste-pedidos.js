@@ -794,10 +794,10 @@ async function aplicarAjustePedido() {
       
       // Recargar datos según la página actual
       if (typeof loadOrders === 'function') {
-        // Estamos en admin-pedidos.html
+        // Estamos en /admin/pedidos.html
         loadOrders();
       } else {
-        // Estamos en admin-pedido-detalle.html - recargar la página
+        // Estamos en /admin/pedido-detalle.html - recargar la página
         window.location.reload();
       }
     } else {

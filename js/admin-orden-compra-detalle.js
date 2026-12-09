@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (!ordenCompraId) {
     Swal.fire('Error', 'No se especificó el ID de la orden de compra', 'error')
-      .then(() => window.location.href = 'admin-ordenes-compra.html');
+      .then(() => window.location.href = '/admin/ordenes-compra.html');
     return;
   }
 

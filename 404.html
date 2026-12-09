@@ -254,7 +254,7 @@
         try {
           const admin = JSON.parse(adminData);
           if (admin && admin.nombre) {
-            redirectUrl = '/admin-dashboard.html';
+            redirectUrl = '/admin/dashboard.html';
           }
         } catch (e) {
           console.error('Error parseando admin data:', e);
@@ -263,7 +263,7 @@
         try {
           const agente = JSON.parse(agenteData);
           if (agente && agente.nombre) {
-            redirectUrl = '/agente-dashboard.html';
+            redirectUrl = '/agente/dashboard.html';
           }
         } catch (e) {
           console.error('Error parseando agente data:', e);
