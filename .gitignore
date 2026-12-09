@@ -1,38 +1,4 @@
 # ============================================
-# DEPENDENCIAS
-# ============================================
-node_modules/
-yarn.lock
-pnpm-lock.yaml
-.pnp
-.pnp.js
-backup/
-backup.sql
-
-# ============================================
-# VARIABLES DE ENTORNO Y CONFIGURACIÓN SENSIBLE
-# ============================================
-.env
-.env.*
-*.env
-!.env.example
-
-# Archivos de configuración con credenciales
-config/database.json
-config/secrets.json
-
-# ============================================
-# LOGS Y DEBUGGING
-# ============================================
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# ============================================
 # SISTEMA OPERATIVO
 # ============================================
 .DS_Store
@@ -62,56 +28,24 @@ Desktop.ini
 .hintrc
 
 # ============================================
-# BUILD Y DISTRIBUCIÓN
+# VARIABLES DE ENTORNO Y SECRETOS
 # ============================================
-dist/
-build/
-out/
-*.tsbuildinfo
-.deployment
+.env
+.env.*
+*.env
 
 # ============================================
-# TESTING
-# ============================================
-coverage/
-.nyc_output/
-*.lcov
-.jest/
-
-# ============================================
-# ARCHIVOS TEMPORALES
+# ARCHIVOS TEMPORALES Y LOGS
 # ============================================
 tmp/
+temp/
 *.bak
 *.tmp
 *.temp
 *.orig
 *.rej
-*.swp
-*.swo
 *.cache
-
-# ============================================
-# BACKUPS DE BASE DE DATOS
-# ============================================
-backup/
-backup/*.sql
-backup/*.dump
-backup/*.backup
-*.sql.gz
-*.dump.gz
-*.sql.bak
-*.dump.bak
-
-# IMPORTANTE: NO guardar backups en el repo
-# Los backups deben estar en almacenamiento externo, no en Git
-
-# ============================================
-# UPLOADS Y ARCHIVOS DE USUARIO
-# ============================================
-product_images/
-uploads/
-public/uploads/
+*.log
 
 # ============================================
 # CERTIFICADOS Y LLAVES
@@ -124,39 +58,19 @@ public/uploads/
 *.pfx
 
 # ============================================
-# ARCHIVOS DE SESIÓN
+# UPLOADS (imágenes subidas localmente)
 # ============================================
-sessions/
-*.session
-
-# ============================================
-# DEPLOYMENT
-# ============================================
-.deployment.bak
-*.deploy.log
-
-# ============================================
-# DOCUMENTACIÓN GENERADA
-# ============================================
-docs/generated/
+uploads/*
+!uploads/.gitkeep
 
 # ============================================
 # HERRAMIENTAS DE DESARROLLO
 # ============================================
 .windsurf/
 .cascade/
-
-
-# Local AI tools, credentials and generated caches
 .agents/
 .codex/
 .claude/
 .cursor/
 .ai/
 .aider*
-.aws/
-.azure/
-.cache/
-.npm/
-.eslintcache
-temp/
