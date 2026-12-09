@@ -344,7 +344,7 @@
         });
 
         if (checkResponse?.status === 403) {
-          window.location.href = "/inicio.html";
+          window.location.href = "/tienda/inicio.html";
           return;
         }
 
@@ -390,7 +390,7 @@
       } catch (error) {
         console.error("Error cargando crédito:", error);
         if (error?.message && error?.message.includes("Acceso denegado")) {
-          window.location.href = "/inicio.html";
+          window.location.href = "/tienda/inicio.html";
           return;
         }
 

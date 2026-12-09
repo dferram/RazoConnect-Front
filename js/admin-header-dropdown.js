@@ -168,7 +168,7 @@
       console.error("Error al cerrar sesión:", error);
     }
     
-    window.location.href = "/login.html";
+    window.location.href = "/auth/login.html";
   }
 
   /**

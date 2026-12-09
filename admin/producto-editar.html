@@ -1306,7 +1306,7 @@
           console.error("Error verifying admin:", error);
           localStorage.removeItem("razoconnect_admin_token");
           localStorage.removeItem("razoconnect_admin");
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
         }
       }
 
@@ -2000,7 +2000,7 @@
       }
 
       async function init() {
-        if (!adminToken) { window.location.href = "/login.html"; return; }
+        if (!adminToken) { window.location.href = "/auth/login.html"; return; }
         await verifyAndLoadAdmin();
         await loadMedidasExistentes();
         if (productoId) await loadProducto();

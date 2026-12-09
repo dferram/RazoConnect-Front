@@ -1,6 +1,6 @@
 const adminToken = localStorage.getItem("razoconnect_admin_token");
 if (!adminToken) {
-  window.location.href = "/login.html";
+  window.location.href = "/auth/login.html";
 }
 
 const STORAGE_KEY = "razoconnect_oc_items";

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
-    <script src="js/auth-guard-estado.js"></script>
+    <script src="/js/auth-guard-estado.js"></script>
     <title>Mi Cuenta - RazoConnect</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
 
@@ -12,8 +12,8 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Core Scripts - ORDEN CRÍTICO: api.js debe cargarse primero -->
-    <script src="js/api.js"></script>
-    <script src="js/auth-guard-client.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth-guard-client.js"></script>
 
     <!-- SISTEMA DE RENOVACIÓN DE TOKENS -->
 
@@ -25,8 +25,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
     <style>
       .tabs {
         display: flex;
@@ -354,7 +354,7 @@
         color: #1d4ed8;
       }
     </style>
-    <link rel="stylesheet" href="css/mobile-responsive.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
   </head>
   <body>
     <!-- Header Container -->
@@ -442,7 +442,7 @@
           <p class="empty-state-text">
             Explora nuestro catálogo y realiza tu primer pedido
           </p>
-          <a href="/catalogo.html" class="btn btn-primary">Ver Productos</a>
+          <a href="/tienda/catalogo.html" class="btn btn-primary">Ver Productos</a>
         </div>
       </div>
 
@@ -770,7 +770,7 @@
       </div>
     </div>
 
-    <script src="js/auth-manager.js"></script><script src="js/date-helpers.js"></script>
+    <script src="/js/auth-manager.js"></script><script src="/js/date-helpers.js"></script>
     <script>
       // Authentication check
       const token = localStorage.getItem("razoconnect_token");
@@ -2289,11 +2289,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- Utilidades compartidas -->
-    <script src="js/shared/network-status.js"></script>
-    <script src="js/shared/api-client.js"></script>
-    <script src="js/shared/ui-helpers.js"></script>
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
     
-    <script src="js/components/header-loader.js"></script>
+    <script src="/js/components/header-loader.js"></script>
     <script src="/js/theme-manager.js"></script>
     
     <!-- Cargar Modal de Información de Cancelación -->
@@ -2306,6 +2306,6 @@
         .catch(error => console.error('Error loading cancelacion info modal:', error));
     </script>
 
-    <script src="js/instructional-banner.js"></script>
+    <script src="/js/instructional-banner.js"></script>
   </body>
 </html>

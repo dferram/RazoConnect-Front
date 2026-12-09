@@ -61,18 +61,18 @@
     '/staff/notificaciones.html',
     
     // Cliente
-    '/dashboard.html',
+    '/cuenta/dashboard.html',
     '/productos.html',
-    '/carrito.html',
+    '/tienda/carrito.html',
     '/pedidos.html',
     '/notificaciones.html',
     '/perfil.html',
     
     // Públicas
-    '/inicio.html',
-    '/login.html',
-    '/registro.html',
-    '/404.html',
+    '/tienda/inicio.html',
+    '/auth/login.html',
+    '/auth/registro.html',
+    '/errores/404.html',
     '/'
   ];
 
@@ -112,7 +112,7 @@
    */
   function redirectTo404() {
     console.warn('⚠️ Ruta no encontrada, redirigiendo a 404');
-    window.location.href = '/404.html';
+    window.location.href = '/errores/404.html';
   }
 
   /**
@@ -122,7 +122,7 @@
     const currentPath = window.location.pathname;
     
     // Ignorar si ya estamos en 404
-    if (currentPath === '/404.html') {
+    if (currentPath === '/errores/404.html') {
       return;
     }
 

@@ -330,7 +330,7 @@ async function loadBrandsCarousel() {
         const nombre = proveedor.name || proveedor.nombre || 'Marca';
         const initial = nombre.charAt(0).toUpperCase();
         const imageUrl = proveedor.image || `https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&h=600&fit=crop&q=80`;
-        const href = proveedor.href || `/proveedor-tienda.html?id=${proveedor.id || ''}`;
+        const href = proveedor.href || `/tienda/proveedor-tienda.html?id=${proveedor.id || ''}`;
         
         return `
           <a href="${href}" class="carousel-card brand-card" role="button" tabindex="0" aria-label="Ver productos de ${nombre}">

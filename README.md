@@ -8,11 +8,15 @@ carpeta `SistemaPedidos/`). Este front se adapta para consumirlo como API.
 ## Estructura
 
 ```
-├── admin/            54 páginas de administración
-├── agente/           8 páginas del portal de agentes
+├── index.html        entry point
+├── tienda/           flujo de compra (catálogo, carrito, favoritos)
+├── cuenta/           portal del cliente (estado de cuenta, crédito, devoluciones)
+├── auth/             login, registro, recuperación de contraseña
+├── info/             contenido estático y legal (contacto, FAQ, términos)
+├── errores/          páginas de error (40x, 50x, servicio pausado)
+├── admin/            administración (pedidos, inventario, finanzas, catálogo)
+├── agente/           portal de agentes de venta
 ├── staff/            notificaciones de staff
-├── *.html            páginas públicas y de cliente
-│                     (tienda, carrito, cuenta, errores, legales)
 ├── css/              estilos
 ├── js/               lógica de pantalla
 │   ├── api.js        cliente HTTP principal (apunta a la API)

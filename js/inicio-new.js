@@ -18,25 +18,25 @@
         id: 1,
         nombre: "Cajas",
         emoji: "📦",
-        link: "/catalogo.html?categoria=1",
+        link: "/tienda/catalogo.html?categoria=1",
       },
       {
         id: 2,
         nombre: "Peluches",
         emoji: "🧸",
-        link: "/catalogo.html?categoria=2",
+        link: "/tienda/catalogo.html?categoria=2",
       },
       {
         id: 3,
         nombre: "Bolsas",
         emoji: "👜",
-        link: "/catalogo.html?categoria=3",
+        link: "/tienda/catalogo.html?categoria=3",
       },
       {
         id: 7,
         nombre: "Navidad",
         emoji: "🎄",
-        link: "/catalogo.html?categoria=7",
+        link: "/tienda/catalogo.html?categoria=7",
       },
     ],
   };
@@ -247,7 +247,7 @@
 
     if (type === "flash") {
       return `
-        <a href="/producto-detalle.html?id=${
+        <a href="/tienda/producto-detalle.html?id=${
           producto.productoId
         }" class="flash-product-card">
           <div class="flash-product-image">
@@ -274,7 +274,7 @@
     } else {
       // Tipo "arrival"
       return `
-        <a href="/producto-detalle.html?id=${
+        <a href="/tienda/producto-detalle.html?id=${
           producto.productoId
         }" class="arrival-card">
           <div class="arrival-image">
@@ -412,7 +412,7 @@
           grid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: white;">
             <p style="font-size: 1.25rem; margin-bottom: 1rem;">🔥 Próximamente nuevas ofertas</p>
-            <a href="/catalogo.html" style="color: white; text-decoration: underline;">Ver catálogo completo</a>
+            <a href="/tienda/catalogo.html" style="color: white; text-decoration: underline;">Ver catálogo completo</a>
           </div>
         `;
         }
@@ -420,7 +420,7 @@
         grid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: white;">
             <p style="font-size: 1.25rem; margin-bottom: 1rem;">🔥 Próximamente nuevas ofertas</p>
-            <a href="/catalogo.html" style="color: white; text-decoration: underline;">Ver catálogo completo</a>
+            <a href="/tienda/catalogo.html" style="color: white; text-decoration: underline;">Ver catálogo completo</a>
           </div>
         `;
       }
@@ -513,14 +513,14 @@
           data.data.proveedores.length > 0
         ) {
           menu.innerHTML = `
-            <a href="/catalogo.html" class="navbar-dropdown-item highlight">
+            <a href="/tienda/catalogo.html" class="navbar-dropdown-item highlight">
               📦 Catálogo Completo
             </a>
             ${data.data.proveedores
               .map(
                 (proveedor) => `
               <a 
-                href="/proveedor-tienda.html?id=${proveedor.proveedorId}" 
+                href="/tienda/proveedor-tienda.html?id=${proveedor.proveedorId}" 
                 class="navbar-dropdown-item"
               >
                 ${proveedor.nombre}
@@ -578,12 +578,12 @@
           
           // Redirigir al login
           setTimeout(() => {
-            window.location.replace("/login.html");
+            window.location.replace("/auth/login.html");
           }, 500);
         } catch (error) {
           console.error('Error al cerrar sesión:', error);
           // Forzar redirect incluso si hay error
-          window.location.replace("/login.html");
+          window.location.replace("/auth/login.html");
         }
       });
     }

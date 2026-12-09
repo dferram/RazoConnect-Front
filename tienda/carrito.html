@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
-    <script src="js/auth-guard-estado.js"></script>
+    <script src="/js/auth-guard-estado.js"></script>
     <title>Mi Carrito - RazoConnect</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
 
@@ -12,8 +12,8 @@
     <script src="https://sdk.mercadopago.com/js/v2"></script>
     
     <!-- Auth Manager - DEBE cargarse antes de scripts inline -->
-    <script src="js/auth-manager.js"></script>
-    <script src="js/api.js"></script>
+    <script src="/js/auth-manager.js"></script>
+    <script src="/js/api.js"></script>
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -23,10 +23,10 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/carrito-styles.css" />
-    <link rel="stylesheet" href="css/auth-modal.css" />
-    <link rel="stylesheet" href="css/mobile-responsive.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/carrito-styles.css" />
+    <link rel="stylesheet" href="/css/auth-modal.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
     <style>
       /* Cart-specific modals - not affecting auth-modal */
       .modal:not(.modal-auth) {
@@ -659,7 +659,7 @@
         gap: 0.85rem;
       }
     </style>
-    <link rel="stylesheet" href="css/mobile-responsive.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
   </head>
   <body>
     <div id="header-container"></div>
@@ -685,7 +685,7 @@
         <div class="empty-state-icon">🛒</div>
         <h2 class="empty-state-title">Tu carrito está vacío</h2>
         <p class="empty-state-text">Agrega productos para comenzar tu compra</p>
-        <a href="/catalogo.html" class="btn btn-primary">Ver productos</a>
+        <a href="/tienda/catalogo.html" class="btn btn-primary">Ver productos</a>
       </div>
 
       <!-- Cart Content -->
@@ -758,7 +758,7 @@
               </button>
 
               <a
-                href="/catalogo.html"
+                href="/tienda/catalogo.html"
                 class="btn btn-secondary btn-block mt-2 cart-action-link"
               >
                 Agregar más productos
@@ -788,13 +788,13 @@
 
         <div class="modal-success-actions">
           <a
-            href="/catalogo.html"
+            href="/tienda/catalogo.html"
             class="btn btn-primary modal-success-link"
           >
             Seguir comprando
           </a>
           <a
-            href="/dashboard.html"
+            href="/cuenta/dashboard.html"
             class="btn btn-secondary modal-success-link"
           >
             Ver mis pedidos
@@ -863,7 +863,7 @@
             <div id="noDirecciones" class="modal-checkout-no-direcciones">
               <div class="alert alert-info">
                 No tienes direcciones guardadas.
-                <a href="/dashboard.html" class="alert-link">
+                <a href="/cuenta/dashboard.html" class="alert-link">
                   Agregar una dirección
                 </a>
               </div>
@@ -1259,8 +1259,8 @@
             </button>
 
     <!-- CRITICAL: Load in this exact order -->
-    <script src="js/carritoService.js"></script>
-    <script src="js/pack-helpers.js"></script>
+    <script src="/js/carritoService.js"></script>
+    <script src="/js/pack-helpers.js"></script>
     <script src="/js/components/auth-modal-loader.js"></script>
     <script>
       const loadingState = document.getElementById("loadingState");
@@ -1706,7 +1706,7 @@
         await showSuccessAlert(
           "¡Tu pedido ha sido recibido exitosamente! Puedes descargar tu remisión en PDF desde la sección 'Mis Pedidos'."
         );
-        window.location.href = "/dashboard.html?tab=pedidos";
+        window.location.href = "/cuenta/dashboard.html?tab=pedidos";
       }
 
       function buildPedidoPayload(extraMetodoFields = {}) {
@@ -2899,7 +2899,7 @@
                   <p style="color: #6b7280; margin-bottom: 2rem;">
                     Explora nuestro catálogo y agrega productos a tu carrito.
                   </p>
-                  <a href="/catalogo.html" class="btn btn-primary" style="padding: 0.875rem 2rem; font-size: 1rem;">
+                  <a href="/tienda/catalogo.html" class="btn btn-primary" style="padding: 0.875rem 2rem; font-size: 1rem;">
                     Ver Catálogo
                   </a>
                 </div>
@@ -3499,15 +3499,15 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- Utilidades compartidas -->
-    <script src="js/shared/network-status.js"></script>
-    <script src="js/shared/api-client.js"></script>
-    <script src="js/shared/ui-helpers.js"></script>
-    <script src="js/shared/file-validator.js"></script>
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
+    <script src="/js/shared/file-validator.js"></script>
     
-    <script src="js/components/header-loader.js"></script>
+    <script src="/js/components/header-loader.js"></script>
     <script src="/js/theme-manager.js"></script>
     <script src="/js/calculadoraPedidos.js"></script>
     <script src="/js/carrito-cupones.js"></script>
-    <script src="js/instructional-banner.js"></script>
+    <script src="/js/instructional-banner.js"></script>
   </body>
 </html>

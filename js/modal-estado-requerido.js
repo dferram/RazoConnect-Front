@@ -224,7 +224,7 @@ async function mostrarModalEstadoRequerido() {
               timerProgressBar: true
             }).then(() => {
               console.log('🔄 Navegando a dashboard...');
-              window.location.href = '/dashboard.html';
+              window.location.href = '/cuenta/dashboard.html';
             });
           }, 300);
         } else {

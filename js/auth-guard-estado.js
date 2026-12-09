@@ -11,7 +11,7 @@
     const currentPage = window.location.pathname;
 
     // Solo aplicar guardia a páginas protegidas (no en inicio.html ni login)
-    if (currentPage.includes('inicio.html') || currentPage === '/' || currentPage.includes('login.html') || currentPage.includes('registro.html')) {
+    if (currentPage.includes('/tienda/inicio.html') || currentPage === '/' || currentPage.includes('/auth/login.html') || currentPage.includes('/auth/registro.html')) {
       return;
     }
 
@@ -64,7 +64,7 @@
       console.log(`📍 Redirigiendo desde: ${currentPage}`);
 
       setTimeout(() => {
-        window.location.href = '/inicio.html';
+        window.location.href = '/tienda/inicio.html';
       }, 100);
     }
   }

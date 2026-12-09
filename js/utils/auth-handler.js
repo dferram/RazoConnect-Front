@@ -79,7 +79,7 @@ const AuthHandler = {
    * @param {string} errorType - Tipo de error para mostrar en login
    */
   redirectToLogin(errorType = 'session_expired') {
-    window.location.href = `/login.html?error=${errorType}`;
+    window.location.href = `/auth/login.html?error=${errorType}`;
   },
 
   /**

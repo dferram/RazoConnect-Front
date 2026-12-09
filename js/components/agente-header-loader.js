@@ -68,7 +68,7 @@
     } catch {
       // Ignorar y usar fallback
     }
-    return "/login.html";
+    return "/auth/login.html";
   }
 
   async function redirectToAgentLogin() {

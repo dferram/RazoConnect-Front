@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>403 - Acceso denegado | RazoConnect</title>
+  <title>404 - Página no encontrada | RazoConnect</title>
   <link rel="icon" type="image/png" href="/icon/Logo_Razo.png">
   <style>
     * {
@@ -149,6 +149,7 @@
       }
     }
 
+    /* Animación de partículas de fondo */
     .bg-decoration {
       position: fixed;
       top: 0;
@@ -219,18 +220,18 @@
       <img src="/icon/Logo_Razo.png" alt="RazoConnect Logo">
     </div>
     
-    <div class="emoji">🚫</div>
+    <div class="emoji">🦊</div>
     
-    <h1>Acceso denegado</h1>
+    <h1>¡Ups! Página no encontrada</h1>
     
-    <p class="subtitle">Error 403</p>
+    <p class="subtitle">Error 404</p>
     
     <p class="message">
-      No tienes permisos para acceder a este recurso.<br>
-      Si crees que deberías tener acceso, contacta a tu supervisor.
+      La página que buscas no existe.<br>
+      Quizá el enlace está mal escrito, la página fue movida o necesitas iniciar sesión con otro rol.
     </p>
     
-    <a href="#" id="btnHome" class="btn-home">Volver al inicio</a>
+    <a href="/auth/login.html" id="btnHome" class="btn-home">Ir al inicio</a>
     
     <div class="footer">
       © 2026 RazoConnect - Sistema de Gestión Empresarial
@@ -238,14 +239,16 @@
   </div>
 
   <script>
+    // Determinar a dónde redirigir según el tipo de usuario
     document.getElementById('btnHome').addEventListener('click', function(e) {
       e.preventDefault();
       
+      // Verificar si hay sesión activa
       const adminData = localStorage.getItem('razoconnect_admin');
       const agenteData = localStorage.getItem('razoconnect_agente');
       const clienteData = localStorage.getItem('razoconnect_cliente');
       
-      let redirectUrl = '/inicio.html';
+      let redirectUrl = '/tienda/inicio.html'; // Default para usuarios no autenticados
       
       if (adminData) {
         try {
@@ -269,7 +272,7 @@
         try {
           const cliente = JSON.parse(clienteData);
           if (cliente && cliente.nombre) {
-            redirectUrl = '/dashboard.html';
+            redirectUrl = '/cuenta/dashboard.html';
           }
         } catch (e) {
           console.error('Error parseando cliente data:', e);

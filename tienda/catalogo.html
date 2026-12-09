@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
-    <script src="js/auth-guard-estado.js"></script>
+    <script src="/js/auth-guard-estado.js"></script>
     <title>Productos - RazoConnect</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
     <link
@@ -15,14 +15,14 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/catalogo-profesional.css" />
-    <link rel="stylesheet" href="css/components/sidebar-filtros.css" />
-    <link rel="stylesheet" href="css/auth-modal.css" />
-    <link rel="stylesheet" href="css/mobile-responsive.css" />
-    <link rel="stylesheet" href="css/search-autocomplete.css" />
-    <link rel="stylesheet" href="css/favoritos.css" />
-    <script src="js/api.js"></script>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/catalogo-profesional.css" />
+    <link rel="stylesheet" href="/css/components/sidebar-filtros.css" />
+    <link rel="stylesheet" href="/css/auth-modal.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
+    <link rel="stylesheet" href="/css/search-autocomplete.css" />
+    <link rel="stylesheet" href="/css/favoritos.css" />
+    <script src="/js/api.js"></script>
   </head>
   <body>
     <div id="header-container"></div>
@@ -53,7 +53,7 @@
             align-items: flex-end;
           "
         >
-          <a href="/carrito.html" class="cart-modern" title="Ver carrito">
+          <a href="/tienda/carrito.html" class="cart-modern" title="Ver carrito">
             🛒
             <span class="sr-only">Ver carrito</span>
           </a>
@@ -258,11 +258,11 @@
     <!-- Footer -->
     <div id="footer-container"></div>
 
-    <script src="js/layout.js" defer></script>
+    <script src="/js/layout.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://sdk.mercadopago.com/js/v2"></script>
-    <script src="js/auth-manager.js"></script><script src="js/search-autocomplete.js"></script>
-    <script src="js/favoritos.js"></script>
+    <script src="/js/auth-manager.js"></script><script src="/js/search-autocomplete.js"></script>
+    <script src="/js/favoritos.js"></script>
 
     <script>
       // Initialize search autocomplete
@@ -273,7 +273,7 @@
             minChars: 2,
             debounceMs: 300,
             onSelect: (productoId) => {
-              window.location.href = `/producto-detalle.html?id=${productoId}`;
+              window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
             }
           });
         }
@@ -378,7 +378,7 @@
 
         if (!varianteId) {
           if (productoId) {
-            window.location.href = `/producto-detalle.html?id=${productoId}`;
+            window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
           }
           return;
         }
@@ -700,7 +700,7 @@
 
         const isCatalogPage =
           typeof window !== "undefined" &&
-          window.location.pathname.includes("catalogo.html");
+          window.location.pathname.includes("/tienda/catalogo.html");
 
         const mediaContent = imagenUrl
           ? `<img src="${imagenUrl}" alt="${imagenAlt}" class="product-media" />`
@@ -894,7 +894,7 @@
           // Como el flujo de carrito ahora requiere un TamanoID (presentación),
           // redirigimos siempre a la página de detalle para que el usuario
           // elija el pack antes de agregar al carrito.
-          window.location.href = `/producto-detalle.html?id=${productoId}`;
+          window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
         };
 
         const zonaPrecioOAccion = (() => {
@@ -915,7 +915,7 @@
         })();
 
         return `
-        <a href="/producto-detalle.html?id=${productoId}" class="product-card">
+        <a href="/tienda/producto-detalle.html?id=${productoId}" class="product-card">
           <div class="imagen-wrapper">
             ${badge}
             ${mediaContent}
@@ -957,7 +957,7 @@
 
       // Navigate to product details
       function goToProduct(id) {
-        window.location.href = `/producto-detalle.html?id=${id}`;
+        window.location.href = `/tienda/producto-detalle.html?id=${id}`;
       }
 
       let sidebarInicializado = false;
@@ -1141,7 +1141,7 @@
 
           tipoSeleccionado = null;
           try {
-            window.history.replaceState({}, "", "/catalogo.html");
+            window.history.replaceState({}, "", "/tienda/catalogo.html");
           } catch (error) {}
           actualizarTituloPorTipo();
 
@@ -1711,14 +1711,14 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- Utilidades compartidas -->
-    <script src="js/shared/network-status.js"></script>
-    <script src="js/shared/api-client.js"></script>
-    <script src="js/shared/ui-helpers.js"></script>
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
     
-    <script src="js/components/header-loader.js"></script>
+    <script src="/js/components/header-loader.js"></script>
     <script src="/js/components/sidebar-filtros-loader.js"></script>
     <script src="/js/components/footer-loader.js"></script>
     <script src="/js/theme-manager.js"></script>
-    <script src="js/instructional-banner.js"></script>
+    <script src="/js/instructional-banner.js"></script>
   </body>
 </html>

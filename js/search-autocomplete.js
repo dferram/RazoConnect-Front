@@ -392,7 +392,7 @@ class SearchAutocomplete {
   }
 
   defaultOnSelect(productoId) {
-    window.location.href = `/producto-detalle.html?id=${productoId}`;
+    window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
   }
 
   destroy() {

@@ -151,7 +151,7 @@
       clearAuthData();
       showToast("Sesión cerrada", "info");
       setTimeout(() => {
-        window.location.href = "/login.html";
+        window.location.href = "/auth/login.html";
       }, 400);
     }
 

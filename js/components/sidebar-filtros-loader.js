@@ -17,7 +17,7 @@
     const path = (window.location.pathname || "").toLowerCase();
     const params = new URLSearchParams(window.location.search);
 
-    STATE.page.isProveedorTienda = path.includes("proveedor-tienda.html");
+    STATE.page.isProveedorTienda = path.includes("/tienda/proveedor-tienda.html");
     STATE.page.proveedorTiendaId = STATE.page.isProveedorTienda
       ? params.get("id")
       : null;

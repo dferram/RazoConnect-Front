@@ -47,7 +47,7 @@
       const token = localStorage.getItem("razoconnect_agent_token");
       if (!token) {
         console.warn("No se encontró token de autenticación. Redirigiendo a login...");
-        window.location.href = "/login.html";
+        window.location.href = "/auth/login.html";
         return;
       }
 

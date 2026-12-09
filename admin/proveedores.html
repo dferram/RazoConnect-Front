@@ -611,7 +611,7 @@
     <script src="/js/instructional-banner.js"></script>
     <script>
       const adminToken = localStorage.getItem("razoconnect_admin_token");
-      if (!adminToken) { window.location.href = "/login.html"; }
+      if (!adminToken) { window.location.href = "/auth/login.html"; }
 
       let currentProveedores = [];
       let editingProveedorId = null;

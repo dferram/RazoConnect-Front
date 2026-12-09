@@ -1,6 +1,6 @@
 const adminToken = localStorage.getItem("razoconnect_admin_token");
 if (!adminToken) {
-  window.location.href = "/login.html";
+  window.location.href = "/auth/login.html";
 }
 
 const userNameEl = document.getElementById("userName");
@@ -81,7 +81,7 @@ async function loadAdminProfile() {
     console.error("Error cargando perfil de admin:", error);
     localStorage.removeItem("razoconnect_admin_token");
     localStorage.removeItem("razoconnect_admin");
-    window.location.href = "/login.html";
+    window.location.href = "/auth/login.html";
   }
 }
 
@@ -275,7 +275,7 @@ if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("razoconnect_admin_token");
     localStorage.removeItem("razoconnect_admin");
-    window.location.href = "/login.html";
+    window.location.href = "/auth/login.html";
   });
 }
 

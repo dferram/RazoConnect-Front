@@ -54,7 +54,7 @@ const FavoritosManager = {
         confirmButtonText: 'Ir a login'
       }).then((result) => {
         if (result.isConfirmed) {
-          window.location.href = '/login.html';
+          window.location.href = '/auth/login.html';
         }
       });
       return { success: false };
@@ -66,7 +66,7 @@ const FavoritosManager = {
       return { success: true, needsVariantSelection: true };
     } else {
       // Fallback: redirigir a producto-detalle
-      window.location.href = `/producto-detalle.html?id=${productoId}`;
+      window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
       return { success: false };
     }
   },
@@ -82,7 +82,7 @@ const FavoritosManager = {
         confirmButtonText: 'Ir a login'
       }).then((result) => {
         if (result.isConfirmed) {
-          window.location.href = '/login.html';
+          window.location.href = '/auth/login.html';
         }
       });
       return { success: false };
@@ -106,7 +106,7 @@ const FavoritosManager = {
             confirmButtonText: 'Ir a login'
           }).then((result) => {
             if (result.isConfirmed) {
-              window.location.href = '/login.html';
+              window.location.href = '/auth/login.html';
             }
           });
           return { success: false };

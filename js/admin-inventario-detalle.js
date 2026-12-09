@@ -44,7 +44,7 @@ async function cargarDetalleSesion() {
     try {
         const token = localStorage.getItem('razoconnect_admin_token');
         if (!token) {
-            window.location.href = '/login.html';
+            window.location.href = '/auth/login.html';
             return;
         }
 

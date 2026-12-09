@@ -404,11 +404,11 @@ const AuthManager = (() => {
         confirmButtonColor: '#F97316',
         allowOutsideClick: false,
       }).then(() => {
-        window.location.href = '/login.html';
+        window.location.href = '/auth/login.html';
       });
     } else {
       alert('Tu sesión ha expirado. Serás redirigido al login.');
-      window.location.href = '/login.html';
+      window.location.href = '/auth/login.html';
     }
   };
 

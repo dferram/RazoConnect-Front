@@ -76,7 +76,7 @@ class ErrorHandler {
     
     // Redirigir a página de error 401
     setTimeout(() => {
-      window.location.href = '/401.html';
+      window.location.href = '/errores/401.html';
     }, 100);
   }
 
@@ -89,7 +89,7 @@ class ErrorHandler {
     
     // Redirigir a página de error 403
     setTimeout(() => {
-      window.location.href = '/403.html';
+      window.location.href = '/errores/403.html';
     }, 100);
   }
 
@@ -102,7 +102,7 @@ class ErrorHandler {
     
     // Redirigir a página de error 429
     setTimeout(() => {
-      window.location.href = '/429.html';
+      window.location.href = '/errores/429.html';
     }, 100);
   }
 
@@ -115,7 +115,7 @@ class ErrorHandler {
     
     // Redirigir a página de error 500
     setTimeout(() => {
-      window.location.href = '/500.html';
+      window.location.href = '/errores/500.html';
     }, 100);
   }
 
@@ -128,7 +128,7 @@ class ErrorHandler {
     
     // Redirigir a página de error 503
     setTimeout(() => {
-      window.location.href = '/503.html';
+      window.location.href = '/errores/503.html';
     }, 100);
   }
 
@@ -162,7 +162,7 @@ class ErrorHandler {
       
       // Redirigir a página de error 403
       setTimeout(() => {
-        window.location.href = '/403.html';
+        window.location.href = '/errores/403.html';
       }, 100);
     }
   }

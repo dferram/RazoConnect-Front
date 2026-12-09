@@ -89,7 +89,7 @@
       console.error("Error limpiando sesión de agente:", error);
     }
 
-    window.location.href = "/login.html";
+    window.location.href = "/auth/login.html";
   }
 
   /**

@@ -14,7 +14,7 @@
 
     if (!token) {
       console.warn("No staff token found. Redirecting to login...");
-      window.location.replace("/login.html");
+      window.location.replace("/auth/login.html");
       return false;
     }
     return true;
@@ -99,7 +99,7 @@
       });
     }
 
-    window.location.replace("/login.html");
+    window.location.replace("/auth/login.html");
   }
 
   (async function init() {
@@ -162,7 +162,7 @@
 const requireStaffAuth = () => {
   const staffToken = localStorage.getItem("razoconnect_admin_token");
   if (!staffToken) {
-    window.location.replace("/login.html");
+    window.location.replace("/auth/login.html");
     return false;
   }
   return true;

@@ -41,7 +41,7 @@
     // Si no hay token, redirigir sin mostrar alerta (usuario no ha iniciado sesión)
     if (!adminToken) {
       console.warn("No admin token found. Redirecting to login...");
-      window.location.replace("/login.html");
+      window.location.replace("/auth/login.html");
       return false;
     }
     
@@ -52,14 +52,14 @@
         console.warn("Token malformado. Redirigiendo a login...");
         localStorage.removeItem("razoconnect_admin_token");
         localStorage.removeItem("razoconnect_admin");
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
         return false;
       }
     } catch (error) {
       console.warn("Error validando formato de token. Redirigiendo a login...");
       localStorage.removeItem("razoconnect_admin_token");
       localStorage.removeItem("razoconnect_admin");
-      window.location.replace("/login.html");
+      window.location.replace("/auth/login.html");
       return false;
     }
     
@@ -161,7 +161,7 @@
         window.adminAuthVerifying = false;
 
         // Redirect directly to login without SweetAlert
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
       } else {
         // Other server errors (500, etc.) - don't redirect, just log
         console.warn("[AUTH-GUARD] Error del servidor al verificar token. Permitiendo acceso con token local.");
@@ -178,7 +178,7 @@ const requireAdminAuth = () => {
   const adminToken = localStorage.getItem("razoconnect_admin_token");
 
   if (!adminToken) {
-    window.location.replace("/login.html");
+    window.location.replace("/auth/login.html");
     return false;
   }
 

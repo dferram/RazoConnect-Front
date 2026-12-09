@@ -134,7 +134,7 @@
    */
   function redirectTo403() {
     // Prevenir loops infinitos
-    if (window.location.pathname.includes('403.html')) {
+    if (window.location.pathname.includes('/errores/403.html')) {
       return;
     }
     
@@ -144,7 +144,7 @@
     
     // Redirigir a 403
     console.warn(`🚫 [ROUTE-GUARD] Redirigiendo a 403.html desde ${attemptedPage}`);
-    window.location.replace('/403.html');
+    window.location.replace('/errores/403.html');
   }
 
   // Ejecutar verificación cuando el DOM esté listo

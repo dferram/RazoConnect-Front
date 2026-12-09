@@ -76,14 +76,14 @@ const ApiClient = (() => {
         localStorage.removeItem('razoconnect_admin_token');
         localStorage.removeItem('adminToken');
         localStorage.removeItem('token');
-        window.location.href = '/login.html';
+        window.location.href = '/auth/login.html';
         throw new ApiError('Sesión expirada. Redirigiendo...', 401);
       }
 
       // Manejar 429 globalmente — redirigir a página de rate limit
       if (response.status === 429) {
         setTimeout(() => {
-          window.location.href = '/429.html';
+          window.location.href = '/errores/429.html';
         }, 100);
         throw new ApiError('Demasiadas solicitudes. Por favor, espera un momento.', 429);
       }
@@ -91,7 +91,7 @@ const ApiClient = (() => {
       // Manejar 403 globalmente — redirigir a página de acceso denegado
       if (response.status === 403) {
         setTimeout(() => {
-          window.location.href = '/403.html';
+          window.location.href = '/errores/403.html';
         }, 100);
         throw new ApiError('Acceso denegado.', 403);
       }

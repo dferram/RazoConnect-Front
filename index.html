@@ -28,13 +28,13 @@
           ☰
         </button>
         <ul class="navbar-menu" id="navbarMenu">
-          <li><a href="/registro.html" class="navbar-link">Registro</a></li>
+          <li><a href="/auth/registro.html" class="navbar-link">Registro</a></li>
           <li>
-            <a href="/login.html" class="navbar-link btn-nav">Iniciar sesión</a>
+            <a href="/auth/login.html" class="navbar-link btn-nav">Iniciar sesión</a>
           </li>
           <li>
             <a
-              href="/registro.html"
+              href="/auth/registro.html"
               class="btn btn-primary btn-nav-primary"
               >Crear Cuenta</a
             >
@@ -53,8 +53,8 @@
           <h1 class="hero-title" id="heroTitle"></h1>
           <p class="hero-subtitle" id="heroSubtitle"></p>
           <div class="hero-cta-group">
-            <a href="/catalogo.html" class="btn-hero-primary" id="heroCTA" aria-label="Registrarse"></a>
-            <a href="/registro.html" class="btn-hero-secondary">
+            <a href="/tienda/catalogo.html" class="btn-hero-primary" id="heroCTA" aria-label="Registrarse"></a>
+            <a href="/auth/registro.html" class="btn-hero-secondary">
               Registrarse
             </a>
           </div>
@@ -202,7 +202,7 @@
         </div>
 
         <div class="landing-featured-cta">
-          <a href="/catalogo.html" class="btn-view-all" id="seasonal-section-btn">
+          <a href="/tienda/catalogo.html" class="btn-view-all" id="seasonal-section-btn">
             Ver Catálogo
           </a>
         </div>
@@ -226,7 +226,7 @@
     <script>
       // Redirect to home if already logged in
       if (AuthManager && AuthManager.isAuthenticated()) {
-        window.location.href = "/inicio.html";
+        window.location.href = "/tienda/inicio.html";
       }
 
       // ========================================
@@ -324,42 +324,42 @@
           title: "Destacados navideños",
           subtitle: "Las cajas navideñas más populares",
           btnText: "Ver Catálogo Navideño →",
-          btnLink: "/catalogo.html?categoria=7",
+          btnLink: "/tienda/catalogo.html?categoria=7",
           apiCategory: "7"
         },
         sanValentin: {
           title: "Especial San Valentín",
           subtitle: "Enamora a tus clientes con estos productos",
           btnText: "Ver San Valentín →",
-          btnLink: "/catalogo.html?categoria=san-valentin",
+          btnLink: "/tienda/catalogo.html?categoria=san-valentin",
           apiCategory: "san-valentin"
         },
         diaMadre: {
           title: "Colección día de la Madre",
           subtitle: "Regalos especiales para mamá",
           btnText: "Ver Día de la Madre →",
-          btnLink: "/catalogo.html?categoria=dia-madre",
+          btnLink: "/tienda/catalogo.html?categoria=dia-madre",
           apiCategory: "dia-madre"
         },
         diaPadre: {
           title: "Colección día del Padre",
           subtitle: "Productos premium para papá",
           btnText: "Ver Día del Padre →",
-          btnLink: "/catalogo.html?categoria=dia-padre",
+          btnLink: "/tienda/catalogo.html?categoria=dia-padre",
           apiCategory: "dia-padre"
         },
         graduaciones: {
           title: "Especial graduaciones",
           subtitle: "Celebra el éxito académico",
           btnText: "Ver Graduaciones →",
-          btnLink: "/catalogo.html?categoria=graduaciones",
+          btnLink: "/tienda/catalogo.html?categoria=graduaciones",
           apiCategory: "graduaciones"
         },
         todaOcasion: {
           title: "¡Nuevos productos!",
           subtitle: "Tendencias del mes para tu negocio",
           btnText: "Ver Novedades →",
-          btnLink: "/catalogo.html?sort=newest",
+          btnLink: "/tienda/catalogo.html?sort=newest",
           apiCategory: null
         }
       };
@@ -520,7 +520,7 @@
                   }</h3>
                   <p class="featured-card-price">${precioFormateado}</p>
                   <a 
-                    href="/producto-detalle.html?id=${producto.productoId}" 
+                    href="/tienda/producto-detalle.html?id=${producto.productoId}" 
                     class="featured-card-btn"
                   >
                     Ver Detalles

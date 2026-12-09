@@ -14,7 +14,7 @@
     // Si no hay token, redirigir sin mostrar alerta (usuario no ha iniciado sesión)
     if (!agentToken) {
       console.warn("No agent token found. Redirecting to login...");
-      window.location.replace("/login.html");
+      window.location.replace("/auth/login.html");
       return false;
     }
     
@@ -25,7 +25,7 @@
         console.warn("Token malformado. Redirigiendo a login...");
         localStorage.removeItem("razoconnect_agent_token");
         localStorage.removeItem("razoconnect_agent");
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
         return false;
       }
       
@@ -35,14 +35,14 @@
         console.warn("Token expirado. Redirigiendo a login...");
         localStorage.removeItem("razoconnect_agent_token");
         localStorage.removeItem("razoconnect_agent");
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
         return false;
       }
     } catch (error) {
       console.error("Error validando token:", error);
       localStorage.removeItem("razoconnect_agent_token");
       localStorage.removeItem("razoconnect_agent");
-      window.location.replace("/login.html");
+      window.location.replace("/auth/login.html");
       return false;
     }
     
@@ -78,7 +78,7 @@ const requireAgentAuth = () => {
   const agentToken = localStorage.getItem("razoconnect_agent_token");
 
   if (!agentToken) {
-    window.location.replace("/login.html");
+    window.location.replace("/auth/login.html");
     return false;
   }
 

@@ -23,10 +23,10 @@ const CloudinaryUpload = {
           confirmButtonColor: "#F97316",
           allowOutsideClick: false,
         });
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
       } else {
         alert("Sesión expirada. Redirigiendo al login...");
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
       }
       
       throw new Error("No hay token de administrador");
@@ -57,7 +57,7 @@ const CloudinaryUpload = {
             allowOutsideClick: false,
           });
         }
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
       }
       throw new Error(`Error obteniendo firma de Cloudinary: ${response.status}`);
     }

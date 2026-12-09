@@ -158,7 +158,7 @@ window.addEventListener(
 
       setTimeout(() => {
         sessionStorage.setItem("_navigating", "true");
-        window.location.href = "/inicio.html";
+        window.location.href = "/tienda/inicio.html";
       }, 500);
     } catch (err) {
       console.error("Error al procesar mensaje de Google:", err);
@@ -196,7 +196,7 @@ function handleGoogleCallback() {
 
     setTimeout(() => {
       sessionStorage.setItem("_navigating", "true");
-      window.location.href = "/inicio.html";
+      window.location.href = "/tienda/inicio.html";
     }, 500);
   }
 }
@@ -208,7 +208,7 @@ function handleGoogleCallback() {
 function checkExistingAuth() {
   // Check if user is already logged in
   if (typeof AuthManager !== 'undefined' && AuthManager.isAuthenticated()) {
-    window.location.href = "/inicio.html";
+    window.location.href = "/tienda/inicio.html";
     return;
   }
 
@@ -404,7 +404,7 @@ async function handleLoginSubmit(e) {
             showToast("¡Bienvenido!", "success");
             setTimeout(() => {
               sessionStorage.setItem("_navigating", "true");
-              window.location.href = "/inicio.html";
+              window.location.href = "/tienda/inicio.html";
             }, 500);
           }
           loginSuccessful = true;

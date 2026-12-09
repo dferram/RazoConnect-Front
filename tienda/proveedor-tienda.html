@@ -13,13 +13,13 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/catalogo-profesional.css" />
-    <link rel="stylesheet" href="css/components/sidebar-filtros.css" />
-    <link rel="stylesheet" href="css/auth-modal.css" />
-    <link rel="stylesheet" href="css/mobile-responsive.css" />
-    <link rel="stylesheet" href="css/search-autocomplete.css" />
-    <script src="js/api.js"></script>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/catalogo-profesional.css" />
+    <link rel="stylesheet" href="/css/components/sidebar-filtros.css" />
+    <link rel="stylesheet" href="/css/auth-modal.css" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css" />
+    <link rel="stylesheet" href="/css/search-autocomplete.css" />
+    <script src="/js/api.js"></script>
   </head>
   <body>
     <div id="header-container"></div>
@@ -50,7 +50,7 @@
             align-items: flex-end;
           "
         >
-          <a href="/carrito.html" class="cart-modern" title="Ver carrito">
+          <a href="/tienda/carrito.html" class="cart-modern" title="Ver carrito">
             🛒
             <span class="sr-only">Ver carrito</span>
           </a>
@@ -183,11 +183,11 @@
       </div>
     </div>
 
-    <script src="js/layout.js" defer></script>
+    <script src="/js/layout.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://sdk.mercadopago.com/js/v2"></script>
-    <script src="js/auth-manager.js"></script><script src="js/search-autocomplete.js"></script>
-    <script src="js/variant-summary-utils.js"></script>
+    <script src="/js/auth-manager.js"></script><script src="/js/search-autocomplete.js"></script>
+    <script src="/js/variant-summary-utils.js"></script>
 
     <script>
       // ========================================
@@ -200,7 +200,7 @@
 
       if (!proveedorId) {
         console.error('❌ [Proveedor-Tienda] No se encontró proveedorId en URL, redirigiendo...');
-        window.location.href = "/catalogo.html";
+        window.location.href = "/tienda/catalogo.html";
       }
 
       // ========================================
@@ -237,7 +237,7 @@
             debounceMs: 300,
             additionalParams: { proveedorID: proveedorId },
             onSelect: (productoId) => {
-              window.location.href = `/producto-detalle.html?id=${productoId}`;
+              window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
             }
           });
         }
@@ -255,7 +255,7 @@
 
         if (!varianteId) {
           if (productoId) {
-            window.location.href = `/producto-detalle.html?id=${productoId}`;
+            window.location.href = `/tienda/producto-detalle.html?id=${productoId}`;
           }
           return;
         }
@@ -586,7 +586,7 @@
         `;
 
         return `
-        <a href="/producto-detalle.html?id=${productoId}" class="product-card">
+        <a href="/tienda/producto-detalle.html?id=${productoId}" class="product-card">
           <div class="imagen-wrapper">
             ${badge}
             ${mediaContent}
@@ -623,7 +623,7 @@
       }
 
       function goToProduct(id) {
-        window.location.href = `/producto-detalle.html?id=${id}`;
+        window.location.href = `/tienda/producto-detalle.html?id=${id}`;
       }
 
       let sidebarInicializado = false;
@@ -1180,11 +1180,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- Utilidades compartidas -->
-    <script src="js/shared/network-status.js"></script>
-    <script src="js/shared/api-client.js"></script>
-    <script src="js/shared/ui-helpers.js"></script>
+    <script src="/js/shared/network-status.js"></script>
+    <script src="/js/shared/api-client.js"></script>
+    <script src="/js/shared/ui-helpers.js"></script>
     
-    <script src="js/components/header-loader.js"></script>
+    <script src="/js/components/header-loader.js"></script>
     <script src="/js/components/sidebar-filtros-loader.js"></script>
     <script src="/js/theme-manager.js"></script>
   </body>

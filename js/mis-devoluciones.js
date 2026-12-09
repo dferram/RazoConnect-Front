@@ -33,7 +33,7 @@ function renderizarLista() {
             <div class="text-center py-5">
                 <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
                 <p class="text-muted mt-3">No tienes devoluciones registradas</p>
-                <a href="dashboard.html" class="btn btn-primary mt-2">Ver Mis Pedidos</a>
+                <a href="/cuenta/dashboard.html" class="btn btn-primary mt-2">Ver Mis Pedidos</a>
             </div>
         `;
         return;

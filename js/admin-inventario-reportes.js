@@ -50,7 +50,7 @@ async function cargarSesiones() {
     try {
         const token = localStorage.getItem('razoconnect_admin_token');
         if (!token) {
-            window.location.href = '/login.html';
+            window.location.href = '/auth/login.html';
             return;
         }
 
@@ -305,7 +305,7 @@ function verDetalleSesion(sesionId) {
             text: 'Tu sesión ha expirado. Serás redirigido al login.',
             confirmButtonColor: '#F97316'
         }).then(() => {
-            window.location.href = '/login.html';
+            window.location.href = '/auth/login.html';
         });
         return;
     }
@@ -342,7 +342,7 @@ async function descargarReportePDF(sesionId, nombreSesion) {
     try {
         const token = localStorage.getItem('razoconnect_admin_token');
         if (!token) {
-            window.location.href = '/login.html';
+            window.location.href = '/auth/login.html';
             return;
         }
 

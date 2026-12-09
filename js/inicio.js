@@ -57,7 +57,7 @@
               .toUpperCase()}</div>
             <div class="brand-name">${proveedor.nombre}</div>
             <a 
-              href="/proveedor-tienda.html?id=${proveedor.proveedorId}" 
+              href="/tienda/proveedor-tienda.html?id=${proveedor.proveedorId}" 
               class="brand-link"
             >
               Ver productos →
@@ -109,7 +109,7 @@
           <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #999;">
             <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
             <p>No hay productos disponibles en este momento.</p>
-            <a href="/catalogo.html" style="color: var(--razo-turquoise); text-decoration: underline;">
+            <a href="/tienda/catalogo.html" style="color: var(--razo-turquoise); text-decoration: underline;">
               Ver catálogo completo
             </a>
           </div>
@@ -183,7 +183,7 @@
             }
           </p>
           <a 
-            href="/producto-detalle.html?id=${producto.productoId}" 
+            href="/tienda/producto-detalle.html?id=${producto.productoId}" 
             class="product-btn"
           >
             Ver Detalles
@@ -229,14 +229,14 @@
           data.data.proveedores.length > 0
         ) {
           menu.innerHTML = `
-            <a href="/catalogo.html" class="navbar-dropdown-item highlight">
+            <a href="/tienda/catalogo.html" class="navbar-dropdown-item highlight">
               📦 Catálogo Completo
             </a>
             ${data.data.proveedores
               .map(
                 (proveedor) => `
               <a 
-                href="/proveedor-tienda.html?id=${proveedor.proveedorId}" 
+                href="/tienda/proveedor-tienda.html?id=${proveedor.proveedorId}" 
                 class="navbar-dropdown-item"
               >
                 ${proveedor.nombre}
@@ -279,7 +279,7 @@
           // Fallback si logout no está definido
           localStorage.removeItem("razoconnect_token");
           localStorage.removeItem("razoconnect_user");
-          window.location.replace("/login.html");
+          window.location.replace("/auth/login.html");
         }
       });
     }

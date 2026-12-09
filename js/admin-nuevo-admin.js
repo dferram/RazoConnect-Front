@@ -149,7 +149,7 @@
         confirmButtonText: "Ir a Login",
         confirmButtonColor: "#ef4444",
       }).then(() => {
-        window.location.href = "/login.html";
+        window.location.href = "/auth/login.html";
       });
       return;
     }

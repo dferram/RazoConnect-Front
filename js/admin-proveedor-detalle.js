@@ -1,5 +1,5 @@
 const adminToken = localStorage.getItem("razoconnect_admin_token");
-if (!adminToken) window.location.href = "/login.html";
+if (!adminToken) window.location.href = "/auth/login.html";
 
 const urlParams = new URLSearchParams(window.location.search);
 const proveedorId = urlParams.get("id");

@@ -20,7 +20,7 @@
           title: "Navidad",
           description: "Las cajas navideñas más exclusivas al mejor precio del mercado. Compra al mayoreo y maximiza tus ganancias.",
           ctaText: "Ver Catálogo Navideño",
-          ctaLink: "/catalogo.html?categoria=7"
+          ctaLink: "/tienda/catalogo.html?categoria=7"
         },
         {
           image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1600&h=900&fit=crop",
@@ -28,7 +28,7 @@
           title: "Hasta 40% OFF",
           description: "Descuentos especiales en productos seleccionados para la temporada. Aprovecha nuestras ofertas flash.",
           ctaText: "Ver Ofertas",
-          ctaLink: "/catalogo.html?oferta=true"
+          ctaLink: "/tienda/catalogo.html?oferta=true"
         }
       ],
       welcome: {
@@ -53,7 +53,7 @@
           title: "San Valentín",
           description: "Empaques románticos que expresan sentimientos especiales. Productos perfectos para el día del amor.",
           ctaText: "Explorar San Valentín",
-          ctaLink: "/catalogo.html?categoria=san-valentin"
+          ctaLink: "/tienda/catalogo.html?categoria=san-valentin"
         },
         {
           image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1600&h=900&fit=crop",
@@ -61,7 +61,7 @@
           title: "Hasta 35% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
-          ctaLink: "/catalogo.html?oferta=true"
+          ctaLink: "/tienda/catalogo.html?oferta=true"
         }
       ],
       welcome: {
@@ -86,7 +86,7 @@
           title: "Día de la Madre",
           description: "Regalos especiales para las personas más importantes. Empaques elegantes que expresan amor y gratitud.",
           ctaText: "Ver Colección Día de la Madre",
-          ctaLink: "/catalogo.html?categoria=dia-madre"
+          ctaLink: "/tienda/catalogo.html?categoria=dia-madre"
         },
         {
           image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&h=900&fit=crop",
@@ -94,7 +94,7 @@
           title: "Hasta 30% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
-          ctaLink: "/catalogo.html?oferta=true"
+          ctaLink: "/tienda/catalogo.html?oferta=true"
         }
       ],
       welcome: {
@@ -119,7 +119,7 @@
           title: "Día del Padre",
           description: "Empaques elegantes para los héroes del hogar. Productos premium que expresan admiración y respeto.",
           ctaText: "Descubrir Día del Padre",
-          ctaLink: "/catalogo.html?categoria=dia-padre"
+          ctaLink: "/tienda/catalogo.html?categoria=dia-padre"
         },
         {
           image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1600&h=900&fit=crop",
@@ -127,7 +127,7 @@
           title: "Hasta 30% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
-          ctaLink: "/catalogo.html?oferta=true"
+          ctaLink: "/tienda/catalogo.html?oferta=true"
         }
       ],
       welcome: {
@@ -152,7 +152,7 @@
           title: "Graduaciones",
           description: "Empaques premium para momentos memorables. Celebra el éxito académico con productos de calidad.",
           ctaText: "Ver Colección Graduaciones",
-          ctaLink: "/catalogo.html?categoria=graduaciones"
+          ctaLink: "/tienda/catalogo.html?categoria=graduaciones"
         },
         {
           image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1600&h=900&fit=crop",
@@ -160,7 +160,7 @@
           title: "Hasta 25% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
-          ctaLink: "/catalogo.html?oferta=true"
+          ctaLink: "/tienda/catalogo.html?oferta=true"
         }
       ],
       welcome: {
@@ -185,7 +185,7 @@
           title: "Hasta 40% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
-          ctaLink: "/catalogo.html?oferta=true"
+          ctaLink: "/tienda/catalogo.html?oferta=true"
         },
         {
           image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1600&h=900&fit=crop",
@@ -193,7 +193,7 @@
           title: "Recién Llegados",
           description: "Descubre las últimas novedades en nuestro catálogo. Productos frescos y tendencias del mercado.",
           ctaText: "Explorar Novedades",
-          ctaLink: "/catalogo.html?sort=newest"
+          ctaLink: "/tienda/catalogo.html?sort=newest"
         }
       ],
       welcome: {

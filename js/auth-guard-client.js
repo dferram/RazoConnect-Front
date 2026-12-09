@@ -34,7 +34,7 @@
     const effectiveToken = getEffectiveToken();
     if (!effectiveToken) {
       console.warn("No auth token found. Redirecting to login...");
-      window.location.replace("/login.html");
+      window.location.replace("/auth/login.html");
       return false;
     }
     return true;
@@ -110,10 +110,10 @@
             confirmButtonColor: "#F97316",
             allowOutsideClick: false,
           }).then(() => {
-            window.location.replace("/login.html");
+            window.location.replace("/auth/login.html");
           });
         } else {
-          window.location.replace("/login.html");
+          window.location.replace("/auth/login.html");
         }
         return;
       }
@@ -138,13 +138,13 @@
           confirmButtonColor: "#F97316",
           allowOutsideClick: false,
         }).then(() => {
-          window.location.replace("/login.html");
+          window.location.replace("/auth/login.html");
         });
       } else {
         console.warn(
           "Sesión de cliente expirada o inválida. Redirigiendo a login..."
         );
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
       }
     });
 })();

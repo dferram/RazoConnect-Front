@@ -373,7 +373,7 @@
     <script>
       const adminToken = localStorage.getItem("razoconnect_admin_token");
       if (!adminToken) {
-        window.location.href = "/login.html";
+        window.location.href = "/auth/login.html";
       }
 
       // Verificar que el usuario tenga permisos para acceder a esta página
@@ -400,7 +400,7 @@
           if (!hasAccess) {
             console.warn(`🚫 [CLIENTES-FACTURACIÓN] Acceso denegado para rol: ${userRole}`);
             // Redirigir a página 403 en lugar de mostrar modal
-            window.location.href = '/403.html';
+            window.location.href = '/errores/403.html';
             return false;
           }
           

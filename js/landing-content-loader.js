@@ -58,24 +58,24 @@
         case 'category':
         case 'categoria':
           // Genera: /catalogo.html?categoria=ID
-          return `/catalogo.html?categoria=${button.value}`;
+          return `/tienda/catalogo.html?categoria=${button.value}`;
         
         case 'filter':
         case 'filtro':
           // Genera: /catalogo.html?filtro=VALOR
-          return `/catalogo.html?${button.filter_key}=${button.value}`;
+          return `/tienda/catalogo.html?${button.filter_key}=${button.value}`;
         
         case 'offer':
         case 'oferta':
-          return '/catalogo.html?oferta=true';
+          return '/tienda/catalogo.html?oferta=true';
         
         case 'new':
         case 'nuevo':
-          return '/catalogo.html?sort=newest';
+          return '/tienda/catalogo.html?sort=newest';
         
         case 'featured':
         case 'destacado':
-          return '/catalogo.html?destacado=true';
+          return '/tienda/catalogo.html?destacado=true';
         
         case 'static':
         case 'estatico':

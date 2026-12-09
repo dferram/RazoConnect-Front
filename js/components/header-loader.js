@@ -115,7 +115,7 @@
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.className = "dropdown-item";
-        a.href = `/catalogo.html?tipo=${encodeURIComponent(nombre)}`;
+        a.href = `/tienda/catalogo.html?tipo=${encodeURIComponent(nombre)}`;
         a.textContent = nombre;
         li.appendChild(a);
         ul.appendChild(li);
@@ -147,7 +147,7 @@
       const liAll = document.createElement("li");
       const aAll = document.createElement("a");
       aAll.className = "dropdown-item";
-      aAll.href = "/catalogo.html";
+      aAll.href = "/tienda/catalogo.html";
       aAll.textContent = "📦 Catálogo Completo";
       liAll.appendChild(aAll);
       ul.appendChild(liAll);
@@ -166,7 +166,7 @@
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.className = "dropdown-item";
-        a.href = `/proveedor-tienda.html?id=${encodeURIComponent(id)}`;
+        a.href = `/tienda/proveedor-tienda.html?id=${encodeURIComponent(id)}`;
         a.textContent = nombre;
         li.appendChild(a);
         ul.appendChild(li);
@@ -359,7 +359,7 @@
         }
       }
       if (cuentaLink) {
-        cuentaLink.href = "/dashboard.html";
+        cuentaLink.href = "/cuenta/dashboard.html";
       }
     } else {
       // User is NOT logged in - show login, hide dashboard and logout
@@ -383,7 +383,7 @@
           if (modalAuth) {
             modalAuth.style.display = "flex";
           } else {
-            window.location.href = "/login.html";
+            window.location.href = "/auth/login.html";
           }
         }
       });
@@ -428,7 +428,7 @@
         }
 
         // Redirigir a login
-        window.location.replace("/login.html");
+        window.location.replace("/auth/login.html");
       });
     }
 

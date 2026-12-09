@@ -187,7 +187,7 @@ async function enviarSolicitudDevolucion(data) {
                 <p>Monto: <strong>$${result.devolucion.monto_total}</strong></p>
                 <div class="alert alert-info mt-3">
                     <i class="bi bi-camera"></i> No olvides subir fotos de los productos desde 
-                    <a href="mis-devoluciones.html" class="alert-link">Mis Devoluciones</a>
+                    <a href="/cuenta/mis-devoluciones.html" class="alert-link">Mis Devoluciones</a>
                 </div>
             `,
             confirmButtonText: 'Ver Mis Devoluciones',
@@ -195,7 +195,7 @@ async function enviarSolicitudDevolucion(data) {
             cancelButtonText: 'Cerrar'
         }).then((result) => {
             if (result.isConfirmed) {
-                window.location.href = 'mis-devoluciones.html';
+                window.location.href = '/cuenta/mis-devoluciones.html';
             } else {
                 location.reload();
             }

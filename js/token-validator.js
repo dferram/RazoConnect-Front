@@ -131,7 +131,7 @@
       
       // Redirigir a login después de un pequeño delay
       setTimeout(() => {
-        window.location.href = '/login.html?reason=invalid_token';
+        window.location.href = '/auth/login.html?reason=invalid_token';
       }, 500);
       
       return false; // Detener ejecución de otros scripts

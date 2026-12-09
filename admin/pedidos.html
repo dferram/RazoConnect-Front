@@ -490,7 +490,7 @@
       function checkAuthBeforeLoad() {
         const adminToken = localStorage.getItem("razoconnect_admin_token");
         if (!adminToken) {
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
           return false;
         }
         return true;
@@ -669,7 +669,7 @@
         const adminToken = localStorage.getItem("razoconnect_admin_token");
         if (!adminToken) {
           console.error("No admin token found");
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
           return;
         }
 
@@ -854,7 +854,7 @@
         const adminToken = localStorage.getItem("razoconnect_admin_token");
         if (!adminToken) {
           console.error("No admin token found");
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
           return;
         }
 
@@ -1160,7 +1160,7 @@
         const adminToken = localStorage.getItem("razoconnect_admin_token");
         if (!adminToken) {
           console.error("No admin token found");
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
           return;
         }
 

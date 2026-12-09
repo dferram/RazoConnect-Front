@@ -49,7 +49,7 @@ async function cargarRemisiones() {
         if (!token) {
             console.warn('No admin token found in localStorage');
             console.warn('Available localStorage keys:', Object.keys(localStorage));
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -87,7 +87,7 @@ async function cargarRemisiones() {
                 allowOutsideClick: false
             });
             
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -245,7 +245,7 @@ async function verDetalleRemision(remisionId) {
         
         if (!token) {
             console.warn('No admin token found in localStorage');
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -272,7 +272,7 @@ async function verDetalleRemision(remisionId) {
                 allowOutsideClick: false
             });
             
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -443,7 +443,7 @@ async function cancelarRemision() {
         
         if (!token) {
             console.warn('No admin token found in localStorage');
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -470,7 +470,7 @@ async function cancelarRemision() {
                 allowOutsideClick: false
             });
             
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -511,7 +511,7 @@ async function exportarExcel() {
         
         if (!token) {
             console.warn('No admin token found in localStorage');
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 
@@ -548,7 +548,7 @@ async function exportarExcel() {
                 allowOutsideClick: false
             });
             
-            window.location.href = '/login.html?error=session_expired';
+            window.location.href = '/auth/login.html?error=session_expired';
             return;
         }
 

@@ -226,7 +226,7 @@ const requireAuth = () => {
     return true;
   }
 
-  window.location.href = "/login.html";
+  window.location.href = "/auth/login.html";
   return false;
 };
 
@@ -453,7 +453,7 @@ const apiCall = async (endpoint, options = {}) => {
     if (response.status === 429) {
       console.warn('Rate limit alcanzado - Redirigiendo a página 429');
       setTimeout(() => {
-        window.location.href = '/429.html';
+        window.location.href = '/errores/429.html';
       }, 100);
       
       return {
@@ -588,12 +588,12 @@ const apiCall = async (endpoint, options = {}) => {
             confirmButtonColor: "#F97316",
             allowOutsideClick: false,
           }).then(() => {
-            window.location.href = "/login.html";
+            window.location.href = "/auth/login.html";
           });
         } else {
           // Si SweetAlert2 no está disponible, redirigir silenciosamente
           console.warn("[SessionExpired] Sesión expirada. Redirigiendo a login...");
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
         }
       }
 
@@ -797,10 +797,10 @@ const API = {
               confirmButtonColor: "#F97316",
               allowOutsideClick: false,
             }).then(() => {
-              window.location.href = "/login.html";
+              window.location.href = "/auth/login.html";
             });
           } else {
-            window.location.href = "/login.html";
+            window.location.href = "/auth/login.html";
           }
         }
         throw new Error("Sesión expirada");
@@ -1007,11 +1007,11 @@ const fetchWithAuth = async (url, options = {}) => {
             confirmButtonColor: "#F97316",
             allowOutsideClick: false,
           }).then(() => {
-            window.location.href = "/login.html";
+            window.location.href = "/auth/login.html";
           });
         } else {
           console.warn("Sesión expirada. Redirigiendo a login...");
-          window.location.href = "/login.html";
+          window.location.href = "/auth/login.html";
         }
       }
     }
