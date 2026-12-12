@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var MIN_MS = 300;   // evita parpadeo si la data llega instantánea
+  var MIN_MS = 750;   // evita parpadeo si la data llega instantánea
   var MAX_MS = 15000; // seguridad: nunca dejar skeletons colgados
   var LOADER_SEL = '.loading, .loader, .spinner, .landing-loader, [class*="loading"], [class*="spinner"]';
 
@@ -82,14 +82,17 @@
   function clear(container, obs, restoreLoaders) {
     (obs || container._skObs) && (obs || container._skObs).disconnect();
     container._skObs = null;
-    var nodes = container.querySelectorAll('[data-sk]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+    var nodes = Array.prototype.slice.call(container.querySelectorAll('[data-sk]'));
+    for (var i = 0; i < nodes.length; i++) nodes[i].classList.add('sk-out');
     var hidden = container.querySelectorAll('[data-sk-hidden]');
     for (i = 0; i < hidden.length; i++) {
       if (restoreLoaders) hidden[i].style.display = '';
       else hidden[i].remove();
       delete hidden[i].dataset.skHidden;
     }
+    setTimeout(function () {
+      for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+    }, 300);
     delete container.dataset.skActive;
   }
 
@@ -168,4 +171,31 @@
   if (document.readyState !== 'loading') scan();
 
   window.Skeleton = { show: attach, clear: clear, refresh: scan };
+})();
+
+/* ---- reveal al hacer scroll: .rz-reveal -> .rz-in ---- */
+(function () {
+  var SEL = 'section, .carousel-section, .flash-sales-section, .new-arrivals-section';
+  var seen = new WeakSet();
+  function tag(root) {
+    var els = (root || document).querySelectorAll(SEL);
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (seen.has(e) || e.closest('header, footer, nav')) continue;
+      seen.add(e);
+      e.classList.add('rz-reveal');
+    }
+  }
+  function init() {
+    if (!('IntersectionObserver' in window)) { tag(document); document.querySelectorAll('.rz-reveal').forEach(function(e){e.classList.add('rz-in')}); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('rz-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    tag(document);
+    document.querySelectorAll('.rz-reveal').forEach(function (e) { io.observe(e); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

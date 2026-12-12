@@ -1662,11 +1662,10 @@ footer::after {
 }
 
 .rz-footer {
-  margin-top: 2rem;
+  margin-top: 0;
   background: #171310;
   color: rgba(255, 255, 255, 0.86);
   padding: 3.5rem 0 1.5rem;
-  border-top: 4px solid #f97316;
 }
 
 .rz-footer-top {
@@ -2143,5 +2142,52 @@ footer::after {
 
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   MICRO-INTERACCIONES / MOVIMIENTO GLOBAL
+   ============================================ */
+@keyframes rzFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rzFadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards: entran con fade suave al insertarse (grid, carrusel, ofertas) */
+.product-card,
+.carousel-card,
+.flash-card {
+  animation: rzFadeUp 0.7s cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+
+.product-card:nth-child(n+3), .carousel-card:nth-child(n+3), .flash-card:nth-child(n+3) { animation-delay: 0.08s; }
+.product-card:nth-child(n+5), .carousel-card:nth-child(n+5), .flash-card:nth-child(n+5) { animation-delay: 0.16s; }
+.product-card:nth-child(n+7), .carousel-card:nth-child(n+7), .flash-card:nth-child(n+7) { animation-delay: 0.24s; }
+
+/* Menús desplegables: aparecen suave */
+.dropdown-menu.show {
+  animation: rzFadeDown 0.3s ease both;
+}
+
+/* Reveal al hacer scroll (activado por skeleton.js/ux) */
+.rz-reveal { opacity: 0; }
+.rz-reveal.rz-in { animation: rzFadeUp 0.6s cubic-bezier(0.22, 0.8, 0.35, 1) both; }
+
+/* Transición suave al intercambiar contenido dinámico */
+.product-grid, .carousel-track, .flash-grid {
+  transition: opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .carousel-card, .flash-card,
+  .dropdown-menu.show, .rz-reveal, .rz-reveal.rz-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
