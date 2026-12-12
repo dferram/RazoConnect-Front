@@ -36,14 +36,14 @@
         <div class="admin-content" style="display: grid; gap: 1.5rem">
           <div id="instructionalBanner" class="instructional-banner">
             <p>
-              📦 <strong>Recepción de Inventario:</strong> Registra la llegada de productos de tus proveedores. Selecciona la orden de compra, verifica las cantidades recibidas y asigna costos. El sistema actualizará automáticamente tu inventario disponible.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> <strong>Recepción de Inventario:</strong> Registra la llegada de productos de tus proveedores. Selecciona la orden de compra, verifica las cantidades recibidas y asigna costos. El sistema actualizará automáticamente tu inventario disponible.
             </p>
             <button class="instructional-banner-close" title="Cerrar">
               &times;
             </button>
           </div>
 
-          <div id="sessionStatusBar" style="display: none; background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%); border: 2px solid #D1D5DB; border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem;">
+          <div id="sessionStatusBar" style="display: none; background: #E5E7EB; border: 2px solid #D1D5DB; border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
               <div style="display: flex; align-items: center; gap: 1rem; flex: 1;">
                 <div id="modeBadge" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.875rem;">
@@ -303,7 +303,7 @@
                       id="btnCerrarSesion"
                       type="button"
                       class="btn w-100"
-                      style="display: none; background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%); color: white; font-weight: 600; border: none; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); transition: all 0.3s ease;"
+                      style="display: none; background: #B91C1C; color: white; font-weight: 600; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); transition: all 0.3s ease;"
                     >
                       <i class="bi bi-x-octagon-fill"></i> Cerrar Sesión y Marcar Pendientes como No Recibidos
                     </button>
@@ -346,7 +346,7 @@
         </div>
 
         <div style="margin-bottom: 1rem; padding: 0.75rem; background: #dbeafe; border-left: 4px solid #3b82f6; border-radius: 0.375rem;">
-          <strong>ℹ️ Información:</strong> Las cantidades se ingresan en <strong>paquetes</strong>. Cada producto muestra cuántas piezas contiene por paquete.
+          <strong>ℹ Información:</strong> Las cantidades se ingresan en <strong>paquetes</strong>. Cada producto muestra cuántas piezas contiene por paquete.
         </div>
 
         <div style="max-height: 500px; overflow-y: auto; margin-bottom: 1.5rem;">
@@ -392,7 +392,7 @@
         </div>
 
         <div style="margin-bottom: 1rem; padding: 0.75rem; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 0.375rem;">
-          <strong>⚠️ Advertencia:</strong> Solo puedes quitar productos que NO hayan sido recibidos aún.
+          <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Advertencia:</strong> Solo puedes quitar productos que NO hayan sido recibidos aún.
         </div>
 
         <div style="max-height: 400px; overflow-y: auto; margin-bottom: 1.5rem;">
@@ -732,7 +732,7 @@
             <td style="text-align:center;">${solicitadoPzasValue(item)}</td>
             <td style="text-align:center;" class="td-por-recibir" data-detalle-id="${item.detalleId}"><strong>${pendiente}</strong></td>
             <td><input type="number" class="form-input input-mini-tabla cantidad-hoy" data-detalle-id="${item.detalleId}" data-pendiente="${pendiente}" data-piezas="${piezas}" placeholder="0"></td>
-            <td><button type="button" class="btn btn-primary btn-sm btn-agregar-sesion" data-detalle-id="${item.detalleId}">➕ Agregar</button></td>
+            <td><button type="button" class="btn btn-primary btn-sm btn-agregar-sesion" data-detalle-id="${item.detalleId}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> Agregar</button></td>
           `;
           tbodyPendiente.appendChild(tr);
         });
@@ -779,7 +779,7 @@
 
       const finalizarRecepcion = async () => {
         const result = await Swal.fire({
-          title: '📦 Finalizar Recepción',
+          title: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Finalizar Recepción',
           html: '<input id="swalRef" class="swal2-input" placeholder="Número de Remisión">',
           showCancelButton: true,
           confirmButtonText: 'Finalizar',

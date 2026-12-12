@@ -33,7 +33,7 @@
           <!-- Instructional Banner -->
           <div id="instructionalBanner" class="instructional-banner">
             <p>
-              💡 <strong>Auditoría de inventario (modo operador):</strong> Participa en auditorías de inventario como operador. Selecciona una sesión activa y registra conteos físicos sin ver el stock actual. El sistema registra tus conteos para compararlos con el inventario teórico.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg> <strong>Auditoría de inventario (modo operador):</strong> Participa en auditorías de inventario como operador. Selecciona una sesión activa y registra conteos físicos sin ver el stock actual. El sistema registra tus conteos para compararlos con el inventario teórico.
             </p>
             <button class="instructional-banner-close" title="Cerrar">
               ×
@@ -116,7 +116,7 @@
                     display: none;
                   "
                 >
-                  <strong>✓ Último registro:</strong> <span id="ultimoRegistroTexto">—</span>
+                  <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Último registro:</strong> <span id="ultimoRegistroTexto">—</span>
                 </div>
 
                 <!-- Loading Spinner -->
@@ -133,7 +133,7 @@
                 <!-- Estado Vacío -->
                 <div id="emptyShelf" style="display: none">
                   <div class="empty-state">
-                    <div class="empty-state-icon">📦</div>
+                    <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
                     <h3 class="empty-state-title">No se encontraron productos</h3>
                     <p class="empty-state-text">Prueba con otro término o ajusta los filtros.</p>
                   </div>
@@ -148,7 +148,7 @@
                       type="text"
                       id="tableroSearchInput"
                       class="form-control"
-                      placeholder="🔍 Buscar por nombre, medida, color o SKU..."
+                      placeholder="Buscar por nombre, medida, color o SKU..."
                       style="border-radius: 0.5rem; border: 1px solid #ddd; padding: 0.6rem 1rem;"
                     />
                   </div>
@@ -157,7 +157,7 @@
                     id="btnRefrescarResultados"
                     class="btn btn-outline-secondary"
                   >
-                    🔄 Refrescar
+                    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m17 2 4 4-4 4' /> <path d='M3 11v-1a4 4 0 0 1 4-4h14' /> <path d='m7 22-4-4 4-4' /> <path d='M21 13v1a4 4 0 0 1-4 4H3' /> </svg> Refrescar
                   </button>
                 </div>
 
@@ -182,7 +182,7 @@
 
                 <div id="emptyResultados" style="display: none;">
                   <div class="empty-state">
-                    <div class="empty-state-icon">📋</div>
+                    <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /> </svg></div>
                     <h3 class="empty-state-title">No hay productos asignados</h3>
                     <p class="empty-state-text">Aún no se han asignado productos para contar en esta sesión.</p>
                   </div>
@@ -360,7 +360,7 @@
 
       .inventory-card.registered {
         border: 2px solid #22c55e;
-        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
       }
 
       .inventory-card-img {
@@ -409,8 +409,8 @@
         width: 100%;
         height: 100%;
         background-color: rgba(0, 0, 0, 0.6);
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
+
+
         justify-content: center;
         align-items: center;
         padding: 1rem;
@@ -880,7 +880,7 @@
                   <div style="font-size: 0.8rem; color: var(--razo-gray-warm); margin-top: 0.25rem;">
                     SKU: <code>${escapeHtml(sku)}</code>
                   </div>
-                  ${isRegistered ? '<div style="margin-top: 0.25rem; color: #166534; font-weight: 700; font-size: 0.75rem;">✓ Registrado</div>' : ''}
+                  ${isRegistered ? '<div style="margin-top: 0.25rem; color: #166534; font-weight: 700; font-size: 0.75rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Registrado</div>' : ''}
                 </td>
                 <td>
                   <input
@@ -940,9 +940,9 @@
           // DEBUGGING: Verificar qué token se está enviando
           const agentToken = localStorage.getItem('razoconnect_agent_token');
           const adminToken = localStorage.getItem('razoconnect_admin_token');
-          console.log('🔍 [DEBUG] Token de agente:', agentToken ? `${agentToken.substring(0, 20)}...` : 'NULL');
-          console.log('🔍 [DEBUG] Token de admin:', adminToken ? `${adminToken.substring(0, 20)}...` : 'NULL');
-          console.log('🔍 [DEBUG] Contexto URL:', window.location.pathname);
+          console.log(' [DEBUG] Token de agente:', agentToken ? `${agentToken.substring(0, 20)}...` : 'NULL');
+          console.log(' [DEBUG] Token de admin:', adminToken ? `${adminToken.substring(0, 20)}...` : 'NULL');
+          console.log(' [DEBUG] Contexto URL:', window.location.pathname);
           
           const resp = await apiCall("/agente/auditoria-inventario/registrar-conteo", {
             method: "POST",
@@ -981,7 +981,7 @@
             renderVariantesModal(state.productoModalActualId);
           }
         } catch (error) {
-          console.error('❌ [ERROR REGISTRO]', error);
+          console.error(' [ERROR REGISTRO]', error);
           
           // MISIÓN 4: Mensajes de error más descriptivos
           let errorMessage = error.message || "Error al registrar";

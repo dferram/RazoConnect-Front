@@ -42,7 +42,7 @@
           <!-- Instructional Banner -->
           <div id="instructionalBanner" class="instructional-banner">
             <p>
-              💡 <strong>Gestión de Pedidos:</strong> Visualiza y administra todos los pedidos de tus clientes. Puedes filtrar por estatus, cliente o prioridad VIP. Usa la estrella para dar prioridad a pedidos urgentes y el sistema reasignará el stock automáticamente.
+               <strong>Gestión de Pedidos:</strong> Visualiza y administra todos los pedidos de tus clientes. Puedes filtrar por estatus, cliente o prioridad VIP. Usa la estrella para dar prioridad a pedidos urgentes y el sistema reasignará el stock automáticamente.
             </p>
             <button class="instructional-banner-close" title="Cerrar">
               ×
@@ -50,26 +50,26 @@
           </div>
 
           <!-- Priority System Info Panel
-          <div class="admin-table-container" style="margin-bottom: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); border-left: 4px solid var(--razo-orange);">
+          <div class="admin-table-container" style="margin-bottom: 1.5rem; padding: 1.5rem; background: #FFEDD5; border-left: 4px solid var(--razo-orange);">
             <div style="display: flex; align-items: start; gap: 1rem;">
-              <div style="font-size: 2rem; flex-shrink: 0;">⭐</div>
+              <div style="font-size: 2rem; flex-shrink: 0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg></div>
               <div style="flex: 1;">
                 <h3 style="margin: 0 0 0.5rem 0; color: var(--razo-orange); font-size: 1.125rem; display: flex; align-items: center; gap: 0.5rem;">
                   Sistema de Prioridad VIP
-                  <button onclick="togglePriorityHelp()" style="background: none; border: none; cursor: pointer; font-size: 1.25rem; opacity: 0.7;" title="Ver ayuda">ℹ️</button>
+                  <button onclick="togglePriorityHelp()" style="background: none; border: none; cursor: pointer; font-size: 1.25rem; opacity: 0.7;" title="Ver ayuda">ℹ</button>
                 </h3>
                 <p style="margin: 0; font-size: 0.875rem; color: #78350f; line-height: 1.5;">
-                  <strong>¿Qué hace?</strong> Permite dar prioridad manual a pedidos urgentes de clientes importantes. Los pedidos VIP (⭐) se surten primero, incluso si hay pedidos más antiguos esperando.
+                  <strong>¿Qué hace?</strong> Permite dar prioridad manual a pedidos urgentes de clientes importantes. Los pedidos VIP (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg>) se surten primero, incluso si hay pedidos más antiguos esperando.
                 </p>
                 <div id="priorityHelpExpanded" style="display: none; margin-top: 1rem; padding: 1rem; background: white; border-radius: 0.5rem; font-size: 0.875rem;">
-                  <p style="margin: 0 0 0.75rem 0;"><strong>📋 Cómo usar:</strong></p>
+                  <p style="margin: 0 0 0.75rem 0;"><strong> Cómo usar:</strong></p>
                   <ol style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
                     <li>Busca el pedido urgente en la tabla</li>
-                    <li>Haz clic en la <strong>estrella vacía (☆)</strong> en la columna "Prioridad"</li>
+                    <li>Haz clic en la <strong>estrella vacía (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg>)</strong> en la columna "Prioridad"</li>
                     <li>Confirma la acción en el modal</li>
                     <li>El sistema reasignará automáticamente el stock disponible</li>
                   </ol>
-                  <p style="margin: 0.75rem 0 0 0;"><strong>⚠️ Importante:</strong> Si el stock es limitado, otros pedidos pueden pasar a backorder. Verás un resumen de los cambios en el detalle del pedido.</p>
+                  <p style="margin: 0.75rem 0 0 0;"><strong> Importante:</strong> Si el stock es limitado, otros pedidos pueden pasar a backorder. Verás un resumen de los cambios en el detalle del pedido.</p>
                 </div>
               </div>
             </div>
@@ -110,8 +110,8 @@
                   <option value="">Todos</option>
                   <option value="Pendiente">Pendiente</option>
                   <option value="Confirmado">Confirmado</option>
-                  <option value="Pendiente de Confirmación">🔵 Pendiente de Confirmación</option>
-                  <option value="Parcialmente Surtido">🟡 Parcialmente Surtido</option>
+                  <option value="Pendiente de Confirmación"> Pendiente de Confirmación</option>
+                  <option value="Parcialmente Surtido"> Parcialmente Surtido</option>
                   <option value="Enviado">Enviado</option>
                   <option value="Entregado">Entregado</option>
                   <option value="Cancelado">Cancelado</option>
@@ -129,8 +129,8 @@
                   "
                 >
                   <option value="">Todos</option>
-                  <option value="vip">⭐ Solo VIP</option>
-                  <option value="normal">☆ Solo Normales</option>
+                  <option value="vip"> Solo VIP</option>
+                  <option value="normal"> Solo Normales</option>
                 </select>
               </div>
               <div style="align-self: flex-end;">
@@ -176,7 +176,7 @@
             </div>
 
             <div id="emptyOrders" class="empty-state" style="display: none">
-              <div class="empty-state-icon">📦</div>
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
               <h3 class="empty-state-title">No hay pedidos</h3>
               <p class="empty-state-text">
                 Los pedidos aparecerán aquí cuando los clientes realicen compras
@@ -225,7 +225,7 @@
 
           <div style="background: var(--razo-cream); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--razo-orange); margin-bottom: 1.5rem;">
             <p style="font-size: 0.875rem; margin: 0">
-              <strong>ℹ️ Nota:</strong> Al subir la evidencia, el pedido se marcará automáticamente como "Entregado" y se registrará la fecha de entrega.
+              <strong>ℹ Nota:</strong> Al subir la evidencia, el pedido se marcará automáticamente como "Entregado" y se registrará la fecha de entrega.
             </p>
           </div>
 
@@ -276,7 +276,7 @@
           
           <div style="background: #fff3cd; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ffc107; margin-bottom: 1.5rem;">
             <p style="font-size: 0.875rem; margin: 0;">
-              <strong>⚠️ Importante:</strong> Los cambios afectarán el inventario y el total del pedido. El sistema sincronizará automáticamente el stock.
+              <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Importante:</strong> Los cambios afectarán el inventario y el total del pedido. El sistema sincronizará automáticamente el stock.
             </p>
           </div>
 
@@ -423,7 +423,7 @@
             class="form-input"
             style="width: 100%; padding: 0.75rem; font-size: 1rem"
           >
-            <option value="Surtido">✅ Con Stock (Confirmar y Reducir Inventario)</option>
+            <option value="Surtido"> Con Stock (Confirmar y Reducir Inventario)</option>
             <option value="Enviado">Enviado</option>
             <option value="Entregado">Entregado</option>
             <option value="Cancelado">Cancelado</option>
@@ -440,7 +440,7 @@
           "
         >
           <p style="font-size: 0.875rem; margin: 0">
-            <strong>⚠️ Importante:</strong> Al confirmar con stock disponible:
+            <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Importante:</strong> Al confirmar con stock disponible:
             <br>• Se reducirá automáticamente el inventario
             <br>• Se generará la cuenta por cobrar (CXC) si es a crédito
             <br>• No se puede confirmar si hay productos en "Bajo Pedido"
@@ -511,7 +511,7 @@
           document.addEventListener("DOMContentLoaded", () => {
             loadOrders();
             
-            // 🔍 ADD EVENT LISTENERS FOR SEARCH AND FILTERS
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg> ADD EVENT LISTENERS FOR SEARCH AND FILTERS
             const clientSearchEl = document.getElementById("clientSearchFilter");
             const statusFilterEl = document.getElementById("statusFilter");
             const priorityFilterEl = document.getElementById("priorityFilter");
@@ -586,7 +586,7 @@
         const thTotal = document.getElementById('thTotal');
         if (thTotal && isInventarios) {
           thTotal.style.display = 'none';
-          console.log('🚫 [PEDIDOS] Ocultando columna "Total" para rol inventarios');
+          console.log(' [PEDIDOS] Ocultando columna "Total" para rol inventarios');
         }
       }
 
@@ -635,11 +635,11 @@
         const value = (estatus || "").toString().toLowerCase().trim();
 
         // Nuevos estados dinámicos (PRIORIDAD ALTA)
-        if (value === "bajo pedido") return "pedido-estatus-badge danger";           // 🔴 Rojo
-        if (value === "combinado") return "pedido-estatus-badge warning";           // 🟠 Naranja
-        if (value === "completo") return "pedido-estatus-badge warning";            // 🟡 Amarillo
-        if (value === "listo para remisionar") return "pedido-estatus-badge primary"; // 🔵 Azul
-        if (value === "surtido completo") return "pedido-estatus-badge success";    // 🟢 Verde
+        if (value === "bajo pedido") return "pedido-estatus-badge danger";           // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Rojo
+        if (value === "combinado") return "pedido-estatus-badge warning";           // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Naranja
+        if (value === "completo") return "pedido-estatus-badge warning";            //  Amarillo
+        if (value === "listo para remisionar") return "pedido-estatus-badge primary"; //  Azul
+        if (value === "surtido completo") return "pedido-estatus-badge success";    // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Verde
 
         // Estados legacy (compatibilidad - mapear a equivalente nuevo)
         if (value === "surtido parcial" || value === "parcialmente surtido" || value === "parcialmente_surtido") 
@@ -785,10 +785,10 @@
                         onmouseover="this.style.transform='scale(1.2)'"
                         onmouseout="this.style.transform='scale(1)'"
                         title="${esPrioritario ? 'Remover prioridad (volver a FIFO normal)' : 'Marcar como prioritario (saltar fila FIFO)'}">
-                        ${esPrioritario ? '⭐' : '☆'}
+                        ${esPrioritario ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg>'}
                       </button>
                     ` : `
-                      <span style="font-size: 1.5rem; opacity: 0.3;" title="No se puede cambiar prioridad en este estado">☆</span>
+                      <span style="font-size: 1.5rem; opacity: 0.3;" title="No se puede cambiar prioridad en este estado"></span>
                     `}
                   </td>
                   <td>
@@ -866,7 +866,7 @@
           html: `
             <p>¿Confirmas que todos los productos de este pedido tienen stock disponible?</p>
             <p style="margin-top: 1rem; color: #dc2626; font-weight: 600;">
-              ⚠️ Esta acción marcará el pedido como listo para finanzas.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Esta acción marcará el pedido como listo para finanzas.
             </p>
           `,
           showCancelButton: true,
@@ -982,7 +982,7 @@
               icon: "warning",
               title: "¿Cancelar pedido?",
               text:
-                "⚠️ Se devolverán los productos al inventario y se enviará un correo de cancelación al cliente.",
+                " Se devolverán los productos al inventario y se enviará un correo de cancelación al cliente.",
               showCancelButton: true,
               confirmButtonText: "Sí, cancelar",
               cancelButtonText: "No, mantener",
@@ -998,7 +998,7 @@
               icon: "question",
               title: "¿Reactivar pedido?",
               text:
-                "⚠️ Se volverá a descontar el stock. Asegúrate de tener existencias.",
+                " Se volverá a descontar el stock. Asegúrate de tener existencias.",
               showCancelButton: true,
               confirmButtonText: "Sí, reactivar",
               cancelButtonText: "No, mantener cancelado",
@@ -1084,7 +1084,7 @@
 
             const confirmResult = await Swal.fire({
               icon: 'warning',
-              title: '⚠️ ATENCIÓN: Stock Insuficiente',
+              title: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> ATENCIÓN: Stock Insuficiente',
               html: `
                 <div style="text-align: left;">
                   <p style="margin-bottom: 1rem; font-weight: bold; color: #dc3545;">
@@ -1286,7 +1286,7 @@
           title: 'Información sobre la Factura',
           html: `
             <div style="text-align: left;">
-              <p><strong>⚠️ Importante:</strong></p>
+              <p><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Importante:</strong></p>
               <ul style="margin-left: 1rem;">
                 <li>Esta factura incluye el <strong>IVA (16%)</strong> aplicable.</li>
                 <li>Es un documento interno para control administrativo.</li>
@@ -1589,7 +1589,7 @@
   </head>
           <body>
             <div class="no-print">
-              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Remisión</button>
+              <button class="btn-print" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg> Imprimir Remisión</button>
             </div>
 
             <div class="header">
@@ -1726,7 +1726,7 @@
             </div>
 
             <div class="no-print" style="margin-top: 2rem; text-align: center;">
-              <button class="btn-print" onclick="window.print()">🖨️ Imprimir Remisión</button>
+              <button class="btn-print" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg> Imprimir Remisión</button>
             </div>
           </body>
           </html>
@@ -1746,7 +1746,7 @@
               html: `
                 <p style="margin-bottom: 1rem;">¿Estás seguro de remover la prioridad del Pedido #${pedidoId}?</p>
                 <p style="font-size: 0.875rem; color: #666; background: #f0fdf4; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #16a34a;">
-                  <strong>✅ Sin impacto negativo:</strong> Este pedido volverá al orden FIFO normal. Otros pedidos podrían recuperar stock.
+                  <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Sin impacto negativo:</strong> Este pedido volverá al orden FIFO normal. Otros pedidos podrían recuperar stock.
                 </p>
               `,
               icon: 'info',
@@ -1792,11 +1792,11 @@
           if (simulationData.noImpact) {
             // No negative impact - show green confirmation
             const result = await Swal.fire({
-              title: '✅ Sin Conflictos de Inventario',
+              title: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Sin Conflictos de Inventario',
               html: `
                 <p style="margin-bottom: 1rem;">El Pedido #${pedidoId} puede ser marcado como VIP sin afectar a otros pedidos.</p>
                 <p style="font-size: 0.875rem; color: #666; background: #f0fdf4; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #16a34a;">
-                  <strong>✅ Stock suficiente:</strong> Hay inventario disponible para surtir este pedido sin quitar stock de pedidos existentes.
+                  <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Stock suficiente:</strong> Hay inventario disponible para surtir este pedido sin quitar stock de pedidos existentes.
                 </p>
               `,
               icon: 'success',
@@ -1828,10 +1828,10 @@
                     ${order.clienteNombre}
                   </td>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb;">
-                    <span style="color: #16a34a; font-weight: 600;">✅ ${order.estadoAnterior}</span>
+                    <span style="color: #16a34a; font-weight: 600;"> ${order.estadoAnterior}</span>
                   </td>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb;">
-                    <span style="color: #dc2626; font-weight: 600;">❌ ${order.estadoNuevo}</span>
+                    <span style="color: #dc2626; font-weight: 600;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg> ${order.estadoNuevo}</span>
                   </td>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #e5e7eb; text-align: left;">
                     <ul style="margin: 0; padding-left: 1.25rem;">${itemsList}</ul>
@@ -1841,7 +1841,7 @@
             }).join('');
 
             const result = await Swal.fire({
-              title: '⚠️ Conflicto de Inventario Detectado',
+              title: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Conflicto de Inventario Detectado',
               html: `
                 <div style="text-align: left; max-height: 400px; overflow-y: auto;">
                   <p style="margin-bottom: 1rem; font-size: 0.95rem;">
@@ -1866,7 +1866,7 @@
                   </div>
 
                   <div style="background: #fef2f2; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #dc2626; font-size: 0.875rem;">
-                    <strong>⚠️ Advertencia:</strong> Esta acción redistribuirá el stock disponible. Los pedidos afectados pasarán a backorder hasta que haya más inventario.
+                    <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Advertencia:</strong> Esta acción redistribuirá el stock disponible. Los pedidos afectados pasarán a backorder hasta que haya más inventario.
                   </div>
                 </div>
               `,
@@ -1928,7 +1928,7 @@
             title: '¡Éxito!',
             html: `
               <p>${data.message}</p>
-              ${newPriorityState ? '<p style="margin-top: 1rem; font-size: 0.875rem; color: #666;">⭐ La reasignación de stock se completó exitosamente.</p>' : ''}
+              ${newPriorityState ? '<p style="margin-top: 1rem; font-size: 0.875rem; color: #666;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg> La reasignación de stock se completó exitosamente.</p>' : ''}
             `,
             icon: 'success',
             confirmButtonColor: '#F97316',
@@ -1994,8 +1994,8 @@
         width: 100%;
         height: 100%;
         background-color: rgba(0, 0, 0, 0.6);
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
+
+
         justify-content: center;
         align-items: center;
         padding: 1rem;

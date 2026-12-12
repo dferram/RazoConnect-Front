@@ -178,7 +178,7 @@
           <!-- Instructional Banner -->
           <div id="instructionalBanner" class="instructional-banner">
             <p>
-              💡 <strong>Gestión de Agentes:</strong> Administra tu equipo de ventas. Puedes agregar nuevos agentes, asignarles clientes, configurar comisiones y dar acceso al panel de administración. Cada agente puede gestionar su propia cartera de clientes.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg> <strong>Gestión de Agentes:</strong> Administra tu equipo de ventas. Puedes agregar nuevos agentes, asignarles clientes, configurar comisiones y dar acceso al panel de administración. Cada agente puede gestionar su propia cartera de clientes.
             </p>
             <button class="instructional-banner-close" title="Cerrar">
               ×
@@ -286,7 +286,7 @@
               </table>
             </div>
             <div id="emptyAgents" class="empty-state d-none">
-              <div class="empty-state-icon">💼</div>
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg></div>
               <h3 class="empty-state-title">No hay agentes</h3>
               <p class="empty-state-text">Crea tu primer agente de ventas</p>
             </div>
@@ -336,7 +336,7 @@
       <div class="agent-edit-modal-content">
         <div class="agent-edit-modal-header">
           <h2 class="agent-edit-modal-title">
-            ✏️ Editar Agente
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg> Editar Agente
           </h2>
           <button class="agent-edit-modal-close" onclick="closeEditarAgenteModal()">
             &times;
@@ -402,7 +402,7 @@
       <div class="detail-modal-content">
         <div class="detail-modal-header">
           <h2 class="detail-modal-title">
-            👤 Detalle del Agente
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /> </svg> Detalle del Agente
           </h2>
           <div class="detail-modal-header-actions">
             <a
@@ -410,7 +410,7 @@
               href="#"
               class="btn btn-primary detail-modal-link"
             >
-              <span aria-hidden="true">🔗</span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </svg></span>
               <span>Ver Perfil Completo</span>
             </a>
             <button class="detail-modal-close" onclick="closeDetalleAgenteModal()">
@@ -640,13 +640,13 @@
                     style="margin-right:0.35rem;"
                     title="Aprobar solicitud de creación"
                     onclick="aprobarSolicitudAgente(${controlId})">
-                    ✔
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg>
                   </button>
                   <button 
                     class="btn btn-danger btn-sm" 
                     title="Rechazar solicitud de creación"
                     onclick="rechazarSolicitudAgente(${controlId})">
-                    ✖
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>
                   </button>`
                 : `<span style="font-size:0.8rem; color: var(--razo-gray-warm);">En revisión</span>`;
 
@@ -663,7 +663,7 @@
           <td><strong>$${(a.ventasTotales || 0).toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></td>
           <td><strong style="color: var(--success-color)">$${((a.ventasTotales || 0) * (a.porcentajeComision || 0) / 100).toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></td>
           <td>
-            <span class="admin-badge warning">⏳ Por Confirmar</span>
+            <span class="admin-badge warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg> Por Confirmar</span>
           </td>
           <td>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items:center;">
@@ -960,13 +960,13 @@
 
             <!-- Estadísticas -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-              <div style="background: linear-gradient(135deg, #ff7a18, #ffae42); padding: 1.25rem; border-radius: 0.75rem; color: white; box-shadow: 0 12px 24px rgba(251, 146, 60, 0.3); border: 1px solid rgba(251, 146, 60, 0.45);">
+              <div style="background: #ffae42; padding: 1.25rem; border-radius: 0.75rem; color: white; box-shadow: 0 12px 24px rgba(0,0,0,0.12); border: 1px solid rgba(251, 146, 60, 0.45);">
                 <p style="margin: 0; font-size: 0.875rem; opacity: 0.9;">Total Ventas</p>
                 <p style="margin: 0.5rem 0 0 0; font-size: 2rem; font-weight: 700;">${
                   ventas.length
                 }</p>
               </div>
-              <div style="background: linear-gradient(135deg, #ff7a18, #ffae42); padding: 1.25rem; border-radius: 0.75rem; color: white; box-shadow: 0 12px 24px rgba(251, 146, 60, 0.3); border: 1px solid rgba(251, 146, 60, 0.45);">
+              <div style="background: #ffae42; padding: 1.25rem; border-radius: 0.75rem; color: white; box-shadow: 0 12px 24px rgba(0,0,0,0.12); border: 1px solid rgba(251, 146, 60, 0.45);">
                 <p style="margin: 0; font-size: 0.875rem; opacity: 0.9;">Comisiones Totales</p>
                 <p style="margin: 0.5rem 0 0 0; font-size: 2rem; font-weight: 700;">$${totalComisiones.toLocaleString()}</p>
               </div>
@@ -974,7 +974,7 @@
 
             <!-- Ventas -->
             <div style="margin-bottom: 1.5rem;">
-              <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem; color: #2D3748; font-weight: 600;">🛒 Ventas Realizadas (${
+              <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem; color: #2D3748; font-weight: 600;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /> </svg> Ventas Realizadas (${
                 ventas.length
               })</h3>
               ${
@@ -999,11 +999,11 @@
                           let badge = "secondary";
                           
                           // NUEVOS ESTADOS
-                          if (estatusVal === "bajo pedido") badge = "danger";       // 🔴 Rojo
-                          else if (estatusVal === "combinado") badge = "warning";   // 🟠 Naranja
-                          else if (estatusVal === "completo") badge = "warning";    // 🟡 Amarillo
-                          else if (estatusVal === "listo para remisionar") badge = "primary"; // 🔵 Azul
-                          else if (estatusVal === "surtido completo") badge = "success"; // 🟢 Verde
+                          if (estatusVal === "bajo pedido") badge = "danger";       // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Rojo
+                          else if (estatusVal === "combinado") badge = "warning";   // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Naranja
+                          else if (estatusVal === "completo") badge = "warning";    // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Amarillo
+                          else if (estatusVal === "listo para remisionar") badge = "primary"; // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Azul
+                          else if (estatusVal === "surtido completo") badge = "success"; // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Verde
                           // LEGACY - Mapear viejo Surtido Parcial
                           else if (estatusVal === "surtido parcial" || estatusVal === "parcialmente surtido") badge = "warning";
                           else if (estatusVal === "confirmado" || estatusVal === "surtido") badge = "success";
@@ -1041,7 +1041,7 @@
 
             <!-- Comisiones -->
             <div>
-              <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem; color: #2D3748; font-weight: 600;">💰 Comisiones (${
+              <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem; color: #2D3748; font-weight: 600;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /> </svg> Comisiones (${
                 comisiones.length
               })</h3>
               ${

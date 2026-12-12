@@ -208,7 +208,7 @@
       }
 
       .items-card-header h3::before {
-        content: "📦";
+        content: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z' /> <path d='M12 22V12' /> <path d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7' /> <path d='m7.5 4.27 9 5.15' /> </svg>";
         font-size: 1.25rem;
       }
 
@@ -228,7 +228,7 @@
         width: 60px;
         height: 60px;
         border-radius: 0.5rem;
-        background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+        background: #e0e0e0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -282,7 +282,7 @@
       }
 
       .item-bajo-pedido::after {
-        content: '🔄 BAJO PEDIDO';
+        content: '<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m17 2 4 4-4 4' /> <path d='M3 11v-1a4 4 0 0 1 4-4h14' /> <path d='m7 22-4-4 4-4' /> <path d='M21 13v1a4 4 0 0 1-4 4H3' /> </svg> BAJO PEDIDO';
         position: absolute;
         top: 8px;
         right: 8px;
@@ -444,7 +444,7 @@
       #buscarProductoInput:focus {
         outline: none;
         border-color: var(--razo-orange);
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
       }
 
       #resultadosBusqueda {
@@ -495,7 +495,7 @@
         width: 60px;
         height: 60px;
         border-radius: 0.5rem;
-        background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+        background: #e0e0e0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -622,7 +622,7 @@
                       class="pedido-estatus-badge"
                       id="prioridadBadge"
                       style="display: none; background: #fef2f2; color: #dc2626; font-weight: 700;"
-                      >⚠️ PRIORITARIO</span
+                      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> PRIORITARIO</span
                     >
                   </div>
                 </div>
@@ -635,21 +635,21 @@
               <!-- Info cards grid -->
               <div class="info-grid">
                 <div class="info-card">
-                  <div class="info-card-title">👤 Cliente</div>
+                  <div class="info-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /> </svg> Cliente</div>
                   <div class="info-card-content">
                     <h4 id="clienteNombre">--</h4>
                     <p id="clienteContacto">--</p>
                   </div>
                 </div>
                 <div class="info-card">
-                  <div class="info-card-title">📍 Dirección de envío</div>
+                  <div class="info-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg> Dirección de envío</div>
                   <div class="info-card-content">
                     <h4 id="direccionReceptor">--</h4>
                     <p id="direccionCompleta">--</p>
                   </div>
                 </div>
                 <div class="info-card" id="agenteCard" style="display: none">
-                  <div class="info-card-title">🤝 Agente</div>
+                  <div class="info-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /> </svg> Agente</div>
                   <div class="info-card-content">
                     <h4 id="agenteNombre">--</h4>
                     <p id="agenteCodigo">--</p>
@@ -669,10 +669,10 @@
                   <span class="items-total-label" style="color: #16a34a;">Total a Cobrar (Solo Surtidos)</span>
                   <span class="items-total-value" id="totalSurtidos" style="color: #16a34a;">$0.00</span>
                 </div>
-                <!-- ⚡ FINANCE NOTE: Clarify what's included in the total -->
+                <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> FINANCE NOTE: Clarify what's included in the total -->
                 <div style="padding: 0.75rem 1rem; background: #f0fdf4; border-top: 1px solid #d1fae5;">
                   <p style="font-size: 0.875rem; color: #15803d; margin: 0; text-align: center;">
-                    <strong>📌 Nota:</strong> El total refleja únicamente los productos listos para despacho (Surtidos)
+                    <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /> </svg> Nota:</strong> El total refleja únicamente los productos listos para despacho (Surtidos)
                   </p>
                 </div>
               </div>
@@ -706,7 +706,7 @@
               <!-- Stock Allocation Info (only shown for multi-admin or priority orders) -->
               <div id="stockAllocationInfo" style="display: none; margin-top: 1.5rem;">
                 <div class="info-card" style="border-left: 4px solid #3b82f6;">
-                  <div class="info-card-title">📊 Asignación de Stock</div>
+                  <div class="info-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /> </svg> Asignación de Stock</div>
                   <div class="info-card-content">
                     <p style="margin: 0 0 1rem 0; font-size: 0.875rem; color: var(--text-secondary);">
                       Este pedido fue surtido con stock de los siguientes administradores:
@@ -739,7 +739,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #ffc107; color: #000; display: none;"
                     title="Ajustar productos del pedido"
                   >
-                    ✏️ Ajustar Pedido
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg> Ajustar Pedido
                   </button>
                   <button
                     id="btnSurtirPedido"
@@ -749,7 +749,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #16a34a; color: white; display: none;"
                     title="Marcar productos como surtidos y enviar a finanzas"
                   >
-                    📦 Pedido surtido
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Pedido surtido
                   </button>
                   <button
                     type="button"
@@ -759,7 +759,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #0d6efd; color: white; display: none;"
                     title="Confirmar surtido y reducir inventario"
                   >
-                    ✅ Confirmar Surtido
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Confirmar Surtido
                   </button>
                   <button
                     type="button"
@@ -769,7 +769,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #f59e0b; color: white; display: none;"
                     title="Rechazar y regresar al almacén para corrección"
                   >
-                    ↩️ Regresar a Almacén
+                    ↩ Regresar a Almacén
                   </button>
                   <button
                     type="button"
@@ -779,7 +779,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #dc2626; color: white; display: none;"
                     title="Marcar/desmarcar pedido como prioritario"
                   >
-                    ⚠️ Marcar Prioritario
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Marcar Prioritario
                   </button>
                   <!-- Botones de Factura y Remisión (solo para finanzas, admin, superadmin) -->
                   <button
@@ -790,9 +790,9 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #17a2b8; color: white; display: none;"
                     title="Generar PDF del pedido"
                   >
-                    📄 Generar PDF
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg> Generar PDF
                   </button>
-                  <!-- ⚡ NEW: Mode selection buttons for CLIENTE role only -->
+                  <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> NEW: Mode selection buttons for CLIENTE role only -->
                   <button
                     type="button"
                     class="btn btn-info"
@@ -801,7 +801,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #17a2b8; color: white; display: none;"
                     title="Ver remisión completa con todos los productos"
                   >
-                    📄 Ver Remisión Completa
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg> Ver Remisión Completa
                   </button>
                   <button
                     type="button"
@@ -811,7 +811,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #10b981; color: white; display: none;"
                     title="Ver solo productos surtidos/listos para entrega"
                   >
-                    📦 Ver Solo lo Surtido
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Ver Solo lo Surtido
                   </button>
                   <button 
                     type="button"
@@ -821,7 +821,7 @@
                     style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #dc2626; color: white; display: none;"
                     title="Generar factura PDF"
                   >
-                    🧾 Generar Factura
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /> </svg> Generar Factura
                   </button>
                   <!-- Cambiar estatus button moved to the end -->
                   <button
@@ -853,7 +853,7 @@
           
           <div style="background: #fff3cd; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ffc107; margin-bottom: 1.5rem;">
             <p style="font-size: 0.875rem; margin: 0;">
-              <strong>⚠️ Importante:</strong> Los cambios afectarán el inventario y el total del pedido. El sistema sincronizará automáticamente el stock.
+              <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Importante:</strong> Los cambios afectarán el inventario y el total del pedido. El sistema sincronizará automáticamente el stock.
             </p>
           </div>
 
@@ -1000,7 +1000,7 @@
               style="width: 100%; padding: 0.75rem; font-size: 1rem"
               aria-label="Nuevo estatus del pedido"
             >
-              <option value="Surtido">✅ Con Stock (Confirmar y Reducir Inventario)</option>
+              <option value="Surtido"> Con Stock (Confirmar y Reducir Inventario)</option>
               <option value="Enviado">Enviado</option>
               <option value="Entregado">Entregado</option>
               <option value="Cancelado">Cancelado</option>
@@ -1017,7 +1017,7 @@
             "
           >
             <p style="font-size: 0.875rem; margin: 0">
-              <strong>⚠️ Importante:</strong> Al confirmar con stock disponible:
+              <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Importante:</strong> Al confirmar con stock disponible:
               <br>• Se reducirá automáticamente el inventario
               <br>• Se generará la cuenta por cobrar (CXC) si es a crédito
               <br>• No se puede confirmar si hay productos en "Bajo Pedido"
@@ -1200,7 +1200,7 @@
 
         // Validación crítica: Verificar que API esté disponible
         if (typeof API === 'undefined') {
-          console.error('❌ [PEDIDO-DETALLE] Error crítico: api.js no se cargó correctamente');
+          console.error(' [PEDIDO-DETALLE] Error crítico: api.js no se cargó correctamente');
           const errorState = document.getElementById("errorState");
           const errorMessage = document.getElementById("errorMessage");
           const loadingState = document.getElementById("loadingState");
@@ -1248,7 +1248,7 @@
             const btnFactura = document.getElementById('btnGenerarFactura');
             const btnAjustarPedido = document.getElementById('btnAjustarPedido');
             
-            // ⚡ NEW: PDF button visibility logic based on role
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> NEW: PDF button visibility logic based on role
             const rolesConPDF = ['super_admin', 'superadmin', 'super admin', 'admin', 'finanzas', 'gerente_finanzas', 'inventarios'];
             const btnPDFFull = document.getElementById('btnPDFFull');
             const btnPDFSurtido = document.getElementById('btnPDFSurtido');
@@ -1344,11 +1344,11 @@
 
             // NUEVOS ESTADOS NORMALIZADOS (Sistema de 6 estados - Surtido Parcial ELIMINADO)
             if (estatusValor === "pendiente") estatusClass = "pedido-estatus-badge pendiente";
-            else if (estatusValor === "bajo pedido") estatusClass = "pedido-estatus-badge danger";           // 🔴 Rojo
-            else if (estatusValor === "combinado") estatusClass = "pedido-estatus-badge warning";           // 🟠 Naranja
-            else if (estatusValor === "completo") estatusClass = "pedido-estatus-badge warning";            // 🟡 Amarillo
-            else if (estatusValor === "listo para remisionar") estatusClass = "pedido-estatus-badge primary"; // 🔵 Azul
-            else if (estatusValor === "surtido completo") estatusClass = "pedido-estatus-badge success";    // 🟢 Verde
+            else if (estatusValor === "bajo pedido") estatusClass = "pedido-estatus-badge danger";           // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Rojo
+            else if (estatusValor === "combinado") estatusClass = "pedido-estatus-badge warning";           // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Naranja
+            else if (estatusValor === "completo") estatusClass = "pedido-estatus-badge warning";            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Amarillo
+            else if (estatusValor === "listo para remisionar") estatusClass = "pedido-estatus-badge primary"; // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Azul
+            else if (estatusValor === "surtido completo") estatusClass = "pedido-estatus-badge success";    // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Verde
             // LEGACY - Mapear viejo Surtido Parcial a warning
             else if (estatusValor === "surtido parcial" || estatusValor === "parcialmente surtido" || estatusValor === "parcialmente_surtido") estatusClass = "pedido-estatus-badge warning";
             // LEGACY FIN
@@ -1425,41 +1425,41 @@
             const puedeMarcarSurtido = ['inventarios', 'gerente_operaciones', 'jefe_almacen', 'admin', 'super_admin'].includes(currentRole);
             
             if (btnSurtir && puedeMarcarSurtido) {
-              // ⚡ FIXED BUTTON STATE LOGIC: Support incremental fulfillment
+              // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> FIXED BUTTON STATE LOGIC: Support incremental fulfillment
               // ENABLED states: Pendiente, Confirmado, Revision de Almacen, Surtido Parcial
               // BLOCKED states: Pendiente de Confirmación (waiting for finance), Surtido (already closed), Listo para Remisionar (waiting for finance)
               
               if (estaSurtido) {
                 // Already confirmed by finanzas - BLOCKED
-                btnSurtir.innerHTML = '✅ Pedido Surtido';
+                btnSurtir.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Pedido Surtido';
                 btnSurtir.style.background = '#10b981';
                 btnSurtir.disabled = true;
                 btnSurtir.style.display = 'inline-block';
                 btnSurtir.title = 'El pedido ya fue confirmado por Finanzas';
               } else if (estaPendienteConfirmacion || estaPedidoEsperandoFinanzas) {
                 // Sent to finance, waiting for confirmation - BLOCKED
-                btnSurtir.innerHTML = '⏳ Esperando Finanzas';
+                btnSurtir.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg> Esperando Finanzas';
                 btnSurtir.style.background = '#6c757d';
                 btnSurtir.disabled = true;
                 btnSurtir.style.display = 'inline-block';
                 btnSurtir.title = 'Esperando confirmación de Finanzas. No se pueden hacer cambios mientras tanto.';
               } else if (estaRevisionAlmacen) {
                 // Rejected by finance, needs correction - ENABLED
-                btnSurtir.innerHTML = '⚠️ Corregir y Reenviar';
+                btnSurtir.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Corregir y Reenviar';
                 btnSurtir.style.background = '#f59e0b';
                 btnSurtir.disabled = false;
                 btnSurtir.style.display = 'inline-block';
                 btnSurtir.title = 'El pedido fue rechazado por Finanzas. Corrija y reenvíe.';
               } else if (estatusValor === 'pendiente' || estatusValor === 'confirmado' || estaParcialmenteSurtido) {
                 // Can be marked as ready - ENABLED (includes Surtido Parcial for incremental fulfillment)
-                btnSurtir.innerHTML = '📦 Pedido surtido';
+                btnSurtir.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Pedido surtido';
                 btnSurtir.style.background = '#16a34a';
                 btnSurtir.disabled = false;
                 btnSurtir.style.display = 'inline-block';
                 btnSurtir.title = 'Marcar productos seleccionados como surtidos y enviar a Finanzas';
               } else {
                 // For any other status, show enabled by default
-                btnSurtir.innerHTML = '📦 Pedido surtido';
+                btnSurtir.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Pedido surtido';
                 btnSurtir.style.background = '#16a34a';
                 btnSurtir.disabled = false;
                 btnSurtir.style.display = 'inline-block';
@@ -1489,7 +1489,7 @@
                 prioridadBadge.style.display = esPrioritario ? 'inline-block' : 'none';
               }
               
-              btnPrioridad.innerHTML = esPrioritario ? '✓ Prioritario' : '⚠️ Marcar Prioritario';
+              btnPrioridad.innerHTML = esPrioritario ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Prioritario' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Marcar Prioritario';
               btnPrioridad.style.background = esPrioritario ? '#10b981' : '#dc2626';
               btnPrioridad.style.display = 'inline-block';
             } else if (btnPrioridad) {
@@ -1500,7 +1500,7 @@
               if (estaSurtido) {
                 // Already confirmed
                 if (btnConfirmar && puedeConfirmarFinanzas) {
-                  btnConfirmar.innerHTML = '✅ Confirmado';
+                  btnConfirmar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Confirmado';
                   btnConfirmar.style.background = '#10b981';
                   btnConfirmar.disabled = true;
                   btnConfirmar.style.display = 'inline-block';
@@ -1511,7 +1511,7 @@
               } else if (estaPendienteConfirmacion) {
                 // Ready to confirm or reject - validate permissions
                 if (btnConfirmar && puedeConfirmarFinanzas) {
-                  btnConfirmar.innerHTML = '✅ Confirmar Surtido';
+                  btnConfirmar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Confirmar Surtido';
                   btnConfirmar.style.background = '#0d6efd';
                   btnConfirmar.disabled = false;
                   btnConfirmar.style.display = 'inline-block';
@@ -1520,7 +1520,7 @@
                 }
                 
                 if (btnRechazar && puedeRechazarFinanzas) {
-                  btnRechazar.innerHTML = '↩️ Regresar a Almacén';
+                  btnRechazar.innerHTML = '↩ Regresar a Almacén';
                   btnRechazar.style.background = '#f59e0b';
                   btnRechazar.disabled = false;
                   btnRechazar.style.display = 'inline-block';
@@ -1539,7 +1539,7 @@
             
             // Update Generar PDF button text if order is fulfilled
             if (btnGenerarPDF && estaSurtido) {
-              btnGenerarPDF.innerHTML = '📄 Generar PDF';
+              btnGenerarPDF.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg> Generar PDF';
             }
 
             document.getElementById("pedidoMonto").textContent = formatCurrency(
@@ -1552,9 +1552,9 @@
 
             const contactoParts = [];
             if (pedido.cliente.email)
-              contactoParts.push(`📧 ${pedido.cliente.email}`);
+              contactoParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg> ${pedido.cliente.email}`);
             if (pedido.cliente.telefono)
-              contactoParts.push(`📞 ${pedido.cliente.telefono}`);
+              contactoParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg> ${pedido.cliente.telefono}`);
             document.getElementById("clienteContacto").innerHTML =
               contactoParts.join("<br>") || "Sin información de contacto";
 
@@ -1603,7 +1603,7 @@
             const currentUserRole = getUserRole();
             const isFinanzasRole = currentUserRole === 'finanzas' || currentUserRole === 'gerente_finanzas';
             
-            // ⚡ ORDENAMIENTO EXPLÍCITO: Surtido → Con Stock → Facturado → Bajo Pedido
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> ORDENAMIENTO EXPLÍCITO: Surtido → Con Stock → Facturado → Bajo Pedido
             
             // Función para determinar el orden de cada producto
             function getPrioridad(p) {
@@ -1623,7 +1623,7 @@
             // Ordenar productos usando la prioridad
             const productosToRender = productos.slice().sort((a, b) => getPrioridad(a) - getPrioridad(b));
             
-            console.log(`✅ [ORDEN FINAL] Productos ordenados. Primero: ${productosToRender[0]?.nombre}, Último: ${productosToRender[productosToRender.length-1]?.nombre}`);
+            console.log(` [ORDEN FINAL] Productos ordenados. Primero: ${productosToRender[0]?.nombre}, Último: ${productosToRender[productosToRender.length-1]?.nombre}`);
             
             const itemsContainer = document.getElementById("itemsContainer");
             itemsContainer.innerHTML = productosToRender
@@ -1648,7 +1648,7 @@
                   
                   console.log(`[Badge - FUENTE DE BD] SKU: ${item.sku} | estadoProducto: "${estadoProducto}" | cantidadSurtida: ${item.cantidadSurtida} | cantidadPaquetes: ${item.cantidadPaquetes}`);
                   
-                  // ✅ USAR LO QUE VIENE DE LA BD, PERO COMPLEMENTAR CON STOCK
+                  // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> USAR LO QUE VIENE DE LA BD, PERO COMPLEMENTAR CON STOCK
                   // Lógica: Si vino un estado explícito en BD, usarlo. Si es Pendiente/Vacío, determinar por stock
                   if (estadoProducto.toLowerCase() === 'facturado') {
                     badgeClass = 'badge-stock facturado';
@@ -1682,7 +1682,7 @@
                     // Si tiene otro valor en la BD, mostrar exactamente ese valor
                     badgeClass = 'badge-stock con-stock';
                     badgeText = estadoProducto.toUpperCase();
-                    console.warn(`⚠️ [Badge] Valor desconocido de BD: "${estadoProducto}"`);
+                    console.warn(` [Badge] Valor desconocido de BD: "${estadoProducto}"`);
                   }
                   
                   const isInventariosRole = getUserRole() === 'inventarios';
@@ -1694,7 +1694,7 @@
                   const puedeSeleccionar = (isInventariosRole && badgeText === 'CON STOCK') ||
                                           (isFinanzasRole && badgeText === 'SURTIDO');
                   
-                  // ⚡ FINANCE-ONLY STYLING: Apply gray layer only for finance roles
+                  // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> FINANCE-ONLY STYLING: Apply gray layer only for finance roles
                   // This creates visual separation between chargeable (bright) and informational (dimmed) items
                   const esBajoPedido = badgeText === 'BAJO PEDIDO';
                   const aplicarLayerGris = isFinanzasRole && esBajoPedido;
@@ -1705,7 +1705,7 @@
                 ${
                   item.imagenUrl
                     ? `<img src="${item.imagenUrl}" alt="${item.nombre}" class="item-image-placeholder" style="object-fit: cover; border-radius: 0.5rem;" />`
-                    : '<div class="item-image-placeholder">📦</div>'
+                    : '<div class="item-image-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>'
                 }
                 <div class="item-info">
                   <p class="item-name">${item.nombre}</p>
@@ -1747,7 +1747,7 @@
               )
               .join("");
 
-            // ⚡ CRITICAL: Add event listeners to checkboxes to save selection in REAL TIME
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> CRITICAL: Add event listeners to checkboxes to save selection in REAL TIME
             // This saves the selected items to sessionStorage as they're marked/unmarked
             const setupCheckboxListeners = () => {
               const checkboxes = document.querySelectorAll('.producto-surtir-checkbox');
@@ -1756,14 +1756,14 @@
                 const selectedCheckboxes = document.querySelectorAll('.producto-surtir-checkbox:checked');
                 const selectedIds = Array.from(selectedCheckboxes).map(cb => parseInt(cb.dataset.detalleId));
                 sessionStorage.setItem(`remision_items_${selectedOrderId}`, JSON.stringify(selectedIds));
-                console.log('💾 Productos seleccionados guardados:', selectedIds);
+                console.log(' Productos seleccionados guardados:', selectedIds);
               };
 
               checkboxes.forEach(checkbox => {
                 checkbox.addEventListener('change', saveSelectedItems);
               });
               
-              console.log(`✅ Listeners agregados a ${checkboxes.length} checkboxes`);
+              console.log(` Listeners agregados a ${checkboxes.length} checkboxes`);
             };
             
             setupCheckboxListeners();
@@ -1788,7 +1788,7 @@
             if (isFinanzasRole) {
               // Finanzas: Mostrar SOLO productos SURTIDOS en el total
               totalToShow = totalSurtidos;
-              console.log(`💰 [FINANZAS] Total solo surtidos: ${totalToShow} (${productosSurtidosParaTotal.length} productos surtidos, ${productos.length - productosSurtidosParaTotal.length} pendientes excluidos)`);
+              console.log(` [FINANZAS] Total solo surtidos: ${totalToShow} (${productosSurtidosParaTotal.length} productos surtidos, ${productos.length - productosSurtidosParaTotal.length} pendientes excluidos)`);
               
               // Mostrar resumen de cobro
               const resumenCard = document.getElementById('resumenCobroCard');
@@ -1901,7 +1901,7 @@
                 icon: "warning",
                 title: "¿Cancelar pedido?",
                 text:
-                  "⚠️ Se devolverán los productos al inventario y se enviará un correo de cancelación al cliente.",
+                  "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /> <path d='M12 9v4' /> <path d='M12 17h.01' /> </svg> Se devolverán los productos al inventario y se enviará un correo de cancelación al cliente.",
                 showCancelButton: true,
                 confirmButtonText: "Sí, cancelar",
                 cancelButtonText: "No, mantener",
@@ -1917,7 +1917,7 @@
                 icon: "question",
                 title: "¿Reactivar pedido?",
                 text:
-                  "⚠️ Se volverá a descontar el stock. Asegúrate de tener existencias.",
+                  "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /> <path d='M12 9v4' /> <path d='M12 17h.01' /> </svg> Se volverá a descontar el stock. Asegúrate de tener existencias.",
                 showCancelButton: true,
                 confirmButtonText: "Sí, reactivar",
                 cancelButtonText: "No, mantener cancelado",
@@ -2092,7 +2092,7 @@
           }
         };
 
-        // ⚡ REFACTORED: Funciones de generación de PDF con soporte para modos dinámicos
+        // <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z' /> </svg> REFACTORED: Funciones de generación de PDF con soporte para modos dinámicos
         window.descargarPDFPedidoDetalle = async function(mode = null) {
           if (!selectedOrderId) {
             showToast("No se pudo identificar el pedido", "error");
@@ -2135,11 +2135,11 @@
             // Build query params based on role and mode
             let queryParams = [];
             
-            // ⚡ CRITICAL: Add selected item IDs from current remision session
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> CRITICAL: Add selected item IDs from current remision session
             // These items were selected in the modal and saved to sessionStorage in REAL TIME
             const sessionItemsKey = `remision_items_${selectedOrderId}`;
             const sessionItems = sessionStorage.getItem(sessionItemsKey);
-            console.log('📋 PDF Generation - Session Check:', {
+            console.log(' PDF Generation - Session Check:', {
                 key: sessionItemsKey,
                 sessionItems: sessionItems,
                 selectedOrderId: selectedOrderId
@@ -2148,16 +2148,16 @@
             if (sessionItems) {
               try {
                 const itemIds = JSON.parse(sessionItems);
-                console.log('✅ Selected items found:', itemIds);
+                console.log(' Selected items found:', itemIds);
                 queryParams.push(`selectedItems=${itemIds.join(',')}`);
               } catch (e) {
-                console.warn('❌ Could not parse session items:', e);
+                console.warn(' Could not parse session items:', e);
               }
             } else {
-              console.warn('⚠️ No selected items in sessionStorage');
+              console.warn(' No selected items in sessionStorage');
             }
             
-            // ⚡ MODE PARAMETER: Add mode to query if specified (for cliente role)
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> MODE PARAMETER: Add mode to query if specified (for cliente role)
             // Backend will enforce role-based rules regardless
             if (mode) {
               queryParams.push(`mode=${mode}`);
@@ -2230,7 +2230,7 @@
             title: 'Información sobre la Factura',
             html: `
               <div style="text-align: left;">
-                <p><strong>⚠️ Importante:</strong></p>
+                <p><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Importante:</strong></p>
                 <ul style="margin-left: 1rem;">
                   <li>Esta factura incluye el <strong>IVA (16%)</strong> aplicable.</li>
                   <li>Es un documento interno para control administrativo.</li>
@@ -2438,9 +2438,9 @@
             // Recopilar todos los productos en estado 'Surtido' para devolver su stock
             const productosSurtidosIds = [];
             if (Array.isArray(productos) && productos.length > 0) {
-              console.log('🔍 [RECHAZAR] Total productos:', productos.length);
+              console.log(' [RECHAZAR] Total productos:', productos.length);
               productos.forEach(p => {
-                console.log('🔍 [RECHAZAR] Producto:', {
+                console.log(' [RECHAZAR] Producto:', {
                   detalleId: p.detalleId,
                   detalleid: p.detalleid,
                   estadoProducto: p.estadoProducto,
@@ -2453,7 +2453,7 @@
               });
             }
             
-            console.log('🔍 [RECHAZAR] IDs a enviar:', productosSurtidosIds);
+            console.log(' [RECHAZAR] IDs a enviar:', productosSurtidosIds);
 
             const response = await fetch(`${API_BASE_URL}/admin/pedidos/${selectedOrderId}/rechazar-finanzas`, {
               method: 'POST',
@@ -2623,7 +2623,7 @@
               }
 
               // Actualizar botón
-              btnToggle.innerHTML = data.prioritario ? '✓ Prioritario' : '⚠️ Marcar Prioritario';
+              btnToggle.innerHTML = data.prioritario ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Prioritario' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Marcar Prioritario';
               btnToggle.style.background = data.prioritario ? '#10b981' : '#dc2626';
 
               await Swal.fire({
@@ -2644,7 +2644,7 @@
           }
         };
 
-        // ⚡ FIXED: Function to toggle select all products (for inventarios and finanzas roles)
+        // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> FIXED: Function to toggle select all products (for inventarios and finanzas roles)
         // Only selects checkboxes that are actually visible
         window.toggleSelectAllProductos = function(checked) {
           const checkboxes = document.querySelectorAll('.producto-surtir-checkbox');
@@ -2680,7 +2680,7 @@
                   ? 'Seleccionar todos para confirmar'
                   : 'Seleccionar todos con stock';
               }
-              console.log(`✅ [SELECT ALL] Mostrando selector para ${checkboxes.length} productos (rol: ${userRole})`);
+              console.log(` [SELECT ALL] Mostrando selector para ${checkboxes.length} productos (rol: ${userRole})`);
             }
           }
         }

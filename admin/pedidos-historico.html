@@ -53,7 +53,7 @@
       .filter-input:focus {
         outline: none;
         border-color: var(--razo-orange);
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
       }
 
       .action-buttons {
@@ -110,7 +110,7 @@
           <div class="page-header" style="margin-bottom: 2rem;">
             <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
               <h1 style="margin: 0; font-size: 1.75rem; font-weight: 700; color: var(--razo-gray-dark);">
-                📚 Pedidos Históricos
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> </svg> Pedidos Históricos
               </h1>
             </div>
             <p style="margin: 0; color: var(--razo-gray-warm); font-size: 0.95rem;">
@@ -204,7 +204,7 @@
               </table>
             </div>
             <div id="emptyPedidos" class="empty-state" style="display: none; min-height: 300px;">
-              <div class="empty-state-icon">📦</div>
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
               <h3 class="empty-state-title">No hay pedidos históricos</h3>
               <p class="empty-state-text">Los pedidos completamente confirmados y entregados aparecerán aquí.</p>
             </div>
@@ -240,7 +240,7 @@
           pedidosTable.style.display = "none";
           emptyPedidos.style.display = "none";
 
-          // ✅ IMPORTANTE: Enviar parámetro showHistorico=true para obtener pedidos entregados
+          // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> IMPORTANTE: Enviar parámetro showHistorico=true para obtener pedidos entregados
           const response = await fetch(`${API_BASE_URL}/admin/pedidos?showHistorico=true`, {
             method: "GET",
             headers: {
@@ -327,14 +327,14 @@
                     style="padding: 0.5rem 1rem; font-size: 0.85rem; background: #17a2b8; color: white;"
                     onclick="generarRemision(${pedido.pedidoId})"
                     title="Generar remisión PDF">
-                    📄 Remisión
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg> Remisión
                   </button>
                   <button 
                     class="btn btn-danger" 
                     style="padding: 0.5rem 1rem; font-size: 0.85rem; background: #dc2626; color: white;"
                     onclick="generarFactura(${pedido.pedidoId})"
                     title="Generar factura PDF">
-                    🧾 Factura
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /> </svg> Factura
                   </button>
                 </div>
               </td>
@@ -387,11 +387,11 @@
         const estatusLower = (estatus || '').toLowerCase();
         const badges = {
           // NUEVOS ESTADOS NORMALIZADOS (Sistema de 6 estados - Surtido Parcial ELIMINADO)
-          'bajo pedido': '<span class="admin-badge danger">Bajo Pedido</span>',     // 🔴 Rojo
-          'combinado': '<span class="admin-badge warning">Combinado</span>',         // 🟠 Naranja
-          'completo': '<span class="admin-badge warning">Completo</span>',           // 🟡 Amarillo
-          'listo para remisionar': '<span class="admin-badge primary">Listo para Remisionar</span>', // 🔵 Azul
-          'surtido completo': '<span class="admin-badge success">Surtido Completo</span>', // 🟢 Verde
+          'bajo pedido': '<span class="admin-badge danger">Bajo Pedido</span>',     // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Rojo
+          'combinado': '<span class="admin-badge warning">Combinado</span>',         // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Naranja
+          'completo': '<span class="admin-badge warning">Completo</span>',           // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Amarillo
+          'listo para remisionar': '<span class="admin-badge primary">Listo para Remisionar</span>', // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Azul
+          'surtido completo': '<span class="admin-badge success">Surtido Completo</span>', // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> </svg> Verde
           
           // LEGACY/ANTIGUOS
           'surtido parcial': '<span class="admin-badge warning">Combinado</span>',  // Mapear viejo estado a warning

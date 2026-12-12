@@ -43,7 +43,7 @@
           <!-- Instructional Banner -->
           <div id="instructionalBanner" class="instructional-banner">
             <p>
-              💡 <strong>Auditoría de Inventario (Doble Ciego):</strong> Sistema de conteo doble ciego para auditorías de inventario. Crea sesiones de auditoría, registra conteos sin ver el stock actual y genera reportes PDF con discrepancias. Ideal para auditorías mensuales o anuales.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg> <strong>Auditoría de Inventario (Doble Ciego):</strong> Sistema de conteo doble ciego para auditorías de inventario. Crea sesiones de auditoría, registra conteos sin ver el stock actual y genera reportes PDF con discrepancias. Ideal para auditorías mensuales o anuales.
             </p>
             <button class="instructional-banner-close" title="Cerrar">
               ×
@@ -182,7 +182,7 @@
                     display: none;
                   "
                 >
-                  <strong>✓ Último registro:</strong> <span id="ultimoRegistroTexto">—</span>
+                  <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Último registro:</strong> <span id="ultimoRegistroTexto">—</span>
                 </div>
 
                 <!-- Loading Spinner -->
@@ -199,7 +199,7 @@
                 <!-- Estado Vacío -->
                 <div id="emptyShelf" style="display: none">
                   <div class="empty-state">
-                    <div class="empty-state-icon">📦</div>
+                    <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
                     <h3 class="empty-state-title">No se encontraron productos</h3>
                     <p class="empty-state-text">Prueba con otro término o ajusta los filtros.</p>
                   </div>
@@ -214,13 +214,13 @@
                   style="
                     display: none;
                     padding: 1rem 1.5rem;
-                    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+                    background: #2563eb;
                     color: white;
                     border-radius: 0.75rem;
                     margin-bottom: 1rem;
                     font-weight: 600;
                     text-align: center;
-                    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
                   "
                 >
                   <i class="bi bi-lock-fill" style="margin-right: 0.5rem;"></i>
@@ -512,7 +512,7 @@
 
       .inventory-card.registered {
         border: 2px solid #22c55e;
-        box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
       }
 
       .inventory-card-img {
@@ -568,7 +568,7 @@
       .inventory-qty-input:focus {
         outline: none;
         border-color: var(--razo-orange);
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
       }
 
       .inventory-register-btn {
@@ -663,8 +663,8 @@
         width: 100%;
         height: 100%;
         background-color: rgba(0, 0, 0, 0.6);
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
+
+
         justify-content: center;
         align-items: center;
         padding: 1rem;
@@ -748,7 +748,7 @@
 
       // MISIÓN 2: Función para limpiar completamente el estado de la sesión anterior
       const clearSessionState = () => {
-        console.log('🧹 [AISLAMIENTO] Limpiando estado de sesión anterior...');
+        console.log(' [AISLAMIENTO] Limpiando estado de sesión anterior...');
         
         // Limpiar datos de auditoría
         state.filas = [];
@@ -775,7 +775,7 @@
         }
         keysToRemove.forEach(key => localStorage.removeItem(key));
         
-        console.log('✅ [AISLAMIENTO] Estado limpiado correctamente');
+        console.log(' [AISLAMIENTO] Estado limpiado correctamente');
       };
 
       const getAdminDataForAudit = () => {
@@ -932,7 +932,7 @@
           );
 
           if (!resp.ok) {
-            console.error("❌ Respuesta no exitosa del servidor:");
+            console.error(" Respuesta no exitosa del servidor:");
             console.error("Status:", resp.status);
             console.error("Response data:", JSON.stringify(resp.data, null, 2));
             throw new Error(resp.data?.message || "Error al cargar catálogo");
@@ -942,7 +942,7 @@
             ? resp.data.data.resultados
             : [];
 
-          console.log(`✅ Catálogo cargado: ${resultados.length} variantes encontradas`);
+          console.log(` Catálogo cargado: ${resultados.length} variantes encontradas`);
 
           state.variantesPorProducto = new Map();
           state.varianteById = new Map();
@@ -988,10 +988,10 @@
             return p;
           });
 
-          console.log(`✅ Catálogo procesado: ${state.catalogo.length} productos únicos`);
+          console.log(` Catálogo procesado: ${state.catalogo.length} productos únicos`);
           applyFilters();
         } catch (e) {
-          console.error("❌ ERROR CRÍTICO cargando catálogo de productos:");
+          console.error(" ERROR CRÍTICO cargando catálogo de productos:");
           console.error("Error type:", e.constructor.name);
           console.error("Error message:", e.message);
           console.error("Error stack:", e.stack);
@@ -1189,7 +1189,7 @@
                   <div style="font-size: 0.8rem; color: var(--razo-gray-warm); margin-top: 0.25rem;">
                     SKU: <code>${escapeHtml(sku)}</code>
                   </div>
-                  ${isRegistered ? '<div style="margin-top: 0.25rem; color: #166534; font-weight: 700; font-size: 0.75rem;">✓ Registrado</div>' : ''}
+                  ${isRegistered ? '<div style="margin-top: 0.25rem; color: #166534; font-weight: 700; font-size: 0.75rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Registrado</div>' : ''}
                 </td>
                 <td style="text-align: center;">
                   <span style="font-weight: 700; color: ${stock > 0 ? '#059669' : '#dc2626'};">${stock}</span>
@@ -1542,8 +1542,8 @@
 
           const tdDetalle = document.createElement("td");
           if (f.estatusFila === "CONFLICTO") {
-            const aTxt = f.conteoA == null ? "🔒" : safeText(f.conteoA);
-            const bTxt = f.conteoB == null ? "🔒" : safeText(f.conteoB);
+            const aTxt = f.conteoA == null ? "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <rect width='18' height='11' x='3' y='11' rx='2' ry='2' /> <path d='M7 11V7a5 5 0 0 1 10 0v4' /> </svg>" : safeText(f.conteoA);
+            const bTxt = f.conteoB == null ? "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <rect width='18' height='11' x='3' y='11' rx='2' ry='2' /> <path d='M7 11V7a5 5 0 0 1 10 0v4' /> </svg>" : safeText(f.conteoB);
             tdDetalle.textContent = `A: ${aTxt} · B: ${bTxt}`;
           } else if (f.estatusFila === "VALIDADO") {
             tdDetalle.textContent = `Final: ${safeText(f.cantidadFinal)}`;
@@ -1599,12 +1599,12 @@
       const loadSesionDetailFromDB = async (sesionId) => {
         // Validación crítica: evitar llamadas con undefined
         if (!sesionId || !Number.isInteger(sesionId) || sesionId <= 0) {
-          console.warn(`⚠️ [VALIDACIÓN] sesionId inválido: ${sesionId}`);
+          console.warn(` [VALIDACIÓN] sesionId inválido: ${sesionId}`);
           return;
         }
         
         try {
-          console.log(`🔍 [DB QUERY] Cargando detalles frescos de sesión ${sesionId}...`);
+          console.log(` [DB QUERY] Cargando detalles frescos de sesión ${sesionId}...`);
           
           const resp = await apiCall(`/admin/auditoria-inventario/sesiones/${sesionId}`, {
             method: "GET"
@@ -1617,7 +1617,7 @@
 
           if (!resp.ok) {
             const errorMsg = resp.data?.message || "Error al cargar sesión";
-            console.error('❌ [SESIÓN ERROR]', { status: resp.status, error: errorMsg });
+            console.error(' [SESIÓN ERROR]', { status: resp.status, error: errorMsg });
             throw new Error(errorMsg);
           }
 
@@ -1636,11 +1636,11 @@
             if (agenteNombre && agenteNombre !== 'Sin Asignar') {
               agenteNombreEl.textContent = agenteNombre;
               agenteNombreEl.style.color = '#F97316';
-              console.log(`✅ [AGENTE CARGADO] ${agenteNombre} asignado a sesión ${sesionId}`);
+              console.log(` [AGENTE CARGADO] ${agenteNombre} asignado a sesión ${sesionId}`);
             } else {
               agenteNombreEl.textContent = 'Sin asignar';
               agenteNombreEl.style.color = '#dc2626';
-              console.log(`⚠️ [SIN AGENTE] Sesión ${sesionId} no tiene agente asignado`);
+              console.log(` [SIN AGENTE] Sesión ${sesionId} no tiene agente asignado`);
             }
           }
           
@@ -1653,7 +1653,7 @@
           state.sesionEstatus = sesion.estatus;
           
         } catch (error) {
-          console.error('❌ [ERROR CARGA SESIÓN]', error);
+          console.error(' [ERROR CARGA SESIÓN]', error);
           
           // MISIÓN 3: Manejo de errores con botón de reintentar
           let errorMessage = error.message || "Error al cargar detalles de la sesión";
@@ -1687,7 +1687,7 @@
                 onmouseover="this.style.background='#ea580c'"
                 onmouseout="this.style.background='#F97316'"
               >
-                🔄 Reintentar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /> </svg> Reintentar
               </button>
             `;
           }
@@ -1761,7 +1761,7 @@
 
           if (!resp.ok) {
             const errorMsg = resp.data?.message || resp.error || "Error al cargar dashboard";
-            console.error('❌ [DASHBOARD ERROR]', { status: resp.status, error: errorMsg });
+            console.error(' [DASHBOARD ERROR]', { status: resp.status, error: errorMsg });
             
             // Detectar errores específicos
             if (resp.status === 403) {
@@ -1775,21 +1775,21 @@
 
           // MISIÓN 2: Verificar que no cambió la sesión durante la carga
           if (state.sesionId !== targetSesionId) {
-            console.warn('⚠️ [RACE CONDITION] Sesión cambió durante carga, descartando datos');
+            console.warn(' [RACE CONDITION] Sesión cambió durante carga, descartando datos');
             return;
           }
 
           // Validar estructura de datos
           const data = resp.data?.data;
           if (!data || !data.sesion) {
-            console.error('❌ [INVALID DASHBOARD DATA]', resp.data);
+            console.error(' [INVALID DASHBOARD DATA]', resp.data);
             throw new Error("Datos de dashboard incompletos");
           }
 
-          console.log(`✅ [DASHBOARD] Cargado para sesión ${targetSesionId}`);
+          console.log(` [DASHBOARD] Cargado para sesión ${targetSesionId}`);
           renderDashboard(data);
         } catch (error) {
-          console.error('❌ [DASHBOARD LOAD ERROR]', error);
+          console.error(' [DASHBOARD LOAD ERROR]', error);
           
           // MISIÓN 4: Mensajes de error más descriptivos
           let errorMessage = error.message || "Error al cargar dashboard";
@@ -1866,7 +1866,7 @@
           // Esto asegura que los productos se muestren sin necesidad de recargar la página
           await loadProductCatalog();
           
-          console.log(`✅ [SESIÓN CREADA] Sesión #${sesion.sesion_id} seleccionada y cargada automáticamente`);
+          console.log(` [SESIÓN CREADA] Sesión #${sesion.sesion_id} seleccionada y cargada automáticamente`);
         } catch (error) {
           console.error(error);
           toast("error", error.message || "Error al crear sesión");
@@ -1976,7 +1976,7 @@
                   
                   // Marcar como seleccionado
                   this.style.borderColor = '#F97316';
-                  this.style.background = 'linear-gradient(135deg, #fff7ed 0%, #ffffff 100%)';
+                  this.style.background = '#ffffff';
                   this.querySelector('i').style.display = 'block';
                   
                   selectedAgenteId = parseInt(this.getAttribute('data-agente-id'));
@@ -2046,14 +2046,14 @@
 
           if (!resp.ok) {
             const errorMsg = resp.data?.message || resp.error || "No se pudo asignar el agente";
-            console.error('❌ [API ERROR]', { status: resp.status, error: errorMsg, data: resp.data });
+            console.error(' [API ERROR]', { status: resp.status, error: errorMsg, data: resp.data });
             throw new Error(errorMsg);
           }
 
           // Validar que la respuesta tenga los datos esperados
           const data = resp.data?.data;
           if (!data || !data.agenteId || !data.agenteNombre) {
-            console.error('❌ [INVALID RESPONSE]', resp.data);
+            console.error(' [INVALID RESPONSE]', resp.data);
             throw new Error("Respuesta del servidor incompleta. La asignación puede no haberse guardado.");
           }
           
@@ -2072,10 +2072,10 @@
 
           toast("success", "Agente asignado correctamente");
 
-          console.log(`✅ [PERSISTENCIA CONFIRMADA] Agente ${data.agenteNombre} asignado a sesión ${state.sesionId} y verificado en DB`);
+          console.log(` [PERSISTENCIA CONFIRMADA] Agente ${data.agenteNombre} asignado a sesión ${state.sesionId} y verificado en DB`);
 
         } catch (error) {
-          console.error('❌ [ERROR ASIGNACIÓN]', error);
+          console.error(' [ERROR ASIGNACIÓN]', error);
           
           // MISIÓN 4: Mensajes de error específicos
           let errorMessage = error.message || "No se pudo asignar el agente.";
@@ -2152,11 +2152,11 @@
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(logoImg, 0, 0);
                 logoImgData = canvas.toDataURL('image/png');
-                console.log('✅ Logo cargado correctamente');
+                console.log(' Logo cargado correctamente');
                 resolve();
               };
               logoImg.onerror = () => {
-                console.warn('⚠️ No se pudo cargar el logo, continuando sin él');
+                console.warn(' No se pudo cargar el logo, continuando sin él');
                 resolve();
               };
               setTimeout(() => resolve(), 2000);
@@ -2380,12 +2380,12 @@
 
         let confirmText = `¿Deseas cerrar esta sesión de inventario?<br><br>`;
         confirmText += `<strong>Resumen:</strong><br>`;
-        confirmText += `✅ ${validados} producto(s) validado(s)<br>`;
+        confirmText += `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> ${validados} producto(s) validado(s)<br>`;
         if (conflictos > 0) {
-          confirmText += `⚠️ ${conflictos} producto(s) en conflicto<br>`;
+          confirmText += `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> ${conflictos} producto(s) en conflicto<br>`;
         }
         if (pendientes > 0) {
-          confirmText += `⏳ ${pendientes} producto(s) pendientes<br>`;
+          confirmText += `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg> ${pendientes} producto(s) pendientes<br>`;
         }
         confirmText += `<br><small style="color: #6b7280;">Una vez cerrada, la sesión no permitirá más ediciones y podrás generar el reporte PDF.</small>`;
 
@@ -2560,7 +2560,7 @@
         // MISIÓN 1: Limpiar formato compuesto si existe (ej: "1:1" -> "1")
         if (val && val.includes(':')) {
           val = val.split(':')[0];
-          console.warn(`⚠️ [FORMATO CORREGIDO] Valor compuesto detectado, usando solo ID: ${val}`);
+          console.warn(` [FORMATO CORREGIDO] Valor compuesto detectado, usando solo ID: ${val}`);
         }
         
         // Limpiar estado antes de cambiar de sesión
@@ -2568,7 +2568,7 @@
         
         if (!val) {
           state.sesionId = null;
-          console.log('🔄 [CAMBIO SESIÓN] Sesión deseleccionada');
+          console.log(' [CAMBIO SESIÓN] Sesión deseleccionada');
           
           const agenteNombreEl = document.getElementById('agenteAsignadoNombre');
           const btnAsignar = document.getElementById('btnAsignarAgente');
@@ -2587,12 +2587,12 @@
         
         // MISIÓN 1: Validación estricta del ID parseado
         if (!Number.isInteger(newSesionId) || newSesionId <= 0) {
-          console.error(`❌ [ERROR PARSING] sesionId inválido: ${val} -> ${newSesionId}`);
+          console.error(` [ERROR PARSING] sesionId inválido: ${val} -> ${newSesionId}`);
           toast('error', 'ID de sesión inválido');
           return;
         }
         
-        console.log(`🔄 [CAMBIO SESIÓN] De ${state.sesionId} a ${newSesionId}`);
+        console.log(` [CAMBIO SESIÓN] De ${state.sesionId} a ${newSesionId}`);
         
         state.sesionId = newSesionId;
         
@@ -2660,17 +2660,17 @@
           btnOperador.classList.remove('active');
           btnAuditor.classList.add('active');
           
-          console.log('🔄 [TAB SWITCH] Cambiando a Modo Auditor');
+          console.log(' [TAB SWITCH] Cambiando a Modo Auditor');
           
           // 3. Cargar datos frescos del dashboard
           if (state.sesionId) {
-            console.log(`📊 [AUDITOR MODE] Cargando dashboard fresco para sesión ${state.sesionId}`);
+            console.log(` [AUDITOR MODE] Cargando dashboard fresco para sesión ${state.sesionId}`);
             loadDashboard().catch(err => {
               console.error('Error al cargar dashboard:', err);
               toast('error', 'Error al cargar el dashboard');
             });
           } else {
-            console.warn('⚠️ [AUDITOR MODE] No hay sesión seleccionada');
+            console.warn(' [AUDITOR MODE] No hay sesión seleccionada');
             toast('warning', 'Selecciona una sesión primero');
           }
         } else {
@@ -2681,7 +2681,7 @@
           btnAuditor.classList.remove('active');
           btnOperador.classList.add('active');
           
-          console.log('🔄 [TAB SWITCH] Cambiando a Modo Operador');
+          console.log(' [TAB SWITCH] Cambiando a Modo Operador');
         }
       }
       
@@ -2699,9 +2699,9 @@
           cambiarVistaInventario('auditor');
         });
         
-        console.log('✅ [INIT] Sistema de tabs manual inicializado correctamente');
+        console.log(' [INIT] Sistema de tabs manual inicializado correctamente');
       } else {
-        console.error('❌ [INIT] No se encontraron todos los elementos necesarios para tabs');
+        console.error(' [INIT] No se encontraron todos los elementos necesarios para tabs');
       }
 
       updateControls();

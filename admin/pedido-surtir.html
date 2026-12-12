@@ -25,12 +25,12 @@
       }
 
       .picking-header {
-        background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+        background: #FB923C;
         color: white;
         padding: 2rem;
         border-radius: 12px;
         margin-bottom: 2rem;
-        box-shadow: 0 4px 6px rgba(249, 115, 22, 0.1);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.12);
       }
 
       .picking-header h1 {
@@ -92,7 +92,7 @@
       }
 
       .progress-bar {
-        background: linear-gradient(90deg, #16A34A 0%, #22C55E 100%);
+        background: #22C55E;
         height: 100%;
         transition: width 0.3s ease;
       }
@@ -219,7 +219,7 @@
       .btn-primary:hover:not(:disabled) {
         background: #EA580C;
         transform: translateY(-1px);
-        box-shadow: 0 4px 6px rgba(249, 115, 22, 0.2);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.12);
       }
 
       .btn-secondary {
@@ -239,7 +239,7 @@
       .btn-success:hover:not(:disabled) {
         background: #15803D;
         transform: translateY(-1px);
-        box-shadow: 0 4px 6px rgba(22, 163, 74, 0.2);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.12);
       }
 
       .btn:disabled {
@@ -294,7 +294,7 @@
           <div class="picking-container">
             <!-- Header -->
             <div class="picking-header">
-              <h1>🎯 Pedido Surtido #<span id="pedidoNumero">...</span></h1>
+              <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /> </svg> Pedido Surtido #<span id="pedidoNumero">...</span></h1>
               <p>Marca los productos que has separado físicamente del almacén</p>
             </div>
 
@@ -305,15 +305,15 @@
                 <div class="stat-value" id="statTotal">0</div>
               </div>
               <div class="stat-card success">
-                <div class="stat-label">✓ Separados</div>
+                <div class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Separados</div>
                 <div class="stat-value" id="statSeparados">0</div>
               </div>
               <div class="stat-card warning">
-                <div class="stat-label">⏳ Pendientes</div>
+                <div class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg> Pendientes</div>
                 <div class="stat-value" id="statPendientes">0</div>
               </div>
               <div class="stat-card danger">
-                <div class="stat-label">📦 Backorder</div>
+                <div class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Backorder</div>
                 <div class="stat-value" id="statBackorder">0</div>
               </div>
             </div>
@@ -365,17 +365,17 @@
                   ← Volver a Pedidos
                 </button>
                 <button class="btn btn-primary" id="btnMarcarTodos" onclick="marcarTodosComoSeparados()">
-                  ✓ Marcar Todos como Separados
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Marcar Todos como Separados
                 </button>
                 <button class="btn btn-success" id="btnEnviarFinanzas" onclick="mostrarModalVerificacion()" disabled>
-                  ✅ Enviar a Finanzas
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Enviar a Finanzas
                 </button>
               </div>
             </div>
 
             <!-- Empty State -->
             <div id="emptyState" class="empty-state" style="display: none;">
-              <div class="empty-state-icon">📦</div>
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
               <h3>No hay productos para surtir</h3>
               <p>Este pedido no tiene productos disponibles para separación</p>
               <button class="btn btn-secondary" onclick="window.location.href='/admin/pedidos.html'" style="margin-top: 1rem;">
