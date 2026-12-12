@@ -425,18 +425,18 @@
             estado_id: parseInt(estado_id, 10)
           };
 
-          console.log('📤 Enviando datos de registro:', { ...formData, password: '***' });
+          console.log(' Enviando datos de registro:', { ...formData, password: '***' });
           const response = await API.registroCliente(formData);
-          console.log('📥 Respuesta recibida:', response);
+          console.log(' Respuesta recibida:', response);
 
           if (response.ok && response.data && response.data.success) {
-            console.log('✅ Registro exitoso, procesando respuesta...');
+            console.log(' Registro exitoso, procesando respuesta...');
             
             // Extract token and user data from response
             const responseData = response.data.data;
             
             if (!responseData) {
-              console.error('❌ Respuesta sin datos:', response.data);
+              console.error(' Respuesta sin datos:', response.data);
               Swal.fire({
                 title: 'Error',
                 text: 'Error al procesar la respuesta del servidor. Por favor intenta nuevamente.',
@@ -451,7 +451,7 @@
             const refreshToken = responseData.refreshToken;
             const usuario = responseData.cliente;
 
-            console.log('🔑 Tokens recibidos:', {
+            console.log(' Tokens recibidos:', {
               hasAccessToken: !!accessToken,
               hasRefreshToken: !!refreshToken,
               hasUsuario: !!usuario
@@ -459,7 +459,7 @@
 
             // Validate tokens before saving
             if (!accessToken || typeof accessToken !== 'string' || accessToken.split('.').length !== 3) {
-              console.error('❌ Access token inválido recibido en registro:', accessToken);
+              console.error(' Access token inválido recibido en registro:', accessToken);
               Swal.fire({
                 title: 'Error',
                 text: 'Error al procesar la respuesta del servidor. Por favor intenta nuevamente.',
@@ -473,10 +473,10 @@
             // Save auth data using AuthManager if available, otherwise use legacy method
             try {
               if (typeof AuthManager !== 'undefined' && AuthManager && typeof AuthManager.saveTokens === 'function') {
-                console.log('💾 Guardando tokens con AuthManager...');
+                console.log(' Guardando tokens con AuthManager...');
                 AuthManager.saveTokens(accessToken, refreshToken, usuario, 'cliente');
               } else {
-                console.log('💾 Guardando tokens con método legacy...');
+                console.log(' Guardando tokens con método legacy...');
                 // Use the saveAuthData from api.js which expects (token, userData)
                 localStorage.setItem('razoconnect_token', accessToken);
                 localStorage.setItem('razoconnect_user', JSON.stringify(usuario));
@@ -485,9 +485,9 @@
                   localStorage.setItem('razoconnect_refresh_token', refreshToken);
                 }
               }
-              console.log('✅ Tokens guardados exitosamente');
+              console.log(' Tokens guardados exitosamente');
             } catch (saveError) {
-              console.error('❌ Error al guardar tokens:', saveError);
+              console.error(' Error al guardar tokens:', saveError);
               Swal.fire({
                 title: 'Error',
                 text: 'Error al guardar la sesión. Por favor intenta nuevamente.',
@@ -581,7 +581,7 @@
             }
           }
         } catch (error) {
-          console.error("❌ Error en registro:", error);
+          console.error(" Error en registro:", error);
           console.error("Stack trace:", error.stack);
           
           let errorMessage = 'No se pudo conectar con el servidor. Por favor, verifica tu conexión a internet e intenta nuevamente.';
