@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> Guardia de estado - ejecutar PRIMERO -->
     <script src="/js/auth-guard-estado.js"></script>
     <title>Mi Carrito - RazoConnect</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
@@ -72,13 +72,13 @@
         padding: 1rem 1.25rem;
         cursor: pointer;
         transition: all 0.25s ease;
-        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.12);
       }
 
       .direccion-option:hover {
         border-color: var(--primary-color);
         transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.12);
       }
 
       .direccion-option.selected {
@@ -189,13 +189,13 @@
 
       .size-option-button:hover {
         border-color: #111827;
-        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.28);
         transform: translateY(-1px);
       }
 
       .size-option-selected {
         border-color: #111827;
-        box-shadow: 0 0 0 2px #111827;
+        box-shadow: 0 0 0 2px rgba(0,0,0,0.28);
         background: #111827;
         color: #ffffff;
       }
@@ -284,18 +284,18 @@
         gap: 0.65rem;
         cursor: pointer;
         transition: all 0.25s ease;
-        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.12);
       }
 
       .payment-option-card:hover {
         border-color: var(--razo-orange);
-        box-shadow: 0 12px 32px rgba(249, 115, 22, 0.15);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.12);
       }
 
       .payment-option-card.selected {
         border-color: var(--razo-orange);
-        background: linear-gradient(135deg, #fff7ed 0%, #fff 100%);
-        box-shadow: 0 18px 36px rgba(249, 115, 22, 0.2);
+        background: #fff;
+        box-shadow: 0 18px 36px rgba(0,0,0,0.12);
       }
 
       .payment-option-card.disabled {
@@ -404,22 +404,22 @@
 
       .credit-capacity-fill {
         height: 100%;
-        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        background: #059669;
         border-radius: 3px;
         transition: width 0.4s ease;
       }
 
       .credit-capacity-fill.medium {
-        background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+        background: #d97706;
       }
 
       .credit-capacity-fill.low {
-        background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+        background: #dc2626;
       }
 
       /* Estado activo mejorado para Crédito Razo */
       #paymentOptionCredito.selected {
-        background: linear-gradient(135deg, #fff7ed 0%, #fffbf5 100%);
+        background: #fffbf5;
       }
 
       #paymentOptionCredito.selected .credit-amount-value {
@@ -597,7 +597,7 @@
         border-radius: 1rem;
         padding: 1.25rem;
         background: #ffffff;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
         display: none;
         flex-direction: column;
         gap: 1rem;
@@ -650,7 +650,7 @@
       .mp-form-field input:focus {
         outline: none;
         border-color: var(--razo-orange);
-        box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+        box-shadow: 0 0 0 2px rgba(0,0,0,0.28);
       }
 
       .mp-inline-fields {
@@ -684,7 +684,7 @@
 
       <!-- Empty State -->
       <div id="emptyState" class="empty-state cart-empty-state">
-        <div class="empty-state-icon">🛒</div>
+        <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /> </svg></div>
         <h2 class="empty-state-title">Tu carrito está vacío</h2>
         <p class="empty-state-text">Agrega productos para comenzar tu compra</p>
         <a href="/tienda/catalogo.html" class="btn btn-primary">Ver productos</a>
@@ -768,7 +768,7 @@
             </div>
 
             <div class="alert alert-info mt-3 cart-info-alert">
-              💡 <strong>Nota:</strong> Los precios son por paquete. Cada
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg> <strong>Nota:</strong> Los precios son por paquete. Cada
               paquete contiene múltiples piezas según el producto.
             </div>
           </div>
@@ -779,7 +779,7 @@
     <!-- Modal: Success -->
     <div id="modalSuccess" class="modal">
       <div class="modal-content modal-success-content">
-        <div class="modal-success-icon">✅</div>
+        <div class="modal-success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></div>
         <h2 class="modal-success-title">
           ¡Pedido confirmado!
         </h2>
@@ -810,7 +810,7 @@
       <div class="modal-content modal-eliminar-content modal-bg-white">
         <div class="modal-eliminar-body">
           <div class="modal-eliminar-icon-wrapper">
-            🗑️
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </svg>
           </div>
           <h2 class="modal-eliminar-title">
             ¿Eliminar producto?
@@ -886,7 +886,7 @@
                   data-method="mercadopago"
                 >
                   <div class="payment-option-top">
-                    <div class="payment-option-icon payment-option-mercadopago-icon-disabled">💳</div>
+                    <div class="payment-option-icon payment-option-mercadopago-icon-disabled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> </svg></div>
                     <input
                       type="radio"
                       name="metodo_pago"
@@ -898,7 +898,7 @@
                     <h5 class="payment-option-mercadopago-title-disabled">Mercado Pago</h5>
                     <p class="payment-option-mercadopago-text-disabled">Paga con tarjeta o saldo digital y recibe confirmación inmediata.</p>
                     <div class="payment-option-mercadopago-warning">
-                      ⚠️ <strong>Temporalmente no disponible.</strong><br>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> <strong>Temporalmente no disponible.</strong><br>
                       Por favor, utiliza Crédito Razo o transferencia.
                     </div>
                   </div>
@@ -913,7 +913,7 @@
                   data-method="credito"
                 >
                   <div class="payment-option-top">
-                    <div class="payment-option-icon">🏬</div>
+                    <div class="payment-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg></div>
                     <input type="radio" name="metodo_pago" value="credito" checked />
                   </div>
                   <div class="payment-option-content">
@@ -935,7 +935,7 @@
                   data-method="transferencia"
                 >
                   <div class="payment-option-top">
-                    <div class="payment-option-icon">🏦</div>
+                    <div class="payment-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /> </svg></div>
                     <input
                       type="radio"
                       name="metodo_pago"
@@ -957,7 +957,7 @@
                   data-method="contra_entrega"
                 >
                   <div class="payment-option-top">
-                    <div class="payment-option-icon">🚚</div>
+                    <div class="payment-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /> </svg></div>
                     <input
                       type="radio"
                       name="metodo_pago"
@@ -1071,7 +1071,7 @@
                   <!-- Alerta informativa sobre cargo diferido -->
                   <div class="alert alert-info credit-info-alert">
                     <div>
-                      <div class="credit-info-icon">ℹ️</div>
+                      <div class="credit-info-icon">ℹ</div>
                       <div>
                         <strong>Información importante sobre el cargo a crédito</strong>
                         <p>
@@ -1170,7 +1170,7 @@
                 <section class="payment-info-card" id="info-contra-entrega">
                   <div class="alert alert-warning contra-entrega-alert">
                     <div>
-                      <div class="contra-entrega-alert-icon">⚠️</div>
+                      <div class="contra-entrega-alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></div>
                       <div>
                         <strong>Nota importante sobre el pago contra entrega</strong>
                         <p>
@@ -2210,13 +2210,13 @@
             }
             const metodo = (radio.value || "").toLowerCase();
             
-            // ⚠️ BLOQUEO TEMPORAL DE MERCADO PAGO
+            // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> BLOQUEO TEMPORAL DE MERCADO PAGO
             if (metodo === "mercadopago") {
               if (typeof Swal !== "undefined" && Swal?.fire) {
                 await Swal.fire({
                   icon: "warning",
                   title: "Método de pago no disponible",
-                  html: "<p>Estamos actualizando nuestra plataforma de pagos.</p><p><strong>Por ahora, selecciona otro método de pago:</strong></p><ul style='text-align: left; margin-top: 1rem;'><li>💳 Crédito Razo</li><li>🏦 Transferencia bancaria</li></ul>",
+                  html: "<p>Estamos actualizando nuestra plataforma de pagos.</p><p><strong>Por ahora, selecciona otro método de pago:</strong></p><ul style='text-align: left; margin-top: 1rem;'><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <rect width='20' height='14' x='2' y='5' rx='2' /> <line x1='2' x2='22' y1='10' y2='10' /> </svg> Crédito Razo</li><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <line x1='3' x2='21' y1='22' y2='22' /> <line x1='6' x2='6' y1='18' y2='11' /> <line x1='10' x2='10' y1='18' y2='11' /> <line x1='14' x2='14' y1='18' y2='11' /> <line x1='18' x2='18' y1='18' y2='11' /> <polygon points='12 2 20 7 4 7' /> </svg> Transferencia bancaria</li></ul>",
                   confirmButtonText: "Entendido",
                   confirmButtonColor: "#F97316",
                 });
@@ -2245,14 +2245,14 @@
                 return;
               }
               
-              // ⚠️ BLOQUEO ADICIONAL: Mostrar alerta incluso si intentan hacer clic en la tarjeta deshabilitada
+              // <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /> <path d='M12 9v4' /> <path d='M12 17h.01' /> </svg> BLOQUEO ADICIONAL: Mostrar alerta incluso si intentan hacer clic en la tarjeta deshabilitada
               const metodo = (radio.value || "").toLowerCase();
               if (metodo === "mercadopago") {
                 if (typeof Swal !== "undefined" && Swal?.fire) {
                   Swal.fire({
                     icon: "warning",
                     title: "Método de pago no disponible",
-                    html: "<p>Estamos actualizando nuestra plataforma de pagos.</p><p><strong>Por ahora, selecciona otro método de pago:</strong></p><ul style='text-align: left; margin-top: 1rem;'><li>💳 Crédito Razo</li><li>🏦 Transferencia bancaria</li></ul>",
+                    html: "<p>Estamos actualizando nuestra plataforma de pagos.</p><p><strong>Por ahora, selecciona otro método de pago:</strong></p><ul style='text-align: left; margin-top: 1rem;'><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <rect width='20' height='14' x='2' y='5' rx='2' /> <line x1='2' x2='22' y1='10' y2='10' /> </svg> Crédito Razo</li><li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <line x1='3' x2='21' y1='22' y2='22' /> <line x1='6' x2='6' y1='18' y2='11' /> <line x1='10' x2='10' y1='18' y2='11' /> <line x1='14' x2='14' y1='18' y2='11' /> <line x1='18' x2='18' y1='18' y2='11' /> <polygon points='12 2 20 7 4 7' /> </svg> Transferencia bancaria</li></ul>",
                     confirmButtonText: "Entendido",
                     confirmButtonColor: "#F97316",
                   });
@@ -2397,7 +2397,7 @@
 
         const conflictBadge = conflictInfo
           ? `<div style="margin-top: 0.5rem; padding: 0.4rem 0.6rem; border-radius: 0.5rem; background: #fee2e2; color: #b91c1c; font-size: 0.75rem;">
-              ⚠ Stock combinado excedido: intentas ${conflictInfo.totalPiezas} piezas y solo hay ${conflictInfo.stock}.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Stock combinado excedido: intentas ${conflictInfo.totalPiezas} piezas y solo hay ${conflictInfo.stock}.
             </div>`
           : "";
 
@@ -2408,7 +2408,7 @@
           item.imagenPrincipal?.alt || producto.nombreProducto || "Variante";
 
         const conflictBorder = conflictInfo
-          ? "border: 1px solid #f97373; box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.2);"
+          ? "border: 1px solid #f97373; box-shadow: 0 0 0 1px rgba(0,0,0,0.28);"
           : "";
 
         return `
@@ -2497,7 +2497,7 @@
             title="Eliminar producto"
             onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 4px 8px rgba(220,38,38,0.3)'"
             onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.1)'"
-          >🗑️</button>
+          ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </svg></button>
         </div>
       `;
       }
@@ -2882,7 +2882,7 @@
               const emptyStateDiv = emptyState;
               emptyStateDiv.innerHTML = `
                 <div style="text-align: center; padding: 3rem 1rem;">
-                  <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                  <div style="font-size: 4rem; margin-bottom: 1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /> </svg></div>
                   <h3 style="color: #111827; margin-bottom: 1rem;">Tienes ${guestCart.length} producto(s) en tu carrito</h3>
                   <p style="color: #6b7280; margin-bottom: 2rem;">
                     <strong>Inicia sesión o regístrate</strong> para continuar con tu compra y finalizar tu pedido.
@@ -2896,7 +2896,7 @@
               const emptyStateDiv = emptyState;
               emptyStateDiv.innerHTML = `
                 <div style="text-align: center; padding: 3rem 1rem;">
-                  <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                  <div style="font-size: 4rem; margin-bottom: 1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /> </svg></div>
                   <h3 style="color: #111827; margin-bottom: 1rem;">Tu carrito está vacío</h3>
                   <p style="color: #6b7280; margin-bottom: 2rem;">
                     Explora nuestro catálogo y agrega productos a tu carrito.
@@ -2936,14 +2936,14 @@
                 const todosConStock  = resumen.every((i) => i.backorder === 0 && i.surtida > 0);
                 const todosSinStock  = resumen.every((i) => i.surtida === 0);
                 const estatus = todosConStock ? "Completo" : todosSinStock ? "Bajo pedido" : "Combinado";
-                console.group(`🛒 Estatus esperado del pedido: %c${estatus}`,
+                console.group(` Estatus esperado del pedido: %c${estatus}`,
                   `font-weight:700;color:${estatus === "Completo" ? "#16a34a" : estatus === "Bajo pedido" ? "#b45309" : "#0369a1"}`);
                 console.table(resumen.map((i) => ({
                   SKU: i.sku,
                   Producto: i.nombre,
                   "Surtida (paq)": i.surtida,
                   "Backorder (paq)": i.backorder,
-                  Estado: i.backorder === 0 && i.surtida > 0 ? "✅ Con stock" : i.surtida === 0 ? "⛔ Sin stock" : "⚠️ Parcial",
+                  Estado: i.backorder === 0 && i.surtida > 0 ? "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M21.801 10A10 10 0 1 1 17 3.335' /> <path d='m9 11 3 3L22 4' /> </svg> Con stock" : i.surtida === 0 ? "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m15 9-6 6' /> <path d='M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z' /> <path d='m9 9 6 6' /> </svg> Sin stock" : "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' /> <path d='M12 9v4' /> <path d='M12 17h.01' /> </svg> Parcial",
                 })));
                 console.groupEnd();
               })(carritoData.items);
@@ -3007,7 +3007,7 @@
                     <span>${d.receptor}</span>
                     ${
                       d.etiqueta
-                        ? `<span class="direccion-etiqueta">📍 ${d.etiqueta}</span>`
+                        ? `<span class="direccion-etiqueta"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0' /> <circle cx='12' cy='10' r='3' /> </svg> ${d.etiqueta}</span>`
                         : ""
                     }
                   </div>
@@ -3072,13 +3072,13 @@
             const data = await response.json();
             const agenteId = data?.data?.agenteid || data?.data?.agenteId || null;
             clienteTieneAgente = agenteId !== null && agenteId !== undefined;
-            console.log('✅ Cliente tiene agente asignado:', clienteTieneAgente, 'AgenteID:', agenteId);
+            console.log(' Cliente tiene agente asignado:', clienteTieneAgente, 'AgenteID:', agenteId);
           } else {
-            console.warn('⚠️ Error al verificar agente:', response.status);
+            console.warn(' Error al verificar agente:', response.status);
             clienteTieneAgente = false;
           }
         } catch (error) {
-          console.error('❌ Error checking agent status:', error);
+          console.error(' Error checking agent status:', error);
           clienteTieneAgente = false;
         }
       }
@@ -3113,7 +3113,7 @@
 
         // CRITICAL FIX: Prevent double-submission with immediate button disable
         if (isConfirmingPedido) {
-          console.warn("⚠️ [DOUBLE-CLICK PREVENTED] Pedido ya está siendo procesado");
+          console.warn(" [DOUBLE-CLICK PREVENTED] Pedido ya está siendo procesado");
           return;
         }
         
@@ -3440,8 +3440,8 @@
         width: 100%;
         height: 100%;
         background-color: rgba(0, 0, 0, 0.6);
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
+
+
         justify-content: center;
         align-items: center;
         padding: 1rem;

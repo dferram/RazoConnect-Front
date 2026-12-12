@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> Guardia de estado - ejecutar PRIMERO -->
     <script src="/js/auth-guard-estado.js"></script>
     <title>Productos - RazoConnect</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
@@ -56,7 +56,7 @@
           "
         >
           <a href="/tienda/carrito.html" class="cart-modern" title="Ver carrito">
-            🛒
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /> </svg>
             <span class="sr-only">Ver carrito</span>
           </a>
 
@@ -226,7 +226,7 @@
 
           <!-- Empty State -->
           <div id="emptyState" class="empty-state" style="display: none">
-            <div class="empty-state-icon">📦</div>
+            <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
             <h2 class="empty-state-title">No hay productos disponibles</h2>
             <p class="empty-state-text">
               Vuelve pronto para ver nuestros nuevos productos
@@ -471,7 +471,7 @@
         const params = new URLSearchParams();
         const filtros = obtenerFiltrosSeleccionados();
 
-        // ✅ MISIÓN 1: Enviar categoría al backend
+        // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> MISIÓN 1: Enviar categoría al backend
         if (categoriaSeleccionada !== null && categoriaSeleccionada > 0) {
           params.append("categoria", categoriaSeleccionada);
         }
@@ -520,7 +520,7 @@
         chip.style.gap = "0.35rem";
 
         const close = document.createElement("span");
-        close.textContent = "✕";
+        close.textContent = "";
         close.style.fontSize = "0.75rem";
         chip.appendChild(close);
 
@@ -676,17 +676,17 @@
         };
 
         const categoriaEmojis = {
-          "ropa dama": "👗",
-          "ropa caballero": "👔",
-          accesorios: "👜",
-          calzado: "👟",
-          infantil: "👶",
+          "ropa dama": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <circle cx='12' cy='5' r='1' /> <path d='m9 20 3-6 3 6' /> <path d='m6 8 6 2 6-2' /> <path d='M12 10v4' /> </svg>",
+          "ropa caballero": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <circle cx='12' cy='5' r='1' /> <path d='m9 20 3-6 3 6' /> <path d='m6 8 6 2 6-2' /> <path d='M12 10v4' /> </svg>",
+          accesorios: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z' /> <path d='M3 6h18' /> <path d='M16 10a4 4 0 0 1-8 0' /> </svg>",
+          calzado: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z' /> <path d='M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z' /> <path d='M16 17h4' /> <path d='M4 13h4' /> </svg>",
+          infantil: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' /> <circle cx='9' cy='7' r='4' /> <path d='M22 21v-2a4 4 0 0 0-3-3.87' /> <path d='M16 3.13a4 4 0 0 1 0 7.75' /> </svg>",
         };
 
         const categoriaNombre = producto.categoria?.nombre
           ? producto.categoria.nombre.toLowerCase()
           : "";
-        const emoji = categoriaEmojis[categoriaNombre] || "📦";
+        const emoji = categoriaEmojis[categoriaNombre] || "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z' /> <path d='M12 22V12' /> <path d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7' /> <path d='m7.5 4.27 9 5.15' /> </svg>";
         
         // ESTRATEGIA DE FALLBACK DE IMAGEN (3 niveles):
         // 1. Imagen de variante (producto.imagenUrl que viene de url_imagen_variante)
@@ -967,7 +967,7 @@
       // Fallback: cargar productos directamente si el sidebar no inicializa en 5 segundos
       setTimeout(() => {
         if (!sidebarInicializado) {
-          console.log('⚠️ Sidebar no inicializado, cargando productos directamente...');
+          console.log(' Sidebar no inicializado, cargando productos directamente...');
           tipoSeleccionado = obtenerTipoDesdeUrl();
           actualizarTituloPorTipo();
           loadProductos();
@@ -975,7 +975,7 @@
       }, 5000);
 
       document.addEventListener("filtroCambiado", (event) => {
-        console.log('🔍 Evento filtroCambiado recibido:', event.detail);
+        console.log(' Evento filtroCambiado recibido:', event.detail);
         const detail = event?.detail || {};
         if (searchBar && typeof detail.search === "string") {
           searchBar.value = detail.search;
@@ -993,19 +993,19 @@
             : null;
         nombreCategoriaSeleccionada = null;
 
-        // ✅ Marcar sidebar como inicializado cuando recibimos el evento "init"
+        // <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M21.801 10A10 10 0 1 1 17 3.335' /> <path d='m9 11 3 3L22 4' /> </svg> Marcar sidebar como inicializado cuando recibimos el evento "init"
         if (detail.origen === "init") {
-          console.log('✅ Sidebar inicializado correctamente');
+          console.log(' Sidebar inicializado correctamente');
           sidebarInicializado = true;
         }
 
-        // ✅ MISIÓN 1: Recargar productos desde backend con filtro de categoría
+        // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> MISIÓN 1: Recargar productos desde backend con filtro de categoría
         aplicarFiltrosDesdeUI();
       });
 
-      // ✅ MISIÓN 1: Mostrar productos (ya filtrados por el backend)
+      // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> MISIÓN 1: Mostrar productos (ya filtrados por el backend)
       function mostrarProductos() {
-        console.log('📋 mostrarProductos llamado con', todosLosProductos.length, 'productos');
+        console.log(' mostrarProductos llamado con', todosLosProductos.length, 'productos');
         let productosFiltrados = todosLosProductos;
 
         // El filtrado por categoría ahora lo hace el backend
@@ -1245,7 +1245,7 @@
 
       // Load products
       async function loadProductos(queryString = "") {
-        console.log('🚀 Iniciando loadProductos con query:', queryString);
+        console.log(' Iniciando loadProductos con query:', queryString);
         try {
           loadingState.style.display = "flex";
           productGrid.style.display = "none";
@@ -1264,13 +1264,13 @@
             finalQuery += separator + `page=${currentPage}&limit=50`;
           }
 
-          console.log('📡 Haciendo llamada a API con query:', finalQuery);
+          console.log(' Haciendo llamada a API con query:', finalQuery);
           const response = await API.getProductos(finalQuery);
-          console.log('📥 Respuesta de API recibida:', response);
+          console.log(' Respuesta de API recibida:', response);
 
           if (response.ok && response.data.success) {
             todosLosProductos = response.data.data.productos;
-            console.log('✅ Productos cargados:', todosLosProductos.length, 'productos');
+            console.log(' Productos cargados:', todosLosProductos.length, 'productos');
             loadingState.style.display = "none";
             
             // Update pagination if present
@@ -1280,7 +1280,7 @@
               actualizarPaginacion(null);
             }
             
-            console.log('📋 Llamando a mostrarProductos...');
+            console.log(' Llamando a mostrarProductos...');
             mostrarProductos();
           } else {
             throw new Error(
@@ -1300,7 +1300,7 @@
       loadDimensiones();
       tipoSeleccionado = obtenerTipoDesdeUrl();
       actualizarTituloPorTipo();
-      // ✅ No cargar productos aquí - esperar a que el sidebar emita el evento "init"
+      // <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> No cargar productos aquí - esperar a que el sidebar emita el evento "init"
       // Los productos se cargarán cuando el sidebar lea la URL y dispare filtroCambiado
 
       // ========================================
@@ -1386,7 +1386,7 @@
         height: var(--box-size);
         border: calc(var(--box-size) * 0.1) solid rgba(255, 136, 84, 0.6);
         border-radius: 6px;
-        background: linear-gradient(135deg, #ffffff, #fff0e8);
+        background: #fff0e8;
         position: relative;
         display: inline-block;
         box-sizing: border-box;
@@ -1398,7 +1398,7 @@
       }
 
       .stock-filter__checkbox:focus-visible + .check-box {
-        box-shadow: 0 0 0 3px rgba(255, 136, 84, 0.35);
+        box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
       }
 
       .check-box::before,
@@ -1418,7 +1418,7 @@
         top: calc(var(--box-size) * 0.66);
         left: calc(var(--box-size) * 0.45);
         transform: rotate(-135deg);
-        box-shadow: 0 0 0 calc(var(--box-size) * 0.05) var(--razo-cream);
+        box-shadow: 0 0 0 calc(rgba(0,0,0,0.12) * 0.05) rgba(0,0,0,0.12);
       }
 
       .check-box::after {
@@ -1494,7 +1494,7 @@
 
         .btn-toggle-filtros:hover {
           border-color: var(--razo-orange, #f97316);
-          box-shadow: 0 4px 8px rgba(249, 115, 22, 0.15);
+          box-shadow: 0 4px 8px rgba(0,0,0,0.12);
         }
 
         .btn-toggle-filtros:active {

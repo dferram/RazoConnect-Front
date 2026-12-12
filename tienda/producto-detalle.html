@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> Guardia de estado - ejecutar PRIMERO -->
     <script src="/js/auth-guard-estado.js"></script>
     <title>Detalle del Producto - RazoConnect</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
@@ -305,7 +305,7 @@
         height: auto;
         object-fit: contain;
         border-radius: 0.5rem;
-        box-shadow: var(--shadow-lg);
+        box-shadow: var(--shadow);
         background: #f5f5f5;
         padding: 1rem;
         margin: 0 auto;
@@ -331,7 +331,7 @@
 
       .thumb-img.active {
         border-color: var(--primary-color, #2563eb);
-        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 0 0 2px rgba(0,0,0,0.28);
       }
 
       @media (max-width: 992px) {
@@ -691,7 +691,7 @@
 
       <!-- Error State -->
       <div id="errorState" class="empty-state producto-error-hidden">
-        <div class="empty-state-icon">❌</div>
+        <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg></div>
         <h2 class="empty-state-title">Producto no encontrado</h2>
         <p class="empty-state-text">
           El producto que buscas no existe o no está disponible
@@ -809,7 +809,7 @@
         const list = Array.isArray(sourceVariants) ? sourceVariants : [];
         const map = new Map();
 
-        console.log("🎨 Construyendo selector de colores...");
+        console.log(" Construyendo selector de colores...");
         console.log("Total variantes:", list.length);
 
         list.forEach((v) => {
@@ -824,26 +824,26 @@
           });
 
           if (!color) {
-            console.log(`  ⚠️ Variante ${v.varianteId} sin color, ignorando`);
+            console.log(`   Variante ${v.varianteId} sin color, ignorando`);
             return;
           }
           
           // Solo usar url_imagen_variante, NO hacer fallback a galería del producto maestro
           if (!imgUrl) {
-            console.log(`  ⚠️ Variante ${v.varianteId} (${color}) sin imagen, ignorando`);
+            console.log(`   Variante ${v.varianteId} (${color}) sin imagen, ignorando`);
             return;
           }
 
           if (!map.has(color)) {
-            console.log(`  ✅ Agregando color: ${color}`);
+            console.log(`   Agregando color: ${color}`);
             map.set(color, v);
           } else {
-            console.log(`  ℹ️ Color ${color} ya existe, ignorando duplicado`);
+            console.log(`  ℹ Color ${color} ya existe, ignorando duplicado`);
           }
         });
 
         const result = Array.from(map.values());
-        console.log("🎨 Colores únicos encontrados:", result.length);
+        console.log(" Colores únicos encontrados:", result.length);
         return result;
       }
 
@@ -941,11 +941,11 @@
         const rightArrow = document.getElementById('carouselArrowRight');
 
         if (!carouselRow || !leftArrow || !rightArrow) {
-          console.log('⚠️ Carousel elements not found');
+          console.log(' Carousel elements not found');
           return;
         }
 
-        console.log('🎠 Initializing carousel controls');
+        console.log(' Initializing carousel controls');
 
         // Update arrow visibility based on scroll position
         function updateArrowVisibility() {
@@ -998,14 +998,14 @@
         leftArrow.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          console.log('⬅️ Left arrow clicked');
+          console.log(' Left arrow clicked');
           scrollCarousel('left');
         });
 
         rightArrow.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          console.log('➡️ Right arrow clicked');
+          console.log(' Right arrow clicked');
           scrollCarousel('right');
         });
 

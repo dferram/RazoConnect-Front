@@ -53,7 +53,7 @@
           "
         >
           <a href="/tienda/carrito.html" class="cart-modern" title="Ver carrito">
-            🛒
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /> </svg>
             <span class="sr-only">Ver carrito</span>
           </a>
 
@@ -175,7 +175,7 @@
 
           <!-- Empty State -->
           <div id="emptyState" class="empty-state" style="display: none">
-            <div class="empty-state-icon">📦</div>
+            <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>
             <h2 class="empty-state-title">No hay productos disponibles</h2>
             <p class="empty-state-text">
               Esta marca aún no tiene productos en stock.
@@ -198,10 +198,10 @@
       const urlParams = new URLSearchParams(window.location.search);
       const proveedorId = urlParams.get("id");
 
-      console.log('🔍 [Proveedor-Tienda] proveedorId obtenido de URL:', proveedorId);
+      console.log(' [Proveedor-Tienda] proveedorId obtenido de URL:', proveedorId);
 
       if (!proveedorId) {
-        console.error('❌ [Proveedor-Tienda] No se encontró proveedorId en URL, redirigiendo...');
+        console.error(' [Proveedor-Tienda] No se encontró proveedorId en URL, redirigiendo...');
         window.location.href = "/tienda/catalogo.html";
       }
 
@@ -312,9 +312,9 @@
         // CRÍTICO: Siempre incluir el proveedor ID
         if (proveedorId) {
           params.append("proveedorID", proveedorId);
-          console.log('✅ [Proveedor-Tienda] Agregando proveedorID al query:', proveedorId);
+          console.log(' [Proveedor-Tienda] Agregando proveedorID al query:', proveedorId);
         } else {
-          console.error('❌ [Proveedor-Tienda] proveedorId es null/undefined en construirQueryString');
+          console.error(' [Proveedor-Tienda] proveedorId es null/undefined en construirQueryString');
         }
 
         if (categoriaSeleccionada !== null && categoriaSeleccionada > 0) {
@@ -374,17 +374,17 @@
         };
 
         const categoriaEmojis = {
-          "ropa dama": "👗",
-          "ropa caballero": "👔",
-          accesorios: "👜",
-          calzado: "👟",
-          infantil: "👶",
+          "ropa dama": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <circle cx='12' cy='5' r='1' /> <path d='m9 20 3-6 3 6' /> <path d='m6 8 6 2 6-2' /> <path d='M12 10v4' /> </svg>",
+          "ropa caballero": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <circle cx='12' cy='5' r='1' /> <path d='m9 20 3-6 3 6' /> <path d='m6 8 6 2 6-2' /> <path d='M12 10v4' /> </svg>",
+          accesorios: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z' /> <path d='M3 6h18' /> <path d='M16 10a4 4 0 0 1-8 0' /> </svg>",
+          calzado: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z' /> <path d='M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z' /> <path d='M16 17h4' /> <path d='M4 13h4' /> </svg>",
+          infantil: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' /> <circle cx='9' cy='7' r='4' /> <path d='M22 21v-2a4 4 0 0 0-3-3.87' /> <path d='M16 3.13a4 4 0 0 1 0 7.75' /> </svg>",
         };
 
         const categoriaNombre = producto.categoria?.nombre
           ? producto.categoria.nombre.toLowerCase()
           : "";
-        const emoji = categoriaEmojis[categoriaNombre] || "📦";
+        const emoji = categoriaEmojis[categoriaNombre] || "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z' /> <path d='M12 22V12' /> <path d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7' /> <path d='m7.5 4.27 9 5.15' /> </svg>";
         
         const imagenVariante = producto.imagenUrl || null;
         const imagenesMaestro = Array.isArray(producto.imagenes) ? producto.imagenes : [];
@@ -850,7 +850,7 @@
 
       async function loadProductos(queryString = "") {
         try {
-          console.log('📡 [Proveedor-Tienda] Cargando productos con query:', queryString);
+          console.log(' [Proveedor-Tienda] Cargando productos con query:', queryString);
           loadingState.style.display = "flex";
           productGrid.style.display = "none";
           emptyState.style.display = "none";
@@ -868,7 +868,7 @@
           }
 
           const response = await API.getProductos(finalQuery);
-          console.log('📦 [Proveedor-Tienda] Productos recibidos:', response.data?.data?.productos?.length || 0);
+          console.log(' [Proveedor-Tienda] Productos recibidos:', response.data?.data?.productos?.length || 0);
 
           if (response.ok && response.data.success) {
             todosLosProductos = response.data.data.productos;
@@ -978,7 +978,7 @@
 
         .btn-toggle-filtros:hover {
           border-color: var(--razo-orange, #f97316);
-          box-shadow: 0 4px 8px rgba(249, 115, 22, 0.15);
+          box-shadow: 0 4px 8px rgba(0,0,0,0.12);
         }
 
         .btn-toggle-filtros:active {

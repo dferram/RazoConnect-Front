@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- 🔒 Guardia de estado - ejecutar PRIMERO -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> Guardia de estado - ejecutar PRIMERO -->
     <script src="/js/auth-guard-estado.js"></script>
     <title>RazoConnect - Inicio</title>
     <link rel="icon" type="image/png" href="/icon/Logo_Razo.png" />
@@ -37,61 +37,54 @@
   <body>
     <div id="header-container"></div>
 
-    <!-- Mensaje de Bienvenida Dinámico -->
+    <!-- Mensaje de Bienvenida Dinámico + Cuenta Regresiva -->
     <section class="welcome-banner" id="welcomeBanner">
       <div class="container">
         <div class="welcome-content">
-          <div class="welcome-icon" id="welcomeIcon"></div>
-          <div class="welcome-text">
-            <h2 class="welcome-title" id="welcomeTitle">
-              Hola <span id="userName"></span>
-            </h2>
-            <p class="welcome-subtitle" id="welcomeSubtitle"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Widget de Cuenta Regresiva Estacional -->
-    <section
-      class="countdown-widget"
-      id="countdownWidget"
-      style="display: none"
-    >
-      <div class="container">
-        <div class="countdown-container">
-          <div class="countdown-info">
-            <div class="countdown-event-icon" id="eventIcon"></div>
-            <div>
-              <h3 class="countdown-event-title" id="eventTitle"></h3>
-              <p class="countdown-event-subtitle" id="eventSubtitle"></p>
+          <div class="welcome-lead">
+            <div class="welcome-icon" id="welcomeIcon"></div>
+            <div class="welcome-text">
+              <h2 class="welcome-title" id="welcomeTitle">
+                Hola <span id="userName"></span>
+              </h2>
+              <p class="welcome-subtitle" id="welcomeSubtitle"></p>
             </div>
           </div>
 
-          <div class="countdown-display">
-            <div class="countdown-box">
-              <span class="countdown-number" id="daysCount">0</span>
-              <span class="countdown-text">Días</span>
+          <div class="countdown-inline" id="countdownWidget" style="display: none">
+            <div class="countdown-info" hidden>
+              <div class="countdown-event-icon" id="eventIcon"></div>
+              <div>
+                <h3 class="countdown-event-title" id="eventTitle"></h3>
+                <p class="countdown-event-subtitle" id="eventSubtitle"></p>
+              </div>
             </div>
-            <div class="countdown-separator">:</div>
-            <div class="countdown-box">
-              <span class="countdown-number" id="hoursCount">0</span>
-              <span class="countdown-text">Horas</span>
-            </div>
-            <div class="countdown-separator">:</div>
-            <div class="countdown-box">
-              <span class="countdown-number" id="minutesCount">0</span>
-              <span class="countdown-text">Min</span>
-            </div>
-          </div>
 
-          <a href="/tienda/catalogo.html" class="countdown-cta" id="countdownCTA"></a>
+            <div class="countdown-display">
+              <div class="countdown-box">
+                <span class="countdown-number" id="daysCount">0</span>
+                <span class="countdown-text">Días</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-box">
+                <span class="countdown-number" id="hoursCount">0</span>
+                <span class="countdown-text">Horas</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-box">
+                <span class="countdown-number" id="minutesCount">0</span>
+                <span class="countdown-text">Min</span>
+              </div>
+            </div>
+
+            <a href="/tienda/catalogo.html" class="countdown-cta" id="countdownCTA"></a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="hero-slider" id="hero-banner">
-      <!-- ✅ SLIDE 1 - Contenido Dinámico desde CMS -->
+      <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> SLIDE 1 - Contenido Dinámico desde CMS -->
       <div class="hero-slide active" id="hero-slide-1">
         <div class="hero-content">
           <p class="hero-eyebrow" id="slide1-eyebrow"></p>
@@ -106,7 +99,7 @@
         </div>
       </div>
 
-      <!-- ✅ SLIDE 2 - Contenido Dinámico desde CMS -->
+      <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> SLIDE 2 - Contenido Dinámico desde CMS -->
       <div class="hero-slide" id="hero-slide-2">
         <div class="hero-content">
           <p class="hero-eyebrow" id="slide2-eyebrow"></p>
@@ -121,7 +114,7 @@
         </div>
       </div>
 
-      <!-- ✅ SLIDE 3 - Contenido Dinámico desde CMS -->
+      <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> SLIDE 3 - Contenido Dinámico desde CMS -->
       <div class="hero-slide" id="hero-slide-3">
         <div class="hero-content">
           <p class="hero-eyebrow" id="slide3-eyebrow"></p>
@@ -216,7 +209,7 @@
     <section class="flash-sales-section seasonal-tint" id="flashSalesSection">
       <div class="container">
         <div class="flash-header">
-          <h2 class="flash-title">⚡ Ofertas relámpago</h2>
+          <h2 class="flash-title">Ofertas</h2>
           <p class="flash-subtitle">
             Descuentos increíbles seleccionados para tu negocio
           </p>
@@ -229,7 +222,7 @@
             onclick="scrollOfertas(-1)"
             aria-label="Ver ofertas anteriores"
           >
-            ❮
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m15 18-6-6 6-6" /> </svg>
           </button>
 
           <div class="flash-grid" id="ofertasTrack" data-skeleton="cards" data-skeleton-count="6">
@@ -246,58 +239,8 @@
             onclick="scrollOfertas(1)"
             aria-label="Ver más ofertas"
           >
-            ❯
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m9 18 6-6-6-6" /> </svg>
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Nuevos Arribos (Scroll Horizontal) -->
-    <section class="new-arrivals-section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Nuevos productos</h2>
-          <p class="section-subtitle">
-            ¡Lo más reciente de nuestro catálogo!
-          </p>
-        </div>
-
-        <div class="arrivals-scroll-container">
-          <div class="arrivals-grid" id="arrivalsGrid" data-skeleton="cards" data-skeleton-count="8">
-            <!-- Loading -->
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-            <div
-              class="loading-skeleton"
-              style="width: 300px; height: 480px"
-            ></div>
-          </div>
         </div>
       </div>
     </section>
@@ -336,10 +279,10 @@
     <!-- Cargador de Contenido Dinámico desde API -->
     <script src="/js/inicio-dynamic-content.js"></script>
     
-    <!-- ✅ CRÍTICO: Cargador de Landing Page desde CMS -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> CRÍTICO: Cargador de Landing Page desde CMS -->
     <script src="/js/landing-content-loader.js"></script>
     
-    <!-- ✅ xCore Live Preview Receiver (only in preview mode) -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> xCore Live Preview Receiver (only in preview mode) -->
     <script>
       // Load preview receiver only when in preview mode
       const urlParams = new URLSearchParams(window.location.search);
@@ -347,13 +290,13 @@
         const script = document.createElement('script');
         script.src = '/js/xcore-preview-receiver.js';
         document.body.appendChild(script);
-        console.log('🎯 xCore Preview Mode: Receiver script loaded');
+        console.log(' xCore Preview Mode: Receiver script loaded');
       }
     </script>
 
-    <!-- 🔍 DIAGNÓSTICO TEMPORAL - Remover después de verificar -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg> DIAGNÓSTICO TEMPORAL - Remover después de verificar -->
 
-    <!-- 🔒 Script global: Requerir selección de estado -->
+    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> Script global: Requerir selección de estado -->
     <script src="/js/modal-estado-requerido.js"></script>
   </body>
 </html>
