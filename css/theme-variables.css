@@ -29,18 +29,14 @@
   --theme-accent-dark: #f5f5f5;
 
   /* Gradientes - Solo tonos vibrantes */
-  --theme-gradient-primary: linear-gradient(135deg, #ff9966 0%, #ff7733 100%);
-  --theme-gradient-hero: linear-gradient(135deg, #ff9966 0%, #ff7733 100%);
-  --theme-gradient-card: linear-gradient(
-    145deg,
-    rgba(255, 153, 102, 0.05) 0%,
-    rgba(255, 119, 51, 0.05) 100%
-  );
+  --theme-gradient-primary: #ff7733;
+  --theme-gradient-hero: #ff7733;
+  --theme-gradient-card: rgba(255, 119, 51, 0.05);
 
   /* Colores de Fondo */
   --theme-bg-primary: #ffffff;
-  --theme-bg-secondary: #fafafa;
-  --theme-bg-tertiary: #f5f5f5;
+  --theme-bg-secondary: #f4efe5;
+  --theme-bg-tertiary: #ebe4d4;
 
   /* Colores de Superficie (Cards, Modals) */
   --theme-surface: #ffffff;
@@ -50,7 +46,7 @@
   /* Sombras */
   --theme-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
   --theme-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --theme-shadow-lg: 0 12px 26px rgba(255, 153, 102, 0.2);
+  --theme-shadow-lg: 0 12px 26px rgba(0,0,0,0.15);
   --theme-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.12);
 
   /* Tipografía */
@@ -69,7 +65,7 @@
 }
 
 /* ============================================
-   TEMA NAVIDAD 🎄
+   TEMA NAVIDAD 
    20 septiembre - 25 diciembre
    Rojo Oscuro, Verde Pino, Dorado, Fondo Crema
    ============================================ */
@@ -93,27 +89,14 @@
   --theme-accent-dark: #ffc700;
 
   /* Gradientes Navideños */
-  --theme-gradient-primary: linear-gradient(
-    135deg,
-    #b71c1c 0%,
-    #1b5e20 50%,
-    #ffd700 100%
-  );
-  --theme-gradient-hero: linear-gradient(
-    135deg,
-    rgba(183, 28, 28, 0.95) 0%,
-    rgba(27, 94, 32, 0.95) 100%
-  );
-  --theme-gradient-card: linear-gradient(
-    145deg,
-    rgba(183, 28, 28, 0.08) 0%,
-    rgba(27, 94, 32, 0.08) 100%
-  );
+  --theme-gradient-primary: var(--theme-primary);
+  --theme-gradient-hero: var(--theme-primary);
+  --theme-gradient-card: rgba(var(--theme-primary-rgb), 0.06);
 
   /* Colores de Fondo - Crema */
-  --theme-bg-primary: #fff8e1;
-  --theme-bg-secondary: #fffaf0;
-  --theme-bg-tertiary: #fff5e0;
+  --theme-bg-primary: #fffcf5;
+  --theme-bg-secondary: #f5eeda;
+  --theme-bg-tertiary: #ece1c4;
 
   /* Colores de Superficie */
   --theme-surface: #ffffff;
@@ -121,10 +104,10 @@
   --theme-surface-elevated: #ffffff;
 
   /* Sombras con toque festivo */
-  --theme-shadow-sm: 0 2px 4px rgba(183, 28, 28, 0.12);
-  --theme-shadow-md: 0 4px 12px rgba(183, 28, 28, 0.18);
-  --theme-shadow-lg: 0 12px 26px rgba(183, 28, 28, 0.25);
-  --theme-shadow-xl: 0 20px 40px rgba(183, 28, 28, 0.22);
+  --theme-shadow-sm: 0 2px 4px rgba(0,0,0,0.15);
+  --theme-shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --theme-shadow-lg: 0 12px 26px rgba(0,0,0,0.15);
+  --theme-shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
 
   /* Tipografía */
   --theme-font-title: "Poppins", sans-serif;
@@ -138,11 +121,11 @@
 
   /* Patrón decorativo */
   --theme-pattern-opacity: 0.04;
-  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E🎄%3C/text%3E%3C/svg%3E");
+  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E");
 }
 
 /* ============================================
-   TEMA SAN VALENTÍN 💝
+   TEMA SAN VALENTÍN 
    26 diciembre - 14 febrero
    Rosa Pastel, Rojo Pasión, Blanco - Tipografía Romántica
    ============================================ */
@@ -166,17 +149,9 @@
   --theme-accent-dark: #fafafa;
 
   /* Gradientes Románticos */
-  --theme-gradient-primary: linear-gradient(135deg, #f8bbd0 0%, #d32f2f 100%);
-  --theme-gradient-hero: linear-gradient(
-    135deg,
-    rgba(248, 187, 208, 0.95) 0%,
-    rgba(211, 47, 47, 0.95) 100%
-  );
-  --theme-gradient-card: linear-gradient(
-    145deg,
-    rgba(248, 187, 208, 0.1) 0%,
-    rgba(211, 47, 47, 0.05) 100%
-  );
+  --theme-gradient-primary: var(--theme-primary);
+  --theme-gradient-hero: var(--theme-primary);
+  --theme-gradient-card: rgba(var(--theme-primary-rgb), 0.06);
 
   /* Colores de Fondo - Tonos Suaves */
   --theme-bg-primary: #ffffff;
@@ -189,10 +164,10 @@
   --theme-surface-elevated: #ffffff;
 
   /* Sombras suaves y románticas */
-  --theme-shadow-sm: 0 2px 4px rgba(248, 187, 208, 0.15);
-  --theme-shadow-md: 0 4px 12px rgba(248, 187, 208, 0.25);
-  --theme-shadow-lg: 0 12px 26px rgba(211, 47, 47, 0.2);
-  --theme-shadow-xl: 0 20px 40px rgba(248, 187, 208, 0.25);
+  --theme-shadow-sm: 0 2px 4px rgba(0,0,0,0.15);
+  --theme-shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --theme-shadow-lg: 0 12px 26px rgba(0,0,0,0.15);
+  --theme-shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
 
   /* Tipografía Romántica */
   --theme-font-title: "Pacifico", cursive;
@@ -206,11 +181,11 @@
 
   /* Patrón decorativo */
   --theme-pattern-opacity: 0.04;
-  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E💕%3C/text%3E%3C/svg%3E");
+  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E%F0%9F%92%95%3C/text%3E%3C/svg%3E");
 }
 
 /* ============================================
-   TEMA DÍA DE LA MADRE 👩‍👧‍👦
+   TEMA DÍA DE LA MADRE 
    15 abril - 10 mayo
    Lila/Púrpura Suave, Blanco, Magenta Vibrante
    ============================================ */
@@ -234,17 +209,9 @@
   --theme-accent-dark: #880e4f;
 
   /* Gradientes Maternales */
-  --theme-gradient-primary: linear-gradient(135deg, #e1bee7 0%, #c2185b 100%);
-  --theme-gradient-hero: linear-gradient(
-    135deg,
-    rgba(225, 190, 231, 0.95) 0%,
-    rgba(194, 24, 91, 0.95) 100%
-  );
-  --theme-gradient-card: linear-gradient(
-    145deg,
-    rgba(225, 190, 231, 0.1) 0%,
-    rgba(194, 24, 91, 0.05) 100%
-  );
+  --theme-gradient-primary: var(--theme-primary);
+  --theme-gradient-hero: var(--theme-primary);
+  --theme-gradient-card: rgba(var(--theme-primary-rgb), 0.06);
 
   /* Colores de Fondo - Tonos Suaves */
   --theme-bg-primary: #ffffff;
@@ -257,10 +224,10 @@
   --theme-surface-elevated: #ffffff;
 
   /* Sombras delicadas */
-  --theme-shadow-sm: 0 2px 4px rgba(225, 190, 231, 0.15);
-  --theme-shadow-md: 0 4px 12px rgba(225, 190, 231, 0.25);
-  --theme-shadow-lg: 0 12px 26px rgba(194, 24, 91, 0.2);
-  --theme-shadow-xl: 0 20px 40px rgba(225, 190, 231, 0.25);
+  --theme-shadow-sm: 0 2px 4px rgba(0,0,0,0.15);
+  --theme-shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --theme-shadow-lg: 0 12px 26px rgba(0,0,0,0.15);
+  --theme-shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
 
   /* Tipografía */
   --theme-font-title: "Poppins", sans-serif;
@@ -274,11 +241,11 @@
 
   /* Patrón decorativo */
   --theme-pattern-opacity: 0.03;
-  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E🌷%3C/text%3E%3C/svg%3E");
+  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E%F0%9F%8C%B7%3C/text%3E%3C/svg%3E");
 }
 
 /* ============================================
-   TEMA DÍA DEL PADRE 👨‍👦
+   TEMA DÍA DEL PADRE 
    11 mayo - 21 junio
    Azul Marino, Gris Acero, Beige - Estilo Sobrio y Elegante
    ============================================ */
@@ -302,17 +269,9 @@
   --theme-accent-dark: #eeeeee;
 
   /* Gradientes Sobrios */
-  --theme-gradient-primary: linear-gradient(135deg, #0d47a1 0%, #546e7a 100%);
-  --theme-gradient-hero: linear-gradient(
-    135deg,
-    rgba(13, 71, 161, 0.95) 0%,
-    rgba(84, 110, 122, 0.95) 100%
-  );
-  --theme-gradient-card: linear-gradient(
-    145deg,
-    rgba(13, 71, 161, 0.05) 0%,
-    rgba(84, 110, 122, 0.08) 100%
-  );
+  --theme-gradient-primary: var(--theme-primary);
+  --theme-gradient-hero: var(--theme-primary);
+  --theme-gradient-card: rgba(var(--theme-primary-rgb), 0.06);
 
   /* Colores de Fondo - Beige */
   --theme-bg-primary: #f5f5f5;
@@ -325,10 +284,10 @@
   --theme-surface-elevated: #ffffff;
 
   /* Sombras elegantes */
-  --theme-shadow-sm: 0 2px 4px rgba(13, 71, 161, 0.15);
-  --theme-shadow-md: 0 4px 12px rgba(13, 71, 161, 0.22);
-  --theme-shadow-lg: 0 12px 26px rgba(13, 71, 161, 0.28);
-  --theme-shadow-xl: 0 20px 40px rgba(13, 71, 161, 0.25);
+  --theme-shadow-sm: 0 2px 4px rgba(0,0,0,0.15);
+  --theme-shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --theme-shadow-lg: 0 12px 26px rgba(0,0,0,0.15);
+  --theme-shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
 
   /* Tipografía - Estilo Sobrio */
   --theme-font-title: "Poppins", sans-serif;
@@ -342,11 +301,11 @@
 
   /* Patrón decorativo */
   --theme-pattern-opacity: 0.02;
-  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E👔%3C/text%3E%3C/svg%3E");
+  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E%F0%9F%91%94%3C/text%3E%3C/svg%3E");
 }
 
 /* ============================================
-   TEMA GRADUACIONES 🎓
+   TEMA GRADUACIONES 
    22 junio - 30 agosto
    Negro, Oro Metálico, Blanco - Estilo Premium/Elegante
    ============================================ */
@@ -370,17 +329,9 @@
   --theme-accent-dark: #fafafa;
 
   /* Gradientes Premium */
-  --theme-gradient-primary: linear-gradient(135deg, #212121 0%, #c5a009 100%);
-  --theme-gradient-hero: linear-gradient(
-    135deg,
-    rgba(33, 33, 33, 0.95) 0%,
-    rgba(197, 160, 9, 0.95) 100%
-  );
-  --theme-gradient-card: linear-gradient(
-    145deg,
-    rgba(33, 33, 33, 0.05) 0%,
-    rgba(197, 160, 9, 0.08) 100%
-  );
+  --theme-gradient-primary: var(--theme-primary);
+  --theme-gradient-hero: var(--theme-primary);
+  --theme-gradient-card: rgba(var(--theme-primary-rgb), 0.06);
 
   /* Colores de Fondo - Blanco */
   --theme-bg-primary: #ffffff;
@@ -393,10 +344,10 @@
   --theme-surface-elevated: #ffffff;
 
   /* Sombras elegantes y profundas */
-  --theme-shadow-sm: 0 2px 4px rgba(33, 33, 33, 0.15);
-  --theme-shadow-md: 0 4px 12px rgba(33, 33, 33, 0.25);
-  --theme-shadow-lg: 0 12px 26px rgba(33, 33, 33, 0.35);
-  --theme-shadow-xl: 0 20px 40px rgba(33, 33, 33, 0.3);
+  --theme-shadow-sm: 0 2px 4px rgba(0,0,0,0.15);
+  --theme-shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --theme-shadow-lg: 0 12px 26px rgba(0,0,0,0.15);
+  --theme-shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
 
   /* Tipografía - Estilo Premium */
   --theme-font-title: "Poppins", sans-serif;
@@ -410,7 +361,7 @@
 
   /* Patrón decorativo */
   --theme-pattern-opacity: 0.02;
-  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E🎓%3C/text%3E%3C/svg%3E");
+  --theme-pattern-url: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='25' font-size='20'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E");
 }
 
 /* ============================================
@@ -442,7 +393,7 @@ body[data-theme-patterns="true"]::before {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: var(--theme-pattern-url);
+  background: var(--theme-pattern-url);
   background-repeat: repeat;
   background-size: 40px 40px;
   opacity: var(--theme-pattern-opacity);

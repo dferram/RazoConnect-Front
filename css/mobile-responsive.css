@@ -331,7 +331,7 @@ html, body {
     font-size: 1.5rem;
     cursor: pointer;
     z-index: 100;
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     transition: all 0.3s ease;
   }
 
@@ -1068,7 +1068,7 @@ html, body {
   #cupon-input:focus {
     outline: none !important;
     border-color: var(--razo-orange, #F97316) !important;
-    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2) !important;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.28) !important;
   }
 
   #btn-aplicar-cupon {
@@ -2078,7 +2078,7 @@ html, body {
   #tablaClientesDisponibles tbody tr.cliente-row.selected-row {
     border-color: var(--razo-orange, #F97316);
     background: rgba(249, 115, 22, 0.03);
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   }
 
   /* Radio button column - left side with large touch area */
@@ -2221,7 +2221,7 @@ html, body {
   }
 
   #productsTable tbody tr:hover {
-    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
     transform: translateY(-2px);
   }
 
@@ -2242,7 +2242,7 @@ html, body {
   
   /* First cell: Product Name/ID - Header with image-like layout */
   #productsTable tbody tr td:nth-child(1) {
-    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+    background: #ffffff;
     padding: 1.25rem !important;
     border-bottom: 2px solid rgba(249, 115, 22, 0.1) !important;
     display: flex !important;
@@ -2252,17 +2252,17 @@ html, body {
 
   /* Product icon/placeholder (using emoji or first letter) */
   #productsTable tbody tr td:nth-child(1)::before {
-    content: "📦";
+    content: "";
     display: flex !important;
     align-items: center;
     justify-content: center;
     width: 80px;
     min-width: 80px;
     height: 80px;
-    background: linear-gradient(135deg, var(--razo-orange, #F97316), var(--razo-orange-dark, #ea580c));
+    background: #ea580c;
     border-radius: 0.75rem;
     font-size: 2.5rem;
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     flex-shrink: 0;
   }
 
@@ -2395,9 +2395,9 @@ html, body {
     border-radius: 0.5rem;
     font-size: 1rem !important;
     font-weight: 700;
-    background: linear-gradient(135deg, #a855f7, #9333ea);
+    background: #9333ea;
     color: white;
-    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.25);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   }
 
   /* ========== CARD FOOTER - Action Buttons ========== */
@@ -2426,17 +2426,17 @@ html, body {
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    background: linear-gradient(135deg, var(--razo-orange, #F97316), var(--razo-orange-dark, #ea580c)) !important;
+    background: #ea580c !important;
     color: white !important;
     border: none !important;
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important;
     transition: all 0.3s ease !important;
     cursor: pointer;
   }
 
   #productsTable tbody tr td:last-child .btn:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4) !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12) !important;
   }
 
   #productsTable tbody tr td:last-child .btn:active {
@@ -2536,7 +2536,7 @@ html, body {
 
   .btn-toggle-filtros:hover {
     border-color: var(--razo-orange, #f97316);
-    box-shadow: 0 4px 8px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
   }
 
   .btn-toggle-filtros:active {

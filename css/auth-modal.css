@@ -17,8 +17,8 @@
 /* Override Bootstrap modal backdrop */
 #modalAuth.modal .modal-backdrop {
   background-color: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+
+
 }
 
 /* Modal dialog sizing */
@@ -159,7 +159,7 @@
 .form-control:focus {
   outline: none;
   border-color: var(--razo-orange, #F97316) !important;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
 }
 
 /* Hover effect on inputs */
@@ -176,7 +176,7 @@
 #modalAuth button[type="submit"]:hover:not(:disabled) {
   background: #ea580c !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 #modalAuth button[type="submit"]:active:not(:disabled) {

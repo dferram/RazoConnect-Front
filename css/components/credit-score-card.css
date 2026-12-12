@@ -111,7 +111,7 @@
 }
 
 .credit-warning-item::before {
-  content: "⚠️";
+  content: "";
 }
 
 .credit-actions {

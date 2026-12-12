@@ -3,7 +3,7 @@
 #modalCupon .form-control:focus,
 #modalCupon .form-select:focus {
   border-color: var(--razo-orange, #ff9966);
-  box-shadow: 0 0 0 3px rgba(255, 153, 102, 0.1);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.28);
   outline: none;
 }
 

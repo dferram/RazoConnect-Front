@@ -13,16 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ff9966 0%, #8a3300 100%);
-  background-image: url("https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1600&h=900&fit=crop"),
-    linear-gradient(
-      135deg,
-      rgba(255, 153, 102, 0.9) 0%,
-      rgba(138, 51, 0, 0.9) 100%
-    );
-  background-size: cover;
-  background-position: center;
-  background-blend-mode: overlay;
+  background: url("https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1600&h=900&fit=crop") center / cover no-repeat, var(--theme-primary, #8a3300);
   overflow: hidden;
 }
 
@@ -32,11 +23,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(138, 51, 0, 0.4) 0%,
-    rgba(138, 51, 0, 0.6) 100%
-  );
+  background: rgba(138, 51, 0, 0.6);
 }
 
 .landing-hero-content {
@@ -152,14 +139,14 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ff9966 0%, #8a3300 100%);
+  background: #8a3300;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 2rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(255, 153, 102, 0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .brand-name {
@@ -323,7 +310,7 @@
   background: #ff9966;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
 }
 
 /* ========================================

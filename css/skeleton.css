@@ -30,7 +30,7 @@
   height: 100%;
   width: 45%;
   border-radius: 0 3px 3px 0;
-  background: linear-gradient(90deg, transparent, var(--sk-accent) 30%, var(--sk-accent));
+  background: var(--sk-accent);
   animation: sk-topbar-slide 1.1s ease-in-out infinite;
 }
 @keyframes sk-topbar-slide {
@@ -50,7 +50,7 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, var(--sk-shine), transparent);
+  background: transparent;
   animation: sk-shimmer 1.4s ease-in-out infinite;
 }
 @keyframes sk-shimmer {

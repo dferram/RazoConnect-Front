@@ -28,7 +28,7 @@
 
 .sidebar-filtros .sidebar-search-input:focus {
   border-color: rgba(249, 115, 22, 0.45);
-  box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.12);
+  box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.12);
 }
 
 .sidebar-filtros .sidebar-search-icon {
@@ -156,7 +156,7 @@
 
 .sidebar-filtros .price-input:focus {
   border-color: rgba(249, 115, 22, 0.45);
-  box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.12);
+  box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.12);
 }
 
 .sidebar-filtros .price-sep {
@@ -267,6 +267,6 @@
     background: var(--razo-orange-dark, #ff7733);
     color: white;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   }
 }

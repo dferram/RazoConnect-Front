@@ -160,7 +160,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background: linear-gradient(135deg, #fff7ed 0%, #fff 100%);
+  background: #fff;
   border: 2px solid var(--razo-orange);
   border-radius: 0.75rem;
   margin-bottom: 1rem;

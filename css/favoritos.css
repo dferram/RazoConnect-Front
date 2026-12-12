@@ -234,12 +234,12 @@
   border: 1px solid #eeeeee;
   border-radius: 0.75rem;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 
 .producto-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
 }
 
 .producto-card-inner {
@@ -418,7 +418,7 @@
   background: #F97316;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .btn-agregar-carrito {
@@ -439,7 +439,7 @@
 .btn-agregar-carrito:hover {
   background: #EA580C;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 @media (max-width: 768px) {

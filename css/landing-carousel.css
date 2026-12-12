@@ -20,8 +20,9 @@
 }
 
 .carousel-header {
+  position: relative;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   margin-bottom: 3rem;
   flex-wrap: wrap;
@@ -30,6 +31,14 @@
 
 .carousel-header-content {
   flex: 1;
+  text-align: center;
+}
+
+.carousel-header .carousel-nav {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .carousel-title {
@@ -180,22 +189,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.7) 100%
-  );
+  background: rgba(0, 0, 0, 0.7);
   transition: background 0.3s;
 }
 
 .carousel-card:hover .carousel-card-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.4) 50%,
-    rgba(0, 0, 0, 0.8) 100%
-  );
+  background: rgba(0, 0, 0, 0.8);
 }
 
 /* Badge Label */
@@ -220,7 +219,7 @@
   background: var(--razo-orange, #F97316);
   color: white;
   transform: translateX(-50%) scale(1.05);
-  box-shadow: 0 6px 24px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
 }
 
 /* ============================================
