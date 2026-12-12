@@ -378,7 +378,7 @@ async function exportarExcel() {
     if (datos.recibidos.length > 0) {
       worksheet.mergeCells(`A${currentRow}:I${currentRow}`);
       const seccionRecibidosCell = worksheet.getCell(`A${currentRow}`);
-      seccionRecibidosCell.value = '✅ PRODUCTOS RECIBIDOS';
+      seccionRecibidosCell.value = ' PRODUCTOS RECIBIDOS';
       seccionRecibidosCell.font = { name: 'Arial', size: 12, bold: true, color: { argb: 'FF065F46' } };
       seccionRecibidosCell.alignment = { horizontal: 'center', vertical: 'middle' };
       seccionRecibidosCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD1FAE5' } };
@@ -478,7 +478,7 @@ async function exportarExcel() {
 
       worksheet.mergeCells(`A${currentRow}:I${currentRow}`);
       const seccionMermaCell = worksheet.getCell(`A${currentRow}`);
-      seccionMermaCell.value = '❌ PRODUCTOS CERRADOS POR MERMA (NO RECIBIDOS)';
+      seccionMermaCell.value = ' PRODUCTOS CERRADOS POR MERMA (NO RECIBIDOS)';
       seccionMermaCell.font = { name: 'Arial', size: 12, bold: true, color: { argb: 'FF991B1B' } };
       seccionMermaCell.alignment = { horizontal: 'center', vertical: 'middle' };
       seccionMermaCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEE2E2' } };
@@ -693,7 +693,7 @@ async function exportarExcel() {
 async function exportarPDF() {
   const datos = prepararDatosReporte();
   
-  console.log('📄 [PDF] Datos preparados:', datos);
+  console.log(' [PDF] Datos preparados:', datos);
   
   if (datos.recibidos.length === 0 && datos.cerradosPorMerma.length === 0) {
     Swal.fire({

@@ -96,7 +96,7 @@
       const tdProv = document.createElement("td");
       tdProv.innerHTML = `
         <div style="display:flex; align-items:center; gap: 0.6rem;">
-          <div style="width: 34px; height: 34px; border-radius: 0.75rem; background: rgba(16, 185, 129, 0.10); display:flex; align-items:center; justify-content:center; font-weight: 900; color:#065f46;">✅</div>
+          <div style="width: 34px; height: 34px; border-radius: 0.75rem; background: rgba(16, 185, 129, 0.10); display:flex; align-items:center; justify-content:center; font-weight: 900; color:#065f46;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></div>
           <div style="display:grid; gap: 0.15rem;">
             <div style="font-weight: 800; color: #111827;">${safeText(c.proveedorNombre)}</div>
             <div style="font-size: 0.85rem; color: #6b7280;">Proveedor #${safeText(c.proveedorId)}</div>

@@ -9,13 +9,13 @@
   // Validación crítica: Esperar a que API esté disponible
   function waitForAPI(callback, maxAttempts = 10, attempt = 1) {
     if (typeof API !== 'undefined' && typeof window.API !== 'undefined') {
-      console.log('✅ [DASHBOARD] API disponible, inicializando dashboard modular');
+      console.log(' [DASHBOARD] API disponible, inicializando dashboard modular');
       callback();
     } else if (attempt < maxAttempts) {
-      console.log(`⏳ [DASHBOARD] Esperando API... (intento ${attempt}/${maxAttempts})`);
+      console.log(` [DASHBOARD] Esperando API... (intento ${attempt}/${maxAttempts})`);
       setTimeout(() => waitForAPI(callback, maxAttempts, attempt + 1), 100);
     } else {
-      console.error('❌ [DASHBOARD] Error crítico: api.js no se cargó después de esperar');
+      console.error(' [DASHBOARD] Error crítico: api.js no se cargó después de esperar');
       console.error('Verifica que <script src="js/api.js"></script> esté incluido en el HTML');
     }
   }
@@ -64,7 +64,7 @@
     'inventarios': {
       cards: [],
       fetchStats: false,
-      fetchOrders: true, // ✅ CRÍTICO: inventarios SÍ debe ver la tabla de pedidos
+      fetchOrders: true, //  CRÍTICO: inventarios SÍ debe ver la tabla de pedidos
       sections: ['inventario'],
       customMessage: 'Gestión de Inventario'
     },
@@ -100,8 +100,8 @@
     const userRole = getUserRole();
     const roleConfig = ROLE_METRICS[userRole] || ROLE_METRICS['admin'];
     
-    console.log(`📊 [DASHBOARD] Configurando dashboard para rol: ${userRole}`);
-    console.log(`✅ [DASHBOARD] Tarjetas permitidas:`, roleConfig.cards);
+    console.log(` [DASHBOARD] Configurando dashboard para rol: ${userRole}`);
+    console.log(` [DASHBOARD] Tarjetas permitidas:`, roleConfig.cards);
 
     // Obtener todas las tarjetas del dashboard
     const allCards = document.querySelectorAll('.admin-stat-card');
@@ -116,10 +116,10 @@
       
       if (isAllowed) {
         card.style.display = 'block';
-        console.debug(`✅ [DASHBOARD] Mostrando tarjeta: ${cardId}`);
+        console.debug(` [DASHBOARD] Mostrando tarjeta: ${cardId}`);
       } else {
         card.style.display = 'none';
-        console.debug(`🚫 [DASHBOARD] Ocultando tarjeta sin permiso: ${cardId}`);
+        console.debug(` [DASHBOARD] Ocultando tarjeta sin permiso: ${cardId}`);
       }
     });
 
@@ -151,7 +151,7 @@
       'inventarios': [
         {
           title: 'Pedidos Pendientes',
-          icon: '📦',
+          icon: '',
           value: 'Ver Pedidos',
           subtitle: 'Gestiona pedidos para surtir',
           color: 'orange',
@@ -159,7 +159,7 @@
         },
         {
           title: 'Inventario Físico',
-          icon: '📊',
+          icon: '',
           value: 'Ver Inventario',
           subtitle: 'Consulta stock disponible',
           color: 'blue',
@@ -167,7 +167,7 @@
         },
         {
           title: 'Ajustes y Mermas',
-          icon: '📝',
+          icon: '',
           value: 'Registrar',
           subtitle: 'Ajustes de inventario',
           color: 'yellow',
@@ -175,7 +175,7 @@
         },
         {
           title: 'Toma de Inventario',
-          icon: '🧾',
+          icon: '',
           value: 'Iniciar Conteo',
           subtitle: 'Auditoría de stock',
           color: 'green',
@@ -185,14 +185,14 @@
       'catalogo': [
         {
           title: 'Productos Activos',
-          icon: '🎁',
+          icon: '',
           value: 'Próximamente',
           subtitle: 'Total de productos en catálogo',
           color: 'orange'
         },
         {
           title: 'Categorías',
-          icon: '🏷️',
+          icon: '',
           value: 'Próximamente',
           subtitle: 'Categorías configuradas',
           color: 'purple'
@@ -201,7 +201,7 @@
       'finanzas': [
         {
           title: 'Cuentas por Cobrar',
-          icon: '💳',
+          icon: '',
           value: 'Cargando...',
           subtitle: 'Gestiona cobranza de clientes',
           color: 'turquoise',
@@ -210,7 +210,7 @@
         },
         {
           title: 'Cuentas por Pagar',
-          icon: '🧮',
+          icon: '',
           value: 'Cargando...',
           subtitle: 'Gestiona pagos a proveedores',
           color: 'red',
@@ -219,7 +219,7 @@
         },
         {
           title: 'Comisiones',
-          icon: '💰',
+          icon: '',
           value: 'Cargando...',
           subtitle: 'Comisiones de agentes',
           color: 'yellow',
@@ -228,7 +228,7 @@
         },
         {
           title: 'Validar Pagos',
-          icon: '✓',
+          icon: '',
           value: 'Revisar',
           subtitle: 'Validación de comprobantes',
           color: 'green',
@@ -239,7 +239,7 @@
       'compras': [
         {
           title: 'Órdenes Pendientes',
-          icon: '📄',
+          icon: '',
           value: 'Cargando...',
           subtitle: 'Órdenes sin recibir',
           color: 'orange',
@@ -248,7 +248,7 @@
         },
         {
           title: 'En Tránsito',
-          icon: '🚚',
+          icon: '',
           value: 'Cargando...',
           subtitle: 'Órdenes en camino',
           color: 'blue',
@@ -257,7 +257,7 @@
         },
         {
           title: 'Valor Órdenes Activas',
-          icon: '💰',
+          icon: '',
           value: 'Cargando...',
           subtitle: 'Inversión en tránsito',
           color: 'turquoise',
@@ -266,7 +266,7 @@
         },
         {
           title: 'Recibir Inventario',
-          icon: '📥',
+          icon: '',
           value: 'Iniciar',
           subtitle: 'Recepciones del mes',
           color: 'green',
@@ -325,10 +325,10 @@
 
     if (!roleConfig.fetchOrders) {
       ordersContainer.style.display = 'none';
-      console.debug('🚫 [DASHBOARD] Ocultando tabla de pedidos recientes');
+      console.debug(' [DASHBOARD] Ocultando tabla de pedidos recientes');
     } else {
       ordersContainer.style.display = 'block';
-      console.debug('✅ [DASHBOARD] Mostrando tabla de pedidos recientes');
+      console.debug(' [DASHBOARD] Mostrando tabla de pedidos recientes');
     }
   }
 
@@ -346,12 +346,12 @@
     const welcomePanel = document.createElement('div');
     welcomePanel.className = 'admin-stat-card';
     welcomePanel.style.gridColumn = '1 / -1'; // Ocupar todo el ancho
-    welcomePanel.style.background = 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)';
+    welcomePanel.style.background = '#FFEDD5';
     welcomePanel.style.border = '2px solid #F97316';
     welcomePanel.innerHTML = `
       <div style="padding: 1.5rem;">
         <h2 style="margin: 0 0 0.5rem 0; color: #F97316; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-          📦 Resumen Operativo de Almacén
+           Resumen Operativo de Almacén
         </h2>
         <p style="margin: 0 0 1rem 0; color: #78350f; font-size: 0.95rem;">
           Bienvenido al panel de gestión de inventario. Desde aquí puedes acceder rápidamente a tus herramientas de trabajo.
@@ -379,7 +379,7 @@
     
     // Insertar al inicio del grid
     statsGrid.insertBefore(welcomePanel, statsGrid.firstChild);
-    console.log('✅ [DASHBOARD] Panel de bienvenida creado para inventarios');
+    console.log(' [DASHBOARD] Panel de bienvenida creado para inventarios');
   }
 
   /**
@@ -392,12 +392,12 @@
 
     const token = localStorage.getItem('razoconnect_admin_token');
     if (!token) {
-      console.warn('⚠️ [DASHBOARD] No hay token, no se pueden cargar totales');
+      console.warn(' [DASHBOARD] No hay token, no se pueden cargar totales');
       hideAllFinanzasCards();
       return;
     }
 
-    console.log('🔄 [DASHBOARD] Cargando totales financieros...');
+    console.log(' [DASHBOARD] Cargando totales financieros...');
 
     // Cargar CXC con manejo de 403
     try {
@@ -406,7 +406,7 @@
       });
       
       if (cxcResponse.status === 403) {
-        console.warn('⚠️ [DASHBOARD] 403 Forbidden en CXC - Ocultando card');
+        console.warn(' [DASHBOARD] 403 Forbidden en CXC - Ocultando card');
         hideCardByTitle('Cuentas por Cobrar');
       } else if (cxcResponse.ok) {
         const cxcData = await cxcResponse.json();
@@ -420,7 +420,7 @@
         hideCardByTitle('Cuentas por Cobrar');
       }
     } catch (error) {
-      console.error('❌ [DASHBOARD] Error cargando CXC:', error);
+      console.error(' [DASHBOARD] Error cargando CXC:', error);
       hideCardByTitle('Cuentas por Cobrar');
     }
 
@@ -431,7 +431,7 @@
       });
       
       if (cxpResponse.status === 403) {
-        console.warn('⚠️ [DASHBOARD] 403 Forbidden en CXP - Ocultando card');
+        console.warn(' [DASHBOARD] 403 Forbidden en CXP - Ocultando card');
         hideCardByTitle('Cuentas por Pagar');
       } else if (cxpResponse.ok) {
         const cxpData = await cxpResponse.json();
@@ -445,7 +445,7 @@
         hideCardByTitle('Cuentas por Pagar');
       }
     } catch (error) {
-      console.error('❌ [DASHBOARD] Error cargando CXP:', error);
+      console.error(' [DASHBOARD] Error cargando CXP:', error);
       hideCardByTitle('Cuentas por Pagar');
     }
 
@@ -456,7 +456,7 @@
       });
       
       if (comisionesResponse.status === 403) {
-        console.warn('⚠️ [DASHBOARD] 403 Forbidden en Comisiones - Ocultando card');
+        console.warn(' [DASHBOARD] 403 Forbidden en Comisiones - Ocultando card');
         hideCardByTitle('Comisiones');
       } else if (comisionesResponse.ok) {
         const comisionesData = await comisionesResponse.json();
@@ -473,11 +473,11 @@
         hideCardByTitle('Comisiones');
       }
     } catch (error) {
-      console.error('❌ [DASHBOARD] Error cargando Comisiones:', error);
+      console.error(' [DASHBOARD] Error cargando Comisiones:', error);
       hideCardByTitle('Comisiones');
     }
 
-    console.log('✅ [DASHBOARD] Carga de totales financieros completada');
+    console.log(' [DASHBOARD] Carga de totales financieros completada');
   }
 
   /**
@@ -489,7 +489,7 @@
       const titleElement = card.querySelector('h3');
       if (titleElement && titleElement.textContent.trim() === title) {
         card.style.display = 'none';
-        console.debug(`🚫 [DASHBOARD] Card ocultada: ${title}`);
+        console.debug(` [DASHBOARD] Card ocultada: ${title}`);
       }
     });
   }
@@ -501,7 +501,7 @@
     hideCardByTitle('Cuentas por Cobrar');
     hideCardByTitle('Cuentas por Pagar');
     hideCardByTitle('Comisiones');
-    console.debug('🚫 [DASHBOARD] Todas las cards financieras ocultadas');
+    console.debug(' [DASHBOARD] Todas las cards financieras ocultadas');
   }
 
   /**
@@ -527,7 +527,7 @@
       if (matchesCard && valueElement && subtitleElement) {
         valueElement.textContent = value;
         subtitleElement.textContent = subtitle;
-        console.log(`✅ [DASHBOARD] Actualizada tarjeta: ${cardTitle}`);
+        console.log(` [DASHBOARD] Actualizada tarjeta: ${cardTitle}`);
       }
     });
   }
@@ -581,11 +581,11 @@
 
     const token = localStorage.getItem('razoconnect_admin_token');
     if (!token) {
-      console.warn('⚠️ [DASHBOARD] No hay token, no se pueden cargar totales de compras');
+      console.warn(' [DASHBOARD] No hay token, no se pueden cargar totales de compras');
       return;
     }
 
-    console.log('🔄 [DASHBOARD] Cargando totales de compras...');
+    console.log(' [DASHBOARD] Cargando totales de compras...');
 
     try {
       const response = await fetch('/api/admin/dashboard/compras-totales', {
@@ -593,7 +593,7 @@
       });
 
       if (response.status === 403) {
-        console.warn('⚠️ [DASHBOARD] 403 Forbidden en Compras - Sin permisos');
+        console.warn(' [DASHBOARD] 403 Forbidden en Compras - Sin permisos');
         return;
       }
 
@@ -630,10 +630,10 @@
           `${data.recepciones.totalPiezasRecibidas.toLocaleString('es-MX')} piezas`
         );
 
-        console.log('✅ [DASHBOARD] Totales de compras actualizados');
+        console.log(' [DASHBOARD] Totales de compras actualizados');
       }
     } catch (error) {
-      console.error('❌ [DASHBOARD] Error cargando totales de compras:', error);
+      console.error(' [DASHBOARD] Error cargando totales de compras:', error);
     }
   }
 
@@ -654,7 +654,7 @@
         if (subtitleElement) {
           subtitleElement.textContent = subtitle;
         }
-        console.log(`✅ [DASHBOARD] Actualizada tarjeta de compras: ${title}`);
+        console.log(` [DASHBOARD] Actualizada tarjeta de compras: ${title}`);
       }
     });
   }
@@ -673,12 +673,12 @@
     const welcomePanel = document.createElement('div');
     welcomePanel.className = 'admin-stat-card';
     welcomePanel.style.gridColumn = '1 / -1'; // Ocupar todo el ancho
-    welcomePanel.style.background = 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)';
+    welcomePanel.style.background = '#DBEAFE';
     welcomePanel.style.border = '2px solid #3B82F6';
     welcomePanel.innerHTML = `
       <div style="padding: 1.5rem;">
         <h2 style="margin: 0 0 0.5rem 0; color: #3B82F6; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-          🏭 Panel de Gestión de Compras
+           Panel de Gestión de Compras
         </h2>
         <p style="margin: 0 0 1rem 0; color: #1e40af; font-size: 0.95rem;">
           Bienvenido al panel de compras. Gestiona órdenes de compra, proveedores y recepciones de inventario.
@@ -710,7 +710,7 @@
     // Cargar totales dinámicamente
     loadComprasTotales();
     
-    console.log('✅ [DASHBOARD] Panel de bienvenida creado para compras');
+    console.log(' [DASHBOARD] Panel de bienvenida creado para compras');
   }
 
   /**
@@ -727,12 +727,12 @@
     const welcomePanel = document.createElement('div');
     welcomePanel.className = 'admin-stat-card';
     welcomePanel.style.gridColumn = '1 / -1'; // Ocupar todo el ancho
-    welcomePanel.style.background = 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)';
+    welcomePanel.style.background = '#D1FAE5';
     welcomePanel.style.border = '2px solid #10B981';
     welcomePanel.innerHTML = `
       <div style="padding: 1.5rem;">
         <h2 style="margin: 0 0 0.5rem 0; color: #10B981; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-          💰 Panel de Control Financiero
+           Panel de Control Financiero
         </h2>
         <p style="margin: 0 0 1rem 0; color: #065f46; font-size: 0.95rem;">
           Bienvenido al panel de gestión financiera. Administra cuentas por cobrar, cuentas por pagar y validación de pagos.
@@ -764,7 +764,7 @@
     // Cargar totales dinámicamente
     loadFinanzasTotales();
     
-    console.log('✅ [DASHBOARD] Panel de bienvenida creado para finanzas');
+    console.log(' [DASHBOARD] Panel de bienvenida creado para finanzas');
   }
 
   /**
@@ -779,10 +779,10 @@
     if (typeof originalLoadStats === 'function') {
       window.loadDashboardStats = async function() {
         if (roleConfig.fetchStats) {
-          console.log('✅ [DASHBOARD] Cargando estadísticas...');
+          console.log(' [DASHBOARD] Cargando estadísticas...');
           return await originalLoadStats();
         } else {
-          console.log('🚫 [DASHBOARD] Estadísticas no permitidas para este rol');
+          console.log(' [DASHBOARD] Estadísticas no permitidas para este rol');
           return Promise.resolve();
         }
       };
@@ -792,10 +792,10 @@
     if (typeof originalLoadOrders === 'function') {
       window.loadRecentOrders = async function() {
         if (roleConfig.fetchOrders) {
-          console.log('✅ [DASHBOARD] Cargando pedidos recientes...');
+          console.log(' [DASHBOARD] Cargando pedidos recientes...');
           return await originalLoadOrders();
         } else {
-          console.log('🚫 [DASHBOARD] Pedidos no permitidos para este rol');
+          console.log(' [DASHBOARD] Pedidos no permitidos para este rol');
           return Promise.resolve();
         }
       };
@@ -806,7 +806,7 @@
    * Inicializa el dashboard modular
    */
   function initModularDashboard() {
-    console.log('🚀 [DASHBOARD] Inicializando dashboard modular...');
+    console.log(' [DASHBOARD] Inicializando dashboard modular...');
     
     const roleConfig = setupDashboardVisibility();
     setupOrdersTableVisibility(roleConfig);
@@ -816,7 +816,7 @@
     createRolePlaceholders(roleConfig);
     interceptDataLoading(roleConfig);
     
-    console.log('✅ [DASHBOARD] Dashboard modular configurado correctamente');
+    console.log(' [DASHBOARD] Dashboard modular configurado correctamente');
   }
 
   // Ejecutar cuando el DOM esté listo, esperando a que API esté disponible

@@ -156,7 +156,7 @@
           ${
             cat.imagenUrl
               ? `<img src="${cat.imagenUrl}" alt="${cat.nombre}" class="category-card-image" />`
-              : `<div class="category-card-placeholder">🏷️</div>`
+              : `<div class="category-card-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /> </svg></div>`
           }
           <div class="category-card-content">
             <h3 class="category-card-title">${cat.nombre}</h3>
@@ -252,7 +252,7 @@
             ${
               firstImage
                 ? `<img src="${firstImage}" alt="${product.nombreProducto}" class="product-card-image" />`
-                : `<div class="product-card-placeholder">📦</div>`
+                : `<div class="product-card-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>`
             }
             ${
               !product.activo
@@ -390,7 +390,7 @@
             ${
               mainImage
                 ? `<img src="${mainImage}" alt="${product.nombreProducto}" class="product-modal-main-image" id="mainImage" />`
-                : `<div class="product-modal-main-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5f1ed 0%, #e5e7eb 100%); font-size: 5rem; opacity: 0.3;">📦</div>`
+                : `<div class="product-modal-main-image" style="display: flex; align-items: center; justify-content: center; background: #e5e7eb; font-size: 5rem; opacity: 0.3;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>`
             }
             ${
               images.length > 1

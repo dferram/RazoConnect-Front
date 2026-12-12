@@ -56,7 +56,7 @@ async function cargarSesionesAuditoria() {
       option.textContent = 'No hay sesiones de auditoría';
       option.disabled = true;
       select.appendChild(option);
-      console.log('⚠️ No hay sesiones de auditoría disponibles');
+      console.log(' No hay sesiones de auditoría disponibles');
     } else {
       sesiones.forEach(sesion => {
         const option = document.createElement('option');
@@ -65,10 +65,10 @@ async function cargarSesionesAuditoria() {
         option.textContent = `${sesion.nombre} (${new Date(fecha).toLocaleDateString('es-MX')})`;
         select.appendChild(option);
       });
-      console.log(`✅ Cargadas ${sesiones.length} sesiones de auditoría`);
+      console.log(` Cargadas ${sesiones.length} sesiones de auditoría`);
     }
   } catch (error) {
-    console.error('❌ Error cargando sesiones:', error);
+    console.error(' Error cargando sesiones:', error);
   }
 }
 
@@ -99,7 +99,7 @@ async function cargarOrdenesCompra() {
       option.textContent = 'No hay órdenes de compra';
       option.disabled = true;
       select.appendChild(option);
-      console.log('⚠️ No hay órdenes de compra disponibles');
+      console.log(' No hay órdenes de compra disponibles');
     } else {
       ordenes.forEach(orden => {
         const option = document.createElement('option');
@@ -108,10 +108,10 @@ async function cargarOrdenesCompra() {
         option.textContent = `OC #${orden.ordencompraid} - ${orden.proveedor_nombre} (${fecha})`;
         select.appendChild(option);
       });
-      console.log(`✅ Cargadas ${ordenes.length} órdenes de compra`);
+      console.log(` Cargadas ${ordenes.length} órdenes de compra`);
     }
   } catch (error) {
-    console.error('❌ Error cargando órdenes:', error);
+    console.error(' Error cargando órdenes:', error);
   }
 }
 
@@ -153,7 +153,7 @@ async function cargarPedidosSurtidos() {
       option.textContent = 'No hay pedidos surtidos';
       option.disabled = true;
       select.appendChild(option);
-      console.log('⚠️ No hay pedidos surtidos disponibles');
+      console.log(' No hay pedidos surtidos disponibles');
     } else {
       pedidosSurtidos.forEach(pedido => {
         const option = document.createElement('option');
@@ -162,10 +162,10 @@ async function cargarPedidosSurtidos() {
         option.textContent = `Pedido #${pedido.pedidoId} - ${pedido.clienteNombre} (${fecha})`;
         select.appendChild(option);
       });
-      console.log(`✅ Cargados ${pedidosSurtidos.length} pedidos surtidos`);
+      console.log(` Cargados ${pedidosSurtidos.length} pedidos surtidos`);
     }
   } catch (error) {
-    console.error('❌ Error cargando pedidos:', error);
+    console.error(' Error cargando pedidos:', error);
   }
 }
 
@@ -215,7 +215,7 @@ function configurarEventListeners() {
 
 /**
  * Aplicar filtros y cargar datos
- * ✅ REFACTORIZADO: Ahora trabaja con datos de trazabilidad de origen
+ *  REFACTORIZADO: Ahora trabaja con datos de trazabilidad de origen
  */
 async function aplicarFiltros() {
   const fechaInicio = document.getElementById('filtroFechaInicio').value;
@@ -288,13 +288,13 @@ async function cargarAjustes() {
     
     // Filtro por pedido (solo para SALIDA_PEDIDO o VENTA)
     const pedidoValue = document.getElementById('filtroPedido').value;
-    console.log('🔍 [FILTRO PEDIDO] Valor:', pedidoValue, 'Tipo movimiento:', filtrosActivos.tipoMovimiento);
+    console.log(' [FILTRO PEDIDO] Valor:', pedidoValue, 'Tipo movimiento:', filtrosActivos.tipoMovimiento);
     
     if (pedidoValue && (filtrosActivos.tipoMovimiento === 'SALIDA_PEDIDO' || filtrosActivos.tipoMovimiento === 'VENTA')) {
       params.append('pedidoId', pedidoValue);
-      console.log('✅ [FILTRO PEDIDO] Agregado pedidoId:', pedidoValue);
+      console.log(' [FILTRO PEDIDO] Agregado pedidoId:', pedidoValue);
     } else if (pedidoValue) {
-      console.log('⚠️ [FILTRO PEDIDO] No se agregó - tipo movimiento no coincide');
+      console.log(' [FILTRO PEDIDO] No se agregó - tipo movimiento no coincide');
     }
 
     const response = await fetch(`/api/admin/ajustes-inventario/filtrados?${params.toString()}`, {
@@ -311,8 +311,8 @@ async function cargarAjustes() {
     resumenTipoData = result.data.resumenPorTipo || null;
     pedidoDetalles = result.data.pedidoDetalles || null;
     
-    console.log('📦 [RESPUESTA] Ajustes:', ajustesData.length);
-    console.log('📦 [RESPUESTA] Pedido Detalles:', pedidoDetalles ? `Pedido #${pedidoDetalles.pedidoId}` : 'null');
+    console.log(' [RESPUESTA] Ajustes:', ajustesData.length);
+    console.log(' [RESPUESTA] Pedido Detalles:', pedidoDetalles ? `Pedido #${pedidoDetalles.pedidoId}` : 'null');
 
     renderizarTabla();
     renderizarTotales();
@@ -321,14 +321,14 @@ async function cargarAjustes() {
     renderizarPedidoDetalles();
     
     if (pedidoDetalles) {
-      console.log('✅ [RENDER] Detalles del pedido renderizados');
+      console.log(' [RENDER] Detalles del pedido renderizados');
     } else {
-      console.log('⚠️ [RENDER] No hay detalles de pedido para renderizar');
+      console.log(' [RENDER] No hay detalles de pedido para renderizar');
     }
 
-    console.log(`✅ Cargados ${ajustesData.length} ajustes de inventario`);
-    console.log(`📊 Total Piezas: ${totalesData?.totalPiezas || 0}`);
-    console.log(`💰 Valor Total: $${totalesData?.valorTotalizado || 0}`);
+    console.log(` Cargados ${ajustesData.length} ajustes de inventario`);
+    console.log(` Total Piezas: ${totalesData?.totalPiezas || 0}`);
+    console.log(` Valor Total: $${totalesData?.valorTotalizado || 0}`);
 
   } catch (error) {
     console.error('Error cargando ajustes:', error);
@@ -359,13 +359,13 @@ function renderizarTabla() {
   emptyState.style.display = 'none';
 
   tbody.innerHTML = ajustesData.map(ajuste => {
-    // ✅ Formato de fecha corto
+    //  Formato de fecha corto
     const fecha = new Date(ajuste.fecha).toLocaleDateString('es-MX', {
       day: '2-digit',
       month: '2-digit'
     });
 
-    // ✅ Indicador de dirección (Entrada/Salida)
+    //  Indicador de dirección (Entrada/Salida)
     const direccionHTML = ajuste.esEntrada 
       ? '<span class="direccion-movimiento direccion-entrada"><i class="bi bi-arrow-up-circle-fill"></i> Entrada</span>'
       : '<span class="direccion-movimiento direccion-salida"><i class="bi bi-arrow-down-circle-fill"></i> Salida</span>';
@@ -374,10 +374,10 @@ function renderizarTabla() {
     const cantidadAbsoluta = Math.abs(ajuste.cantidad);
     const piezasAbsolutas = Math.abs(ajuste.totalPiezas);
     
-    // ✅ Badge de origen con icono
+    //  Badge de origen con icono
     const origenBadge = obtenerBadgeOrigen(ajuste.tipoOrigen);
     
-    // ✅ Referencia clickeable
+    //  Referencia clickeable
     const referenciaHTML = obtenerReferenciaHTML(ajuste);
     
     // Color visual indicator
@@ -811,7 +811,7 @@ async function exportarPDF() {
  */
 /**
  * Obtener badge HTML para el origen del movimiento
- * ✅ NUEVO: Badges visuales con iconos para cada tipo de origen
+ *  NUEVO: Badges visuales con iconos para cada tipo de origen
  */
 function obtenerBadgeOrigen(tipoOrigen) {
   const badges = {
@@ -827,7 +827,7 @@ function obtenerBadgeOrigen(tipoOrigen) {
 
 /**
  * Obtener HTML de referencia clickeable según el origen
- * ✅ NUEVO: Referencias clickeables a OC o Sesión de Auditoría con indicador de estado
+ *  NUEVO: Referencias clickeables a OC o Sesión de Auditoría con indicador de estado
  */
 function obtenerReferenciaHTML(ajuste) {
   if (ajuste.ordenCompraId) {
@@ -952,7 +952,7 @@ function formatearFecha(fecha) {
   });
 }
 
-// ✅ DEPRECADO: Reemplazado por obtenerReferenciaHTML()
+//  DEPRECADO: Reemplazado por obtenerReferenciaHTML()
 // Mantener por compatibilidad temporal
 function determinarOrigen(motivo, sesionNombre) {
   if (!motivo && !sesionNombre) return 'Manual';

@@ -683,7 +683,7 @@ async function descargarPDF() {
 
         if (filteredCoincidencias.length > 0) {
             yPosition = crearTabla(
-                `✓ Coincidencias (${filteredCoincidencias.length} productos)`,
+                ` Coincidencias (${filteredCoincidencias.length} productos)`,
                 filteredCoincidencias,
                 [34, 197, 94],
                 [22, 163, 74],

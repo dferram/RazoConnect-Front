@@ -14,16 +14,16 @@
   'use strict';
 
   console.log('═══════════════════════════════════════════════════');
-  console.log('🚀 CARGANDO CONTENIDO DINÁMICO DESDE CMS');
+  console.log(' CARGANDO CONTENIDO DINÁMICO DESDE CMS');
   console.log('═══════════════════════════════════════════════════');
 
   try {
-    // ✅ CACHE BUSTING: Agregar timestamp para evitar caché del navegador
+    //  CACHE BUSTING: Agregar timestamp para evitar caché del navegador
     const timestamp = Date.now();
     const apiUrl = `/api/public/landing-content?t=${timestamp}`;
     
-    console.log('📡 Fetching landing content from API...');
-    console.log('🔗 URL:', apiUrl);
+    console.log(' Fetching landing content from API...');
+    console.log(' URL:', apiUrl);
 
     const response = await fetch(apiUrl);
     
@@ -34,13 +34,13 @@
     const data = await response.json();
 
     if (!data.success || !data.data) {
-      console.error('❌ Failed to load landing content:', data);
+      console.error(' Failed to load landing content:', data);
       return;
     }
 
     const content = data.data;
-    console.log('✅ Contenido cargado desde la base de datos');
-    console.log('📦 Estructura del JSON:', JSON.stringify(content, null, 2));
+    console.log(' Contenido cargado desde la base de datos');
+    console.log(' Estructura del JSON:', JSON.stringify(content, null, 2));
 
     // ============================================
     // FUNCIONES AUXILIARES
@@ -84,7 +84,7 @@
           return button.value || button.url || '#';
         
         default:
-          console.warn(`⚠️ Tipo de botón desconocido: ${button.type}`);
+          console.warn(` Tipo de botón desconocido: ${button.type}`);
           return '#';
       }
     }
@@ -117,20 +117,20 @@
     // HERO SLIDER - Actualizar los 3 slides
     // ============================================
     
-    console.log('\n🎠 PROCESANDO HERO SLIDER...');
+    console.log('\n PROCESANDO HERO SLIDER...');
     
     for (let i = 1; i <= 3; i++) {
       console.log(`\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-      console.log(`🔍 PROCESANDO SLIDE ${i}`);
+      console.log(` PROCESANDO SLIDE ${i}`);
       console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
       
       const slideData = content[`hero_slide_${i}`];
       if (!slideData) {
-        console.warn(`⚠️ No hay datos para slide ${i}`);
+        console.warn(` No hay datos para slide ${i}`);
         continue;
       }
 
-      console.log(`📦 Datos del slide ${i}:`, slideData);
+      console.log(` Datos del slide ${i}:`, slideData);
       // ═══════════════════════════════════════════
       // 1. ACTUALIZAR IMAGEN DE FONDO
       // ═══════════════════════════════════════════
@@ -138,7 +138,7 @@
         const heroSlide = document.getElementById(`hero-slide-${i}`);
         if (heroSlide) {
           heroSlide.style.backgroundImage = `url('${slideData.image}')`;
-          console.log(`✅ Imagen de fondo actualizada: ${slideData.image}`);
+          console.log(` Imagen de fondo actualizada: ${slideData.image}`);
         }
       }
 
@@ -150,21 +150,21 @@
       const eyebrowEl = document.getElementById(`slide${i}-eyebrow`);
       if (eyebrowEl && slideData.eyebrow) {
         eyebrowEl.textContent = slideData.eyebrow;
-        console.log(`✅ Eyebrow: "${slideData.eyebrow}"`);
+        console.log(` Eyebrow: "${slideData.eyebrow}"`);
       }
 
       // Título principal
       const titleEl = document.getElementById(`slide${i}-title`);
       if (titleEl && slideData.title) {
         titleEl.textContent = slideData.title;
-        console.log(`✅ Título: "${slideData.title}"`);
+        console.log(` Título: "${slideData.title}"`);
       }
 
       // Descripción
       const descEl = document.getElementById(`slide${i}-description`);
       if (descEl && slideData.description) {
         descEl.textContent = slideData.description;
-        console.log(`✅ Descripción: "${slideData.description}"`);
+        console.log(` Descripción: "${slideData.description}"`);
       }
 
       // ═══════════════════════════════════════════
@@ -174,7 +174,7 @@
       if (primaryBtn && slideData.cta) {
         primaryBtn.textContent = slideData.cta.text || slideData.cta_text || 'Ver más';
         primaryBtn.href = generateSmartURL(slideData.cta);
-        console.log(`✅ Botón principal: "${primaryBtn.textContent}" → ${primaryBtn.href}`);
+        console.log(` Botón principal: "${primaryBtn.textContent}" → ${primaryBtn.href}`);
       }
 
       // ═══════════════════════════════════════════
@@ -185,16 +185,16 @@
         // Limpiar botones previos
         extraButtonsContainer.innerHTML = '';
         
-        console.log(`🔘 Generando ${slideData.extra_buttons.length} botones extra...`);
+        console.log(` Generando ${slideData.extra_buttons.length} botones extra...`);
         
         slideData.extra_buttons.forEach((buttonConfig, index) => {
           const button = createButton(buttonConfig, false);
           extraButtonsContainer.appendChild(button);
-          console.log(`   ✅ Botón ${index + 1}: "${buttonConfig.text}" → ${button.href}`);
+          console.log(`    Botón ${index + 1}: "${buttonConfig.text}" → ${button.href}`);
         });
       }
 
-      console.log(`✅ Slide ${i} completado`);
+      console.log(` Slide ${i} completado`);
     }
 
     // ============================================
@@ -206,7 +206,7 @@
       const categoriesTitle = document.querySelector('#categories-section .section-title');
       if (categoriesTitle) {
         categoriesTitle.textContent = content.categories_section_title;
-        console.log('✅ Categories section title updated');
+        console.log(' Categories section title updated');
       }
     }
 
@@ -215,28 +215,28 @@
       const featuredTitle = document.querySelector('#featured-section .section-title');
       if (featuredTitle) {
         featuredTitle.textContent = content.featured_section_title;
-        console.log('✅ Featured section title updated');
+        console.log(' Featured section title updated');
       }
     }
 
     console.log('\n═══════════════════════════════════════════════════');
-    console.log('🎉 CONTENIDO DINÁMICO APLICADO EXITOSAMENTE');
+    console.log(' CONTENIDO DINÁMICO APLICADO EXITOSAMENTE');
     console.log('═══════════════════════════════════════════════════');
-    console.log('🚀 Landing page actualizada desde el CMS');
-    console.log('\n💡 CARACTERÍSTICAS ACTIVAS:');
-    console.log('   ✅ Textos dinámicos por ID');
-    console.log('   ✅ Imágenes de fondo desde Cloudinary');
-    console.log('   ✅ URLs inteligentes (categoría/filtro/estático)');
-    console.log('   ✅ Botones extra generados dinámicamente');
+    console.log(' Landing page actualizada desde el CMS');
+    console.log('\n CARACTERÍSTICAS ACTIVAS:');
+    console.log('    Textos dinámicos por ID');
+    console.log('    Imágenes de fondo desde Cloudinary');
+    console.log('    URLs inteligentes (categoría/filtro/estático)');
+    console.log('    Botones extra generados dinámicamente');
     console.log('═══════════════════════════════════════════════════\n');
 
   } catch (error) {
     console.error('═══════════════════════════════════════════════════');
-    console.error('❌ ERROR AL CARGAR CONTENIDO DINÁMICO');
+    console.error(' ERROR AL CARGAR CONTENIDO DINÁMICO');
     console.error('═══════════════════════════════════════════════════');
     console.error('Error:', error.message);
     console.error('Stack:', error.stack);
-    console.warn('⚠️ La página mostrará contenido estático como fallback');
+    console.warn(' La página mostrará contenido estático como fallback');
     console.error('═══════════════════════════════════════════════════');
     // No mostrar error al usuario, usar contenido estático como fallback
   }

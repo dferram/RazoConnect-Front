@@ -150,7 +150,7 @@
         "Tu sesión ha expirado o no tienes permisos para acceder. Por favor, inicia sesión nuevamente."
       );
     } catch (error) {
-      console.error("❌ Staff authentication failed:", error);
+      console.error(" Staff authentication failed:", error);
 
       // En caso de error de red temporal, NO limpiar token ni redirigir de inmediato
       // (para no sacar al usuario si el backend está reiniciando).

@@ -104,7 +104,7 @@ function renderReglas() {
           <td>${Number.isInteger(piezas) ? piezas : "-"}</td>
           <td>
             <button type="button" class="btn btn-light btn-sm" id="btnAbrirModalReglasInline" onclick="window.__openReglasEmpaqueModal && window.__openReglasEmpaqueModal()" title="Editar">
-              ✏️
+              
             </button>
           </td>
         </tr>
@@ -142,7 +142,7 @@ function renderPendientes(solicitudes) {
       const cantidad = Number.parseInt(cantidadRaw, 10);
       const cantidadTxt = Number.isInteger(cantidad) && cantidad > 0 ? `${cantidad}` : "—";
       return `<div style="display:flex; gap:0.5rem; align-items:flex-start; margin-top: 0.35rem;">
-        <div style="font-weight:900;">⏳</div>
+        <div style="font-weight:900;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg></div>
         <div style="flex:1;">
           <div style="font-weight:800; color:#9A3412;">Cambio pendiente de aprobación</div>
           <div style="color:#92400E; font-weight:700;">${tipoNombre} → ${cantidadTxt} pzas</div>
@@ -294,7 +294,7 @@ function addReglaRowToModal(regla) {
           ${buildTipoDatalistHtml()}
         </datalist>
         <small style="display: block; margin-top: 0.25rem; color: #6b7280; font-size: 0.75rem;">
-          💡 Puedes seleccionar uno existente o escribir uno nuevo
+           Puedes seleccionar uno existente o escribir uno nuevo
         </small>
       </div>
     </td>

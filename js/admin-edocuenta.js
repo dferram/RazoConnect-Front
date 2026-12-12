@@ -66,7 +66,7 @@
         .filter(Boolean)
         .slice(0, 2)
         .map((x) => x[0]?.toUpperCase())
-        .join("") || "🏭";
+        .join("") || "";
 
       card.innerHTML = `
         <div class="bank-card-top">

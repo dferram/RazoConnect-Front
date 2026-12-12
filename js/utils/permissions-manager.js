@@ -39,7 +39,7 @@ class PermissionsManager {
                     localStorage.getItem('razoconnect_agente_token');
 
       if (!token) {
-        console.warn('⚠️ No hay token de autenticación');
+        console.warn(' No hay token de autenticación');
         return null;
       }
 
@@ -52,7 +52,7 @@ class PermissionsManager {
 
       if (!response.ok) {
         if (response.status === 401) {
-          console.warn('⚠️ Token inválido o expirado');
+          console.warn(' Token inválido o expirado');
           this.clearPermissions();
           return null;
         }
@@ -79,13 +79,13 @@ class PermissionsManager {
           timestamp: this.lastUpdate
         }));
 
-        console.log('✅ Permisos cargados:', this.rol, this.permissions);
+        console.log(' Permisos cargados:', this.rol, this.permissions);
         return this.permissions;
       }
 
       return null;
     } catch (error) {
-      console.error('❌ Error cargando permisos:', error);
+      console.error(' Error cargando permisos:', error);
       
       // Intentar cargar desde localStorage como fallback
       try {
@@ -96,7 +96,7 @@ class PermissionsManager {
             this.permissions = data.permisos;
             this.rol = data.rol;
             this.lastUpdate = data.timestamp;
-            console.log('📦 Usando permisos en caché');
+            console.log(' Usando permisos en caché');
             return this.permissions;
           }
         }
@@ -116,7 +116,7 @@ class PermissionsManager {
    */
   hasPermission(modulo, accion) {
     if (!this.permissions) {
-      console.warn('⚠️ Permisos no cargados. Llama a loadPermissions() primero.');
+      console.warn(' Permisos no cargados. Llama a loadPermissions() primero.');
       return false;
     }
 

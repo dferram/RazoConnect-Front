@@ -412,7 +412,7 @@ async function mostrarAlertaBackorders(backorders) {
   `).join('');
 
   const result = await Swal.fire({
-    title: '⚠️ Backorders Afectados',
+    title: ' Backorders Afectados',
     html: `
       <p>Los siguientes pedidos de clientes tienen backorders vinculados a los productos eliminados:</p>
       ${listaBackorders}

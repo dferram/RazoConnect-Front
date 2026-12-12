@@ -266,7 +266,7 @@ const cargarMotivos = async () => {
 
 const renderizarMotivos = (motivos, tipo) => {
     const motivoSelect = document.getElementById('motivo');
-    const icono = tipo === 'MERMA' ? '🔻' : '🔺';
+    const icono = tipo === 'MERMA' ? '' : '';
     
     motivoSelect.innerHTML = `
         <option value="">Selecciona el motivo...</option>

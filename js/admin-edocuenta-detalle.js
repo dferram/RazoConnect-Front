@@ -341,7 +341,7 @@
       for (const m of movimientos) {
         const tipo = safeText(m.tipo).toLowerCase();
         const isCargo = tipo === "cargo";
-        const icon = isCargo ? "📦" : "💵";
+        const icon = isCargo ? "" : "";
         const css = isCargo ? "bank-event bank-event-cargo" : "bank-event bank-event-abono";
         const amount = formatMoney(m.monto);
         const fecha = fmtDate(m.fecha);

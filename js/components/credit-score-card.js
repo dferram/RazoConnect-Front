@@ -31,28 +31,28 @@ function getRiskConfig(nivelRiesgo) {
     case 'BAJO':
       return {
         class: 'risk-bajo',
-        icon: '✅',
+        icon: '',
         title: 'Riesgo Bajo',
         message: 'El perfil del cliente cumple con los criterios recomendados.'
       };
     case 'MEDIO':
       return {
         class: 'risk-medio',
-        icon: '⚠️',
+        icon: '',
         title: 'Precaución - Riesgo Medio',
         message: 'Se recomienda revisar cuidadosamente los indicadores.'
       };
     case 'ALTO':
       return {
         class: 'risk-alto',
-        icon: '⛔',
+        icon: '',
         title: 'Atención - Riesgo Alto',
         message: 'Se detectaron factores de riesgo significativos.'
       };
     default:
       return {
         class: 'risk-medio',
-        icon: '❓',
+        icon: '',
         title: 'Análisis Pendiente',
         message: 'No se pudo determinar el nivel de riesgo.'
       };

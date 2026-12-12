@@ -73,7 +73,7 @@
         document.body.style.paddingTop = "72px";
       }
 
-      console.log(`✅ Header dinámico cargado: ${authenticated ? 'Cliente' : 'Público'}`);
+      console.log(` Header dinámico cargado: ${authenticated ? 'Cliente' : 'Público'}`);
     } catch (error) {
       console.error("Error cargando header dinámico:", error);
     }

@@ -114,7 +114,7 @@
     if (datos.productosRecibidos && datos.productosRecibidos.length > 0) {
       tableData.push([
         { 
-          content: '✅ PRODUCTOS RECIBIDOS', 
+          content: ' PRODUCTOS RECIBIDOS', 
           colSpan: 9, 
           styles: { 
             fillColor: [209, 250, 229], 
@@ -145,7 +145,7 @@
     if (datos.productosFaltantes && datos.productosFaltantes.length > 0) {
       tableData.push([
         { 
-          content: '❌ PRODUCTOS FALTANTES (CERRADOS - NO LLEGARÁN)', 
+          content: ' PRODUCTOS FALTANTES (CERRADOS - NO LLEGARÁN)', 
           colSpan: 9, 
           styles: { 
             fillColor: [254, 226, 226], 
@@ -347,6 +347,6 @@
       }
     };
     
-    console.log('✅ Módulo PDF de Entrada de Almacén cargado correctamente');
+    console.log(' Módulo PDF de Entrada de Almacén cargado correctamente');
   });
 })();

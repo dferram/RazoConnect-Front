@@ -19,9 +19,9 @@ function actualizarTotalesSesion() {
   let totalCosto = 0;
   let totalVenta = 0;
 
-  console.log('💰 [TOTALES] Calculando totales financieros...');
-  console.log('💰 [TOTALES] Items en sesión:', window.sesionRecepcion.length);
-  console.log('💰 [TOTALES] State items disponibles:', window.recepcionState?.items?.length || 0);
+  console.log(' [TOTALES] Calculando totales financieros...');
+  console.log(' [TOTALES] Items en sesión:', window.sesionRecepcion.length);
+  console.log(' [TOTALES] State items disponibles:', window.recepcionState?.items?.length || 0);
 
   // Calculate totals from session data
   window.sesionRecepcion.forEach((item, index) => {
@@ -33,7 +33,7 @@ function actualizarTotalesSesion() {
     const itemInfo = Array.isArray(stateItems) ? stateItems.find(x => String(x.detalleId) === String(item.detalleId)) : null;
     const precioVenta = parseFloat(itemInfo?.precioofertaunitario || itemInfo?.preciounitario || 0);
     
-    console.log(`💰 [TOTALES] Item ${index + 1}:`, {
+    console.log(` [TOTALES] Item ${index + 1}:`, {
       detalleId: item.detalleId,
       nombreProducto: item.nombreProducto,
       cantidadPiezas,
@@ -47,7 +47,7 @@ function actualizarTotalesSesion() {
     totalVenta += cantidadPiezas * precioVenta;
   });
 
-  console.log('💰 [TOTALES] Resultados finales:', {
+  console.log(' [TOTALES] Resultados finales:', {
     totalPiezas,
     totalCosto,
     totalVenta

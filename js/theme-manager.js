@@ -38,14 +38,14 @@
       displayName: "Día del Padre",
       className: "theme-diapadre",
       icon: "👨‍👦",
-      dateRanges: [{ startMonth: 6, startDay: 1, endMonth: 6, endDay: 30 }],
+      dateRanges: [{ startMonth: 6, startDay: 1, endMonth: 6, endDay: 21 }],
     },
     graduaciones: {
       name: "graduaciones",
       displayName: "Graduaciones",
       className: "theme-graduaciones",
       icon: "🎓",
-      dateRanges: [{ startMonth: 7, startDay: 1, endMonth: 7, endDay: 31 }],
+      dateRanges: [{ startMonth: 6, startDay: 22, endMonth: 8, endDay: 31 }],
     },
     todaOcasion: {
       name: "todaOcasion",
@@ -88,7 +88,7 @@
         };
       }
 
-      this.log("✅ Theme Manager iniciado correctamente");
+      this.log(" Theme Manager iniciado correctamente");
     }
 
     /**
@@ -181,7 +181,7 @@
       const theme = THEMES[themeName];
 
       if (!theme) {
-        console.error(`❌ Tema "${themeName}" no encontrado`);
+        console.error(` Tema "${themeName}" no encontrado`);
         return false;
       }
 

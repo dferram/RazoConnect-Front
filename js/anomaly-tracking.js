@@ -153,7 +153,7 @@ class AnomalyTracker {
     `;
 
     const result = await Swal.fire({
-      title: `${esMerma ? '⚠️ Merma Detectada' : '✨ Excedente Detectado'}`,
+      title: `${esMerma ? ' Merma Detectada' : ' Excedente Detectado'}`,
       html: html,
       icon: esMerma ? 'warning' : 'info',
       showCancelButton: true,

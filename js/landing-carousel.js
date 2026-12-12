@@ -50,7 +50,7 @@ class CarouselManager {
       return;
     }
 
-    console.log('🎪 Inicializando carrusel:', {
+    console.log(' Inicializando carrusel:', {
       container: this.container.id,
       hasPrevBtn: !!this.prevBtn,
       hasNextBtn: !!this.nextBtn,
@@ -87,9 +87,9 @@ class CarouselManager {
         console.log('← Click en botón anterior');
         this.prev();
       });
-      console.log('✅ Evento click agregado al botón anterior');
+      console.log(' Evento click agregado al botón anterior');
     } else {
-      console.warn('⚠️ Botón anterior no encontrado');
+      console.warn(' Botón anterior no encontrado');
     }
     
     if (this.nextBtn) {
@@ -97,9 +97,9 @@ class CarouselManager {
         console.log('→ Click en botón siguiente');
         this.next();
       });
-      console.log('✅ Evento click agregado al botón siguiente');
+      console.log(' Evento click agregado al botón siguiente');
     } else {
-      console.warn('⚠️ Botón siguiente no encontrado');
+      console.warn(' Botón siguiente no encontrado');
     }
 
     if (this.track) {
@@ -139,7 +139,7 @@ class CarouselManager {
 
   updateItems() {
     this.items = Array.from(this.track.querySelectorAll('.carousel-card'));
-    console.log('📋 Items actualizados:', this.items.length);
+    console.log(' Items actualizados:', this.items.length);
     this.updateNavigation();
     
     // Asegurar que el slide inicial funcione
@@ -149,41 +149,41 @@ class CarouselManager {
   }
 
   prev() {
-    console.log('🔙 Prev llamado. Index actual:', this.currentIndex);
+    console.log(' Prev llamado. Index actual:', this.currentIndex);
     if (this.currentIndex > 0) {
       this.currentIndex--;
-      console.log('✅ Moviendo a index:', this.currentIndex);
+      console.log(' Moviendo a index:', this.currentIndex);
       this.slide();
       this.resetAutoScroll();
     } else {
-      console.log('⚠️ Ya está en el inicio');
+      console.log(' Ya está en el inicio');
     }
   }
 
   next() {
     const maxIndex = Math.max(0, this.items.length - Math.floor(this.itemsPerView));
-    console.log('🔜 Next llamado. Index actual:', this.currentIndex, 'Max:', maxIndex);
+    console.log(' Next llamado. Index actual:', this.currentIndex, 'Max:', maxIndex);
     
     if (this.currentIndex < maxIndex) {
       this.currentIndex++;
-      console.log('✅ Moviendo a index:', this.currentIndex);
+      console.log(' Moviendo a index:', this.currentIndex);
       this.slide();
       this.resetAutoScroll();
     } else {
-      console.log('⚠️ Ya está en el final');
+      console.log(' Ya está en el final');
     }
   }
 
   slide() {
     if (!this.track || this.items.length === 0) {
-      console.warn('⚠️ No se puede hacer slide: track o items vacíos');
+      console.warn(' No se puede hacer slide: track o items vacíos');
       return;
     }
 
     const cardWidth = this.items[0].offsetWidth;
     const offset = -(this.currentIndex * (cardWidth + this.gap));
     
-    console.log('🎠 Sliding:', {
+    console.log(' Sliding:', {
       currentIndex: this.currentIndex,
       cardWidth,
       gap: this.gap,
@@ -259,7 +259,7 @@ async function loadCategoriesCarousel() {
   try {
     let categories = [];
     
-    // ✅ MISIÓN 3: Cargar desde base de datos con cache-busting
+    //  MISIÓN 3: Cargar desde base de datos con cache-busting
     const timestamp = Date.now();
     const response = await fetch(`/api/public/landing-items?t=${timestamp}`);
     const data = await response.json();
@@ -303,7 +303,7 @@ async function loadCategoriesCarousel() {
     console.error('Error cargando categorías:', error);
     container.innerHTML = `
       <div class="carousel-empty">
-        <p>⚠️ Error al cargar las categorías. Por favor intenta más tarde.</p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Error al cargar las categorías. Por favor intenta más tarde.</p>
       </div>
     `;
   }
@@ -316,7 +316,7 @@ async function loadBrandsCarousel() {
   try {
     let proveedores = [];
     
-    // ✅ MISIÓN 3: Cargar desde base de datos con cache-busting
+    //  MISIÓN 3: Cargar desde base de datos con cache-busting
     const timestamp = Date.now();
     const response = await fetch(`/api/public/landing-items?t=${timestamp}`);
     const data = await response.json();
@@ -368,7 +368,7 @@ async function loadBrandsCarousel() {
     console.error('Error cargando marcas:', error);
     container.innerHTML = `
       <div class="carousel-empty">
-        <p>⚠️ Error al cargar las marcas. Por favor intenta más tarde.</p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Error al cargar las marcas. Por favor intenta más tarde.</p>
       </div>
     `;
   }

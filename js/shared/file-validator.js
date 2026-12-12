@@ -81,7 +81,7 @@ function validateFile(file, limitType) {
   if (file.size > limits.maxSizeBytes) {
     return {
       valid: false,
-      error: `⚠️ La imagen "${file.name}" excede el límite de ${limits.maxSizeMB}MB\n` +
+      error: ` La imagen "${file.name}" excede el límite de ${limits.maxSizeMB}MB\n` +
              `Tamaño actual: ${formatBytes(file.size)}\n` +
              `Por favor, reduce el tamaño antes de subirla.`,
       sizeMB: fileSizeMB
@@ -95,7 +95,7 @@ function validateFile(file, limitType) {
   if (!extension) {
     return {
       valid: false,
-      error: `⚠️ Archivo sin extensión: "${file.name}"\n` +
+      error: ` Archivo sin extensión: "${file.name}"\n` +
              `Formatos permitidos: ${limits.allowedFormats.join(', ').toUpperCase()}`,
       sizeMB: fileSizeMB
     };
@@ -104,7 +104,7 @@ function validateFile(file, limitType) {
   if (!limits.allowedFormats.includes(extension)) {
     return {
       valid: false,
-      error: `⚠️ Formato no permitido: ${extension.toUpperCase()}\n` +
+      error: ` Formato no permitido: ${extension.toUpperCase()}\n` +
              `Formatos permitidos: ${limits.allowedFormats.join(', ').toUpperCase()}`,
       sizeMB: fileSizeMB
     };

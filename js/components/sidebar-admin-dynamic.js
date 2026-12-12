@@ -20,7 +20,7 @@
       items: [
         {
           label: 'Dashboard',
-          icon: '📊',
+          icon: '',
           href: '/admin/dashboard.html',
           modules: [] // Siempre visible para usuarios autenticados
         }
@@ -31,25 +31,25 @@
       items: [
         {
           label: 'Pedidos',
-          icon: '📦',
+          icon: '',
           href: '/admin/pedidos.html',
           modules: ['ventas', 'pedidos']
         },
         {
           label: 'Clientes',
-          icon: '👥',
+          icon: '',
           href: '/admin-clientes.html',
           modules: ['clientes', 'ventas']
         },
         {
           label: 'Agentes',
-          icon: '💼',
+          icon: '',
           href: '/admin/agentes.html',
           modules: ['agentes', 'ventas']
         },
         {
           label: 'Cupones',
-          icon: '🎟️',
+          icon: '',
           href: '/admin/cupones.html',
           modules: ['cupones', 'marketing']
         }
@@ -60,25 +60,25 @@
       items: [
         {
           label: 'Productos',
-          icon: '🎁',
+          icon: '',
           href: '/admin/agregar-producto.html',
           modules: ['productos', 'catalogo']
         },
         {
           label: 'Categorías',
-          icon: '🏷️',
+          icon: '',
           href: '/admin/categorias.html',
           modules: ['productos', 'catalogo']
         },
         {
           label: 'Vista Tienda (Cliente)',
-          icon: '📚',
+          icon: '',
           href: '/admin/catalogo-visual.html',
           modules: ['productos', 'catalogo', 'marketing']
         },
         {
           label: 'Editor Portada',
-          icon: '🎨',
+          icon: '',
           href: '/admin/landing-editor.html',
           modules: ['marketing', 'catalogo']
         }
@@ -89,44 +89,44 @@
       items: [
         {
           label: 'Comisiones',
-          icon: '💰',
+          icon: '',
           href: '/admin/comisiones.html',
           modules: ['comisiones', 'finanzas']
         },
         {
           label: 'Gestión de Créditos',
-          icon: '✅',
+          icon: '',
           href: '/admin/aprobaciones.html',
           modules: ['credito', 'finanzas']
         },
         {
           label: 'Cuentas por cobrar',
-          icon: '💳',
+          icon: '',
           href: '/admin/cxc.html',
           modules: ['cobranza', 'finanzas']
         },
         {
           label: 'Validar pagos',
-          icon: '✓',
+          icon: '',
           href: '/admin/validar-pagos.html',
           modules: ['finanzas', 'cobranza'],
           iconClass: 'bi bi-file-earmark-check'
         },
         {
           label: 'Edo. Cuenta Proveedores',
-          icon: '🏦',
+          icon: '',
           href: '/admin/edocuenta.html',
           modules: ['finanzas', 'compras']
         },
         {
           label: 'Cuentas por pagar',
-          icon: '🧮',
+          icon: '',
           href: '/admin/cuentaspagar.html',
           modules: ['finanzas']
         },
         {
           label: 'Historial Pagados',
-          icon: '✅',
+          icon: '',
           href: '/admin/cuentaspagadas.html',
           modules: ['finanzas']
         }
@@ -137,31 +137,31 @@
       items: [
         {
           label: 'Inventario',
-          icon: '📈',
+          icon: '',
           href: '/admin/inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Ajustes y Mermas',
-          icon: '📝',
+          icon: '',
           href: '/admin/ajuste-inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Historial de Ajustes',
-          icon: '📋',
+          icon: '',
           href: '/admin/historial-ajustes.html',
           modules: ['inventario', 'auditoria']
         },
         {
           label: 'Toma de Inventario',
-          icon: '🧾',
+          icon: '',
           href: '/admin/toma-inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Auditoría Mensual',
-          icon: '🔍',
+          icon: '',
           href: '/admin/auditoria-mensual.html',
           modules: ['inventario', 'auditoria']
         }
@@ -172,32 +172,32 @@
       items: [
         {
           label: 'Proveedores',
-          icon: '🏭',
+          icon: '',
           href: '/admin/proveedores.html',
           modules: ['compras', 'proveedores']
         },
         {
           label: 'Órdenes de compra',
-          icon: '📄',
+          icon: '',
           href: '/admin/ordenes-compra.html',
           modules: ['compras']
         },
         {
           label: 'Crear Orden Compra',
-          icon: '📋',
+          icon: '',
           href: '/admin/crear-oc.html',
           modules: ['compras']
         },
         {
           label: 'Consolidación de Compras',
-          icon: '📦',
+          icon: '',
           href: '/admin/grupos-ordenes.html',
           modules: ['compras'],
           iconClass: 'bi bi-collection'
         },
         {
           label: 'Recibir inventario',
-          icon: '📥',
+          icon: '',
           href: '/admin/recibir-inventario.html',
           modules: ['compras', 'inventario']
         }
@@ -208,25 +208,25 @@
       items: [
         {
           label: 'Reportes',
-          icon: '📑',
+          icon: '',
           href: '/admin/reportes.html',
           modules: ['reportes_financieros', 'reportes_ventas']
         },
         {
           label: 'Reportes de Inventario',
-          icon: '📋',
+          icon: '',
           href: '/admin/inventario-reportes.html',
           modules: ['reportes_inventario', 'inventario']
         },
         {
           label: 'Conciliación',
-          icon: '🔍',
+          icon: '',
           href: '/admin/movimientos-conciliacion.html',
           modules: ['conciliacion', 'inventario', 'auditoria']
         },
         {
           label: 'Reportes de Recepciones',
-          icon: '📊',
+          icon: '',
           href: '/admin/reportes-ordenes-compra.html',
           modules: ['reportes_recepciones', 'compras']
         }
@@ -238,13 +238,13 @@
       items: [
         {
           label: 'Bitácora',
-          icon: '🔍',
+          icon: '',
           href: '/admin/bitacora.html',
           modules: ['auditoria']
         },
         {
           label: 'Datos Bancarios',
-          icon: '💳',
+          icon: '',
           href: '/admin/numcuenta.html',
           modules: []
         }
@@ -255,7 +255,7 @@
   async function loadAdminSidebar() {
     const container = document.getElementById('admin-sidebar-container');
     if (!container) {
-      console.error('❌ admin-sidebar-container not found in DOM');
+      console.error(' admin-sidebar-container not found in DOM');
       return;
     }
 
@@ -268,13 +268,13 @@
     }
 
     if (!adminData || !adminData.nombre) {
-      console.warn('⚠️ No hay sesión de admin, no se cargará el sidebar');
+      console.warn(' No hay sesión de admin, no se cargará el sidebar');
       return;
     }
 
     // Cargar permisos
     if (!window.PermissionsManager) {
-      console.error('❌ PermissionsManager no está disponible');
+      console.error(' PermissionsManager no está disponible');
       return;
     }
 
@@ -282,7 +282,7 @@
     const permissions = window.PermissionsManager.getPermissions();
 
     if (!permissions) {
-      console.error('❌ No se pudieron cargar los permisos');
+      console.error(' No se pudieron cargar los permisos');
       return;
     }
 
@@ -290,7 +290,7 @@
     const sidebarHTML = generateSidebarHTML(adminData);
     container.innerHTML = sidebarHTML;
 
-    console.log('✅ Admin sidebar dinámico cargado');
+    console.log(' Admin sidebar dinámico cargado');
     highlightActiveLink();
   }
 

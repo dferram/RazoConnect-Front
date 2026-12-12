@@ -92,7 +92,7 @@ class OptimizacionComprasManager {
           <td style="padding:0.5rem 0.75rem; text-align:center;">${orden.cantidadSolicitada} pzas</td>
           <td style="padding:0.5rem 0.75rem; text-align:center; color:#6b7280;">${orden.paquetesNecesarios} paq &times; ${packSize} pzas</td>
           <td style="padding:0.5rem 0.75rem; text-align:center; font-weight:700; color:#DC2626;">${orden.piezasAComprar} pzas</td>
-          <td style="padding:0.5rem 0.75rem; text-align:center; font-weight:600; color:${desperdicio > 0 ? '#DC2626' : '#16A34A'};">${desperdicio > 0 ? '+' + desperdicio + ' sobrantes' : 'Exacto ✓'}</td>
+          <td style="padding:0.5rem 0.75rem; text-align:center; font-weight:600; color:${desperdicio > 0 ? '#DC2626' : '#16A34A'};">${desperdicio > 0 ? '+' + desperdicio + ' sobrantes' : 'Exacto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg>'}</td>
           <td style="padding:0.5rem 0.75rem; font-size:0.8rem; color:#9ca3af;">${new Date(orden.fechaCreacion).toLocaleDateString('es-MX', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td>
         </tr>
       `;
@@ -148,7 +148,7 @@ class OptimizacionComprasManager {
             <tbody>${filasOrdenes}</tbody>
             <tfoot>
               <tr style="background:#FEE2E2; border-top:2px solid #DC2626;">
-                <td style="padding:0.6rem 0.75rem; font-weight:700; color:#DC2626;">❌ Total Separado</td>
+                <td style="padding:0.6rem 0.75rem; font-weight:700; color:#DC2626;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg> Total Separado</td>
                 <td style="padding:0.6rem 0.75rem; font-weight:700; text-align:center;">${oportunidad.totalSolicitado} pzas</td>
                 <td style="padding:0.6rem 0.75rem; text-align:center; color:#6b7280;">—</td>
                 <td style="padding:0.6rem 0.75rem; font-weight:700; color:#DC2626; text-align:center;">${oportunidad.totalSeparado} pzas</td>
@@ -156,7 +156,7 @@ class OptimizacionComprasManager {
                 <td></td>
               </tr>
               <tr style="background:#D1FAE5; border-top:2px solid #16A34A;">
-                <td style="padding:0.6rem 0.75rem; font-weight:700; color:#16A34A;">✅ Total Agrupado</td>
+                <td style="padding:0.6rem 0.75rem; font-weight:700; color:#16A34A;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> Total Agrupado</td>
                 <td style="padding:0.6rem 0.75rem; font-weight:700; text-align:center;">${oportunidad.totalSolicitado} pzas</td>
                 <td style="padding:0.6rem 0.75rem; text-align:center; color:#065f46;">1 compra consolidada</td>
                 <td style="padding:0.6rem 0.75rem; font-weight:700; color:#16A34A; text-align:center;">${oportunidad.totalAgrupado} pzas</td>
@@ -167,7 +167,7 @@ class OptimizacionComprasManager {
           </table>
         </div>
 
-        <div style="background:linear-gradient(135deg,#D1FAE5 0%,#ECFDF5 100%); border:2px solid #16A34A; border-radius:0.75rem; padding:1rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <div style="background:#ECFDF5; border:2px solid #16A34A; border-radius:0.75rem; padding:1rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
           <i class="bi bi-piggy-bank-fill" style="font-size:2rem; color:#16A34A; flex-shrink:0;"></i>
           <div>
             <div style="font-weight:800; color:#16A34A; font-size:0.95rem;">

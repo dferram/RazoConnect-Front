@@ -327,7 +327,7 @@ async function handleLoginSubmit(e) {
           adminInfo.esAgente === true ||
           adminInfo.codigoAgente;
 
-        console.log("🔍 Admin login info:", {
+        console.log(" Admin login info:", {
           adminRol,
           origen,
           esAgente,

@@ -65,7 +65,7 @@ function checkIsSuperAdmin() {
     );
 
     if (isSuperAdmin) {
-      console.log("✅ El usuario ES super-administrador");
+      console.log(" El usuario ES super-administrador");
       return true;
     }
   }

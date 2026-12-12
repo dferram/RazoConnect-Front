@@ -362,7 +362,7 @@ async function attemptTokenRefresh() {
     if (data.success && data.data?.accessToken) {
       const newAccessToken = data.data.accessToken;
       const rolContext = saveAccessTokenForContext(newAccessToken);
-      console.log(`[TokenRefresh] ✅ Token renovado exitosamente (contexto: ${rolContext})`);
+      console.log(`[TokenRefresh]  Token renovado exitosamente (contexto: ${rolContext})`);
       return newAccessToken;
     }
 
@@ -387,9 +387,9 @@ const apiCall = async (endpoint, options = {}) => {
 
   // DEBUGGING: Log token info for agent endpoints
   if (endpoint.includes('/agente/')) {
-    console.log('🔍 [apiCall] Endpoint:', endpoint);
-    console.log('🔍 [apiCall] Token obtenido:', token ? `${token.substring(0, 20)}...` : 'NULL');
-    console.log('🔍 [apiCall] Contexto:', window.location.pathname);
+    console.log(' [apiCall] Endpoint:', endpoint);
+    console.log(' [apiCall] Token obtenido:', token ? `${token.substring(0, 20)}...` : 'NULL');
+    console.log(' [apiCall] Contexto:', window.location.pathname);
   }
 
   const config = {
@@ -491,7 +491,7 @@ const apiCall = async (endpoint, options = {}) => {
       
       // CRÍTICO: En contexto de agente, NO intentar refresh (mantener sesión interna)
       if (path.includes('/agente')) {
-        console.warn('🚫 [401] Error en contexto de agente - Bloqueando refresh y limpieza');
+        console.warn(' [401] Error en contexto de agente - Bloqueando refresh y limpieza');
         
         // Retornar error sin limpiar sesión ni redirigir
         return {
@@ -506,34 +506,34 @@ const apiCall = async (endpoint, options = {}) => {
       const shouldRetryOriginalRequest = !options._tokenRefreshAttempted;
       
       if (shouldRetryOriginalRequest) {
-        console.log('[TokenRefresh] 🔄 Interceptando 401 - Intentando renovar token...');
+        console.log('[TokenRefresh]  Interceptando 401 - Intentando renovar token...');
         
         let newAccessToken = null;
         
         // PRIMERA OPCIÓN: Usar AuthManager si está disponible (preferido)
         if (typeof window.AuthManager !== 'undefined' && window.AuthManager) {
           try {
-            console.log('[TokenRefresh] 📱 AuthManager disponible - Usando refreshAccessToken()');
+            console.log('[TokenRefresh]  AuthManager disponible - Usando refreshAccessToken()');
             const context = path.startsWith('/admin') ? 'admin' : 'cliente';
             newAccessToken = await window.AuthManager.refreshAccessToken(context);
             
             if (newAccessToken) {
-              console.log('[TokenRefresh] ✅ AuthManager: Token renovado exitosamente');
+              console.log('[TokenRefresh]  AuthManager: Token renovado exitosamente');
             }
           } catch (authManagerError) {
-            console.warn('[TokenRefresh] ⚠️ AuthManager.refreshAccessToken falló:', authManagerError.message);
+            console.warn('[TokenRefresh]  AuthManager.refreshAccessToken falló:', authManagerError.message);
             // Caer a fallback
           }
         }
         
         // FALLBACK: Si AuthManager falló o no está disponible, usar función auxiliar
         if (!newAccessToken) {
-          console.log('[TokenRefresh] 🔁 Usando fallback attemptTokenRefresh()');
+          console.log('[TokenRefresh]  Usando fallback attemptTokenRefresh()');
           newAccessToken = await attemptTokenRefresh();
         }
         
         if (newAccessToken) {
-          console.log('[TokenRefresh] ✅ Token renovado exitosamente - Reintentando petición original');
+          console.log('[TokenRefresh]  Token renovado exitosamente - Reintentando petición original');
           
           // Reintentar la petición original con el nuevo token
           const retryConfig = {
@@ -572,7 +572,7 @@ const apiCall = async (endpoint, options = {}) => {
       }
 
       // STEP 2: Si el refresh falló (o fue segundo intento), limpiar sesión
-      console.log('[TokenRefresh] ❌ Refresh falló - Limpiando sesión e informando al usuario');
+      console.log('[TokenRefresh]  Refresh falló - Limpiando sesión e informando al usuario');
       clearAuthData();
 
       if (!sessionExpiredHandled) {

@@ -38,7 +38,7 @@
     toggleButton = document.createElement('button');
     toggleButton.className = 'sidebar-toggle-btn';
     toggleButton.setAttribute('aria-label', 'Toggle navigation menu');
-    toggleButton.innerHTML = '☰';
+    toggleButton.innerHTML = '';
     
     document.body.appendChild(toggleButton);
   }
@@ -133,7 +133,7 @@
 
     sidebar.classList.add('active');
     sidebarOverlay.classList.add('active');
-    toggleButton.innerHTML = '✕';
+    toggleButton.innerHTML = '';
     toggleButton.setAttribute('aria-label', 'Close navigation menu');
     
     document.dispatchEvent(new CustomEvent('sidebarOpened'));
@@ -147,7 +147,7 @@
 
     sidebar.classList.remove('active');
     sidebarOverlay.classList.remove('active');
-    toggleButton.innerHTML = '☰';
+    toggleButton.innerHTML = '';
     toggleButton.setAttribute('aria-label', 'Open navigation menu');
     
     document.dispatchEvent(new CustomEvent('sidebarClosed'));

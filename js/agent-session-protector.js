@@ -34,11 +34,11 @@
           
           if (isLogoutAction) {
             // Es un logout explícito - permitir limpieza
-            console.log("✅ Logout explícito detectado - permitiendo limpieza de tokens");
+            console.log(" Logout explícito detectado - permitiendo limpieza de tokens");
             return originalRemoveItem.call(this, key);
           } else {
             // NO es logout explícito - bloquear limpieza
-            console.warn("🛡️ PROTECCIÓN DE SESIÓN DE AGENTE ACTIVADA");
+            console.warn(" PROTECCIÓN DE SESIÓN DE AGENTE ACTIVADA");
             console.warn(`Bloqueado intento de limpiar: ${key}`);
             console.warn("La sesión del agente se mantendrá activa");
             console.trace("Stack trace del intento de limpieza:");
@@ -54,5 +54,5 @@
     return originalRemoveItem.call(this, key);
   };
 
-  console.log("🛡️ Protector de sesión de agente activado");
+  console.log(" Protector de sesión de agente activado");
 })();

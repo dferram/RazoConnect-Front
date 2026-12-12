@@ -163,7 +163,7 @@ const renderizarTabla = (movimientos) => {
             <tr>
                 <td colspan="8" class="text-center py-5">
                     <div class="empty-state">
-                        <div class="empty-state-icon">📋</div>
+                        <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /> </svg></div>
                         <h3 class="empty-state-title">No se encontraron ajustes manuales</h3>
                         <p class="empty-state-text">
                             Los ajustes de merma y adición aparecerán aquí cuando se registren
@@ -178,8 +178,8 @@ const renderizarTabla = (movimientos) => {
     tbody.innerHTML = movimientos.map(m => {
         const fecha = new Date(m.fecha_movimiento);
         const tipoBadge = m.tipo === 'MERMA' 
-            ? '<span class="badge bg-danger">🔻 MERMA</span>'
-            : '<span class="badge bg-success">🔺 ADICIÓN</span>';
+            ? '<span class="badge bg-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m6 9 6 6 6-6" /> </svg> MERMA</span>'
+            : '<span class="badge bg-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m18 15-6-6-6 6" /> </svg> ADICIÓN</span>';
         
         const impacto = m.tipo === 'MERMA' ? `-${m.cantidad}` : `+${m.cantidad}`;
         const impactoClass = m.tipo === 'MERMA' ? 'text-danger' : 'text-success';
@@ -328,8 +328,8 @@ window.verDetalle = (movimientoId) => {
 
     const fecha = new Date(movimiento.fecha_movimiento);
     const tipoBadge = movimiento.tipo === 'MERMA' 
-        ? '<span class="badge bg-danger">🔻 MERMA</span>'
-        : '<span class="badge bg-success">🔺 ADICIÓN</span>';
+        ? '<span class="badge bg-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m6 9 6 6 6-6" /> </svg> MERMA</span>'
+        : '<span class="badge bg-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m18 15-6-6-6 6" /> </svg> ADICIÓN</span>';
 
     const html = `
         <div class="row g-3">

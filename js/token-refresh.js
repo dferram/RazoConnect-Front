@@ -5,4 +5,4 @@
  */
 
 // Empty file - no functionality
-console.log('⚠️ token-refresh.js is deprecated and will be removed in future versions');
+console.log(' token-refresh.js is deprecated and will be removed in future versions');

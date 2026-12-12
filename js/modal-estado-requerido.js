@@ -1,5 +1,5 @@
 /**
- * 🔒 MODAL REQUERIDO DE ESTADO
+ *  MODAL REQUERIDO DE ESTADO
  * Script global que se ejecuta en TODAS las páginas del cliente
  * Si el cliente NO tiene estado asignado, muestra un modal forzoso
  * que SOLO se puede cerrar seleccionando un estado
@@ -10,7 +10,7 @@ async function inicializarModalEstadoRequerido() {
     // Primero verificar con el servidor si el usuario tiene estado
     const token = localStorage.getItem('razoconnect_token');
     if (!token) {
-      console.log('⏭️  No hay token, saltando verificación de estado');
+      console.log('⏭  No hay token, saltando verificación de estado');
       return;
     }
 
@@ -23,7 +23,7 @@ async function inicializarModalEstadoRequerido() {
     });
 
     if (!response.ok) {
-      console.warn('⚠️  Error al verificar estado del servidor:', response.status);
+      console.warn('  Error al verificar estado del servidor:', response.status);
       return;
     }
 
@@ -35,20 +35,20 @@ async function inicializarModalEstadoRequerido() {
     Object.assign(localUserData, userData);
     localStorage.setItem('razoconnect_user', JSON.stringify(localUserData));
 
-    console.log('📊 Datos del usuario desde servidor:', userData);
+    console.log(' Datos del usuario desde servidor:', userData);
 
     // Si ya tiene estado, no mostrar modal
     if (userData.estadoId) {
-      console.log(`✅ Cliente tiene estado en BD: ${userData.estadoNombre}`);
+      console.log(` Cliente tiene estado en BD: ${userData.estadoNombre}`);
       return;
     }
 
-    console.warn(`⚠️ Cliente SIN estado asignado - Mostrando modal forzoso`);
+    console.warn(` Cliente SIN estado asignado - Mostrando modal forzoso`);
 
     // Mostrar modal forzoso si no tiene estado
     await mostrarModalEstadoRequerido();
   } catch (error) {
-    console.error('❌ Error en inicializarModalEstadoRequerido:', error);
+    console.error(' Error en inicializarModalEstadoRequerido:', error);
   }
 }
 
@@ -74,7 +74,7 @@ async function mostrarModalEstadoRequerido() {
 
     modal.innerHTML = `
       <div style="background: white; border-radius: 1rem; padding: 2rem; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
-        <h2 style="color: #F97316; margin-bottom: 1rem; font-size: 1.5rem;">🗺️ Selecciona tu Estado/Región</h2>
+        <h2 style="color: #F97316; margin-bottom: 1rem; font-size: 1.5rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg> Selecciona tu Estado/Región</h2>
         <p style="color: #666; margin-bottom: 1.5rem; line-height: 1.6;">
           Para continuar usando RazoConnect, debes asignar el estado donde te encuentras.
           Esto determina qué productos disponibles verás en tu catálogo.
@@ -116,13 +116,13 @@ async function mostrarModalEstadoRequerido() {
           </button>
         </form>
 
-        <!-- ⚠️ SIN BOTÓN DE CERRAR - Es modal forzoso -->
+        <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> SIN BOTÓN DE CERRAR - Es modal forzoso -->
       </div>
     `;
 
     // Agregar al body
     document.body.appendChild(modal);
-    console.log('✅ Modal DOM creado y agregado al body');
+    console.log(' Modal DOM creado y agregado al body');
 
     const form = document.getElementById('formSeleccionarEstadoGlobal');
     const select = document.getElementById('selectEstadoGlobal');
@@ -143,7 +143,7 @@ async function mostrarModalEstadoRequerido() {
         const data = await response.json();
         const estados = data.data || [];
 
-        console.log(`✅ Estados cargados: ${estados.length}`);
+        console.log(` Estados cargados: ${estados.length}`);
 
         select.innerHTML = '<option value="">-- Selecciona tu estado --</option>';
         estados.forEach(estado => {
@@ -154,13 +154,13 @@ async function mostrarModalEstadoRequerido() {
         });
 
         if (estados.length === 0) {
-          console.warn('⚠️ No hay estados disponibles');
+          console.warn(' No hay estados disponibles');
         }
       } else {
-        console.error(`❌ Error al cargar estados: ${response.status}`);
+        console.error(` Error al cargar estados: ${response.status}`);
       }
     } catch (error) {
-      console.error('❌ Error cargando estados:', error);
+      console.error(' Error cargando estados:', error);
     }
 
     // Manejar envío
@@ -197,8 +197,8 @@ async function mostrarModalEstadoRequerido() {
 
         if (response.ok) {
           const result = await response.json();
-          console.log('✅ Estado asignado en server');
-          console.log('📊 Datos del servidor:', result.data);
+          console.log(' Estado asignado en server');
+          console.log(' Datos del servidor:', result.data);
 
           // Actualizar localStorage con datos del servidor
           const userData = JSON.parse(localStorage.getItem('razoconnect_user') || '{}');
@@ -208,7 +208,7 @@ async function mostrarModalEstadoRequerido() {
           localStorage.setItem('razoconnect_user', JSON.stringify(userData));
 
           const verificacion = JSON.parse(localStorage.getItem('razoconnect_user'));
-          console.log('✅ localStorage después de guardar:', verificacion);
+          console.log(' localStorage después de guardar:', verificacion);
 
           // Remover modal
           modal.remove();
@@ -223,7 +223,7 @@ async function mostrarModalEstadoRequerido() {
               timer: 2000,
               timerProgressBar: true
             }).then(() => {
-              console.log('🔄 Navegando a dashboard...');
+              console.log(' Navegando a dashboard...');
               window.location.href = '/cuenta/dashboard.html';
             });
           }, 300);
@@ -231,7 +231,7 @@ async function mostrarModalEstadoRequerido() {
           throw new Error('Error al asignar estado');
         }
       } catch (error) {
-        console.error('❌ Error:', error);
+        console.error(' Error:', error);
         Swal.fire({
           icon: 'error',
           title: 'Error',
@@ -245,9 +245,9 @@ async function mostrarModalEstadoRequerido() {
       }
     });
 
-    console.log('✅ Modal de estado requerido inicializado');
+    console.log(' Modal de estado requerido inicializado');
   } catch (error) {
-    console.error('❌ Error en mostrarModalEstadoRequerido:', error);
+    console.error(' Error en mostrarModalEstadoRequerido:', error);
   }
 }
 

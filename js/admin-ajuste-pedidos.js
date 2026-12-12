@@ -32,7 +32,7 @@ function cerrarModalAjuste() {
 }
 
 async function cargarProductosPedido(pedidoId) {
-  console.log('🔍 Cargando productos para pedido:', pedidoId);
+  console.log(' Cargando productos para pedido:', pedidoId);
   
   const loadingEl = document.getElementById('loadingProductosActuales');
   const tablaEl = document.getElementById('tablaProductosActuales');
@@ -43,10 +43,10 @@ async function cargarProductosPedido(pedidoId) {
 
   try {
     const url = `${API_BASE_URL}/admin/pedidos/${pedidoId}/detalle`;
-    console.log('📡 URL de petición:', url);
+    console.log(' URL de petición:', url);
     
     const data = await ApiClient.get(url);
-    console.log('📦 Datos recibidos:', data);
+    console.log(' Datos recibidos:', data);
     
     if (data.success && data.data) {
       const productos = data.data.productos || [];
@@ -72,7 +72,7 @@ async function cargarProductosPedido(pedidoId) {
       // Cargar paquetes disponibles para cada producto
       await cargarPaquetesDisponibles();
       
-      console.log('✅ Productos mapeados:', productosActualesPedido);
+      console.log(' Productos mapeados:', productosActualesPedido);
       renderizarProductosActuales();
       tablaEl.style.display = 'table';
     }
@@ -88,7 +88,7 @@ async function cargarPaquetesDisponibles() {
   // Cargar paquetes específicos para cada producto
   for (let item of productosActualesPedido) {
     if (!item.productoId || !item.precioUnitario || item.precioUnitario <= 0) {
-      console.warn(`⚠️ Item ${item.sku} no tiene productoId o precioUnitario válido`);
+      console.warn(` Item ${item.sku} no tiene productoId o precioUnitario válido`);
       item.paquetesDisponibles = [];
       continue;
     }
@@ -104,7 +104,7 @@ async function cargarPaquetesDisponibles() {
           precioPaquete: parseFloat((item.precioUnitario * t.cantidad).toFixed(2))
         }));
         
-        console.log(`✅ Paquetes disponibles para ${item.sku} (Producto ${item.productoId}):`, item.paquetesDisponibles);
+        console.log(` Paquetes disponibles para ${item.sku} (Producto ${item.productoId}):`, item.paquetesDisponibles);
       } else {
         item.paquetesDisponibles = [];
       }
@@ -138,7 +138,7 @@ function renderizarProductosActuales() {
           display: inline-flex;
           align-items: center;
           gap: 0.375rem;
-          background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+          background: #f97316;
           color: white;
           padding: 0.5rem 0.875rem;
           border-radius: 0.5rem;
@@ -159,7 +159,7 @@ function renderizarProductosActuales() {
           display: inline-flex;
           align-items: center;
           gap: 0.375rem;
-          background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+          background: #059669;
           color: white;
           padding: 0.5rem 0.875rem;
           border-radius: 0.5rem;
@@ -223,14 +223,14 @@ function renderizarProductosActuales() {
               class="btn btn-danger" 
               style="padding: 0.5rem 1rem; font-size: 0.875rem;"
               onclick="marcarParaEliminar(${item.detalleId})">
-              🗑️ Eliminar
+               Eliminar
             </button>
           ` : `
             <button 
               class="btn btn-secondary" 
               style="padding: 0.5rem 1rem; font-size: 0.875rem;"
               onclick="desmarcarParaEliminar(${item.detalleId})">
-              ↩️ Restaurar
+              ↩ Restaurar
             </button>
           `}
         </td>
@@ -253,7 +253,7 @@ function cambiarPresentacion(detalleId, nuevoTamanoId) {
     return;
   }
 
-  console.log(`📦 Cambiando presentación para ${item.sku}:`, {
+  console.log(` Cambiando presentación para ${item.sku}:`, {
     tamanoAnterior: item.tamanoId,
     tamanoNuevo: tamanoId,
     precioAnterior: item.precioPorPaquete,
@@ -357,17 +357,17 @@ async function buscarProductos(query) {
     } else {
       resultadosEl.innerHTML = `
         <div class="search-empty">
-          <p style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</p>
+          <p style="font-size: 1.5rem; margin-bottom: 0.5rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg></p>
           <p>No se encontraron productos</p>
           <p style="font-size: 0.875rem; margin-top: 0.25rem;">Intenta con otro término de búsqueda</p>
         </div>
       `;
     }
   } catch (error) {
-    console.error('❌ Error en búsqueda:', error);
+    console.error(' Error en búsqueda:', error);
     resultadosEl.innerHTML = `
       <div class="search-empty">
-        <p style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #dc2626;">⚠️</p>
+        <p style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #dc2626;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></p>
         <p style="color: #dc2626; font-weight: 600;">Error al buscar productos</p>
         <p style="font-size: 0.875rem; margin-top: 0.25rem;">${error.message}</p>
       </div>
@@ -381,7 +381,7 @@ function mostrarResultadosBusqueda(productos) {
   if (!productos || productos.length === 0) {
     resultadosEl.innerHTML = `
       <div class="search-empty">
-        <p style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</p>
+        <p style="font-size: 1.5rem; margin-bottom: 0.5rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg></p>
         <p>No se encontraron productos</p>
       </div>
     `;
@@ -396,13 +396,13 @@ function mostrarResultadosBusqueda(productos) {
 
       const stockDisponible = variante.stock > 0;
       const badgeClass = stockDisponible ? 'badge-stock-ok' : 'badge-stock-low';
-      const badgeIcon = stockDisponible ? '✓' : '⚠';
+      const badgeIcon = stockDisponible ? '' : '';
       const badgeText = stockDisponible ? 'En Stock' : 'Bajo pedido';
 
       const imagenUrl = variante.imagenUrl;
       const imagenHtml = imagenUrl 
-        ? `<img src="${imagenUrl}" alt="${producto.nombreProducto}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;" onerror="this.onerror=null; this.parentElement.innerHTML='📦';">`
-        : '📦';
+        ? `<img src="${imagenUrl}" alt="${producto.nombreProducto}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem;" onerror="this.onerror=null; this.parentElement.innerHTML='<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' width='1em' height='1em' style='vertical-align:-0.125em' aria-hidden='true'> <path d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z' /> <path d='M12 22V12' /> <path d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7' /> <path d='m7.5 4.27 9 5.15' /> </svg>';">`
+        : '';
 
       return `
         <div class="search-result-item">
@@ -479,7 +479,7 @@ function abrirModalSeleccionPaquete(varianteData) {
   if (!varianteData.tamanos || varianteData.tamanos.length === 0) {
     opcionesContainer.innerHTML = `
       <div style="padding: 1rem; text-align: center; color: var(--razo-gray-warm);">
-        <p>⚠️ Este producto no tiene presentaciones configuradas</p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Este producto no tiene presentaciones configuradas</p>
       </div>
     `;
     document.getElementById('btnConfirmarPaquete').disabled = true;
@@ -666,7 +666,7 @@ function renderizarProductosParaAgregar() {
           class="btn btn-danger" 
           style="padding: 0.5rem 1rem; font-size: 0.875rem;"
           onclick="quitarDeListaAgregar(${index})">
-          🗑️ Quitar
+           Quitar
         </button>
       </td>
     </tr>
@@ -746,7 +746,7 @@ async function aplicarAjustePedido() {
         ${productosParaAgregarLista.length > 0 ? `<li>Agregar ${productosParaAgregarLista.length} producto(s)</li>` : ''}
       </ul>
       <p style="color: #856404; background: #fff3cd; padding: 0.75rem; border-radius: 0.25rem; margin-top: 1rem;">
-        <strong>⚠️</strong> El inventario se actualizará automáticamente.
+        <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></strong> El inventario se actualizará automáticamente.
       </p>
     `,
     showCancelButton: true,

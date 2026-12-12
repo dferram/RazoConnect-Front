@@ -30,11 +30,11 @@
 
       // NUEVOS ESTADOS NORMALIZADOS (Sistema de 6 estados - Surtido Parcial ELIMINADO)
       if (value === "pendiente") return "pedido-estatus-badge pendiente";
-      if (value === "bajo pedido") return "pedido-estatus-badge danger";           // 🔴 Rojo
-      if (value === "combinado") return "pedido-estatus-badge warning";           // 🟠 Naranja
-      if (value === "completo") return "pedido-estatus-badge success";            // 🟢 Verde
-      if (value === "listo para remisionar") return "pedido-estatus-badge primary"; // 🔵 Azul
-      if (value === "surtido completo") return "pedido-estatus-badge success";    // 🟢 Verde
+      if (value === "bajo pedido") return "pedido-estatus-badge danger";           //  Rojo
+      if (value === "combinado") return "pedido-estatus-badge warning";           //  Naranja
+      if (value === "completo") return "pedido-estatus-badge success";            //  Verde
+      if (value === "listo para remisionar") return "pedido-estatus-badge primary"; //  Azul
+      if (value === "surtido completo") return "pedido-estatus-badge success";    //  Verde
       // LEGACY - Mapear viejo Surtido Parcial a warning
       if (value === "surtido parcial" || value === "parcialmente surtido" || value === "parcialmente_surtido") return "pedido-estatus-badge warning";
       // LEGACY
@@ -191,7 +191,7 @@
                         style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #dc2626; color: white; border: 2px solid #991b1b;"
                         onclick="descargarFacturaAgente(${pedido.pedidoId})"
                         title="Generar factura PDF">
-                        🧾 Generar Factura
+                         Generar Factura
                       </button>
                       `
                       : ""

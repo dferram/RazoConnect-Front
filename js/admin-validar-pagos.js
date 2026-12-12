@@ -47,11 +47,11 @@ async function cargarTodosPagos() {
     emptyPagos.style.display = 'none';
     pagosTable.style.display = 'none';
 
-    console.log('🔄 [Validar Pagos] Cargando pagos de transferencia...');
+    console.log(' [Validar Pagos] Cargando pagos de transferencia...');
     const response = await fetchWithAuth('/api/admin/pagos/pendientes');
     const data = await response.json();
 
-    console.log('📥 [Validar Pagos] Respuesta:', data);
+    console.log(' [Validar Pagos] Respuesta:', data);
 
     if (!response.ok) {
       throw new Error(data.message || 'Error al cargar pagos');
@@ -83,7 +83,7 @@ async function cargarTodosPagos() {
       p.estatus === 'Aprobado' || p.estatus === 'Cancelado' || p.estatus === 'Completado'
     );
 
-    console.log('📊 Pendientes:', pagosPendientes.length, 'Validados:', pagosValidados.length);
+    console.log(' Pendientes:', pagosPendientes.length, 'Validados:', pagosValidados.length);
 
     loadingPagos.style.display = 'none';
 
@@ -99,7 +99,7 @@ async function cargarTodosPagos() {
 
     actualizarUltimoRefresh();
   } catch (error) {
-    console.error('❌ Error:', error);
+    console.error(' Error:', error);
     loadingPagos.style.display = 'none';
 
     Swal.fire({
@@ -162,10 +162,10 @@ function crearFilaPago(pago, isPendiente) {
   }).format(pago.monto);
 
   const statusBadge = pago.estatus === 'APROBADO'
-    ? '<span style="background: #d1fae5; color: #065f46; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">✓ Aprobado</span>'
+    ? '<span style="background: #d1fae5; color: #065f46; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> Aprobado</span>'
     : pago.estatus === 'RECHAZADO'
-      ? '<span style="background: #fee2e2; color: #991b1b; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">✕ Rechazado</span>'
-      : '<span style="background: #fef3c7; color: #92400e; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">⏱ Pendiente</span>';
+      ? '<span style="background: #fee2e2; color: #991b1b; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg> Rechazado</span>'
+      : '<span style="background: #fef3c7; color: #92400e; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /> </svg> Pendiente</span>';
 
   const botonesAccion = isPendiente
     ? `

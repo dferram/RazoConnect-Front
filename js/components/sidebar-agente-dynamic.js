@@ -16,19 +16,19 @@
       items: [
         {
           label: 'Dashboard',
-          icon: '📊',
+          icon: '',
           href: '/agente/dashboard.html',
           modules: []
         },
         {
           label: 'Mi cartera',
-          icon: '📇',
+          icon: '',
           href: '/agente/cartera.html',
           modules: ['clientes', 'ventas']
         },
         {
           label: 'Notificaciones',
-          icon: '🔔',
+          icon: '',
           href: '/staff/notificaciones.html',
           modules: [],
           badge: true
@@ -40,31 +40,31 @@
       items: [
         {
           label: 'Pedidos',
-          icon: '🚚',
+          icon: '',
           href: '/agente/pedidos.html',
           modules: ['ventas', 'pedidos']
         },
         {
           label: 'Cuentas por cobrar',
-          icon: '💵',
+          icon: '',
           href: '/agente/cxc.html',
           modules: ['cobranza', 'finanzas']
         },
         {
           label: 'Auditoría (Conteo)',
-          icon: '📋',
+          icon: '',
           href: '/agente/toma-inventario.html',
           modules: ['inventario']
         },
         {
           label: 'Mis comisiones',
-          icon: '💰',
+          icon: '',
           href: '/agente/comisiones.html',
           modules: ['comisiones']
         },
         {
           label: 'Datos de cobranza',
-          icon: '💳',
+          icon: '',
           href: '/agente/numcuenta.html',
           modules: []
         }
@@ -75,7 +75,7 @@
   async function loadAgenteSidebar() {
     const container = document.getElementById('agente-sidebar-container');
     if (!container) {
-      console.error('❌ agente-sidebar-container not found in DOM');
+      console.error(' agente-sidebar-container not found in DOM');
       return;
     }
 
@@ -88,13 +88,13 @@
     }
 
     if (!agenteData || !agenteData.nombre) {
-      console.warn('⚠️ No hay sesión de agente, no se cargará el sidebar');
+      console.warn(' No hay sesión de agente, no se cargará el sidebar');
       return;
     }
 
     // Cargar permisos
     if (!window.PermissionsManager) {
-      console.error('❌ PermissionsManager no está disponible');
+      console.error(' PermissionsManager no está disponible');
       return;
     }
 
@@ -102,7 +102,7 @@
     const permissions = window.PermissionsManager.getPermissions();
 
     if (!permissions) {
-      console.error('❌ No se pudieron cargar los permisos');
+      console.error(' No se pudieron cargar los permisos');
       return;
     }
 
@@ -110,7 +110,7 @@
     const sidebarHTML = generateSidebarHTML();
     container.innerHTML = sidebarHTML;
 
-    console.log('✅ Agente sidebar dinámico cargado');
+    console.log(' Agente sidebar dinámico cargado');
     highlightActiveLink();
     
     // Cargar contador de notificaciones si existe

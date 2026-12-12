@@ -115,7 +115,7 @@ const AuthManager = (() => {
     // Mantener token legacy para compatibilidad temporal
     localStorage.setItem(keys.legacyToken, accessToken);
 
-    console.log(`✅ [AuthManager] Tokens guardados para contexto: ${ctx}`);
+    console.log(` [AuthManager] Tokens guardados para contexto: ${ctx}`);
   };
 
   /**
@@ -182,7 +182,7 @@ const AuthManager = (() => {
     localStorage.removeItem(keys.user);
     localStorage.removeItem(keys.legacyToken);
 
-    console.log(`🗑️  [AuthManager] Tokens limpiados para contexto: ${ctx}`);
+    console.log(`  [AuthManager] Tokens limpiados para contexto: ${ctx}`);
   };
 
   /**
@@ -297,7 +297,7 @@ const AuthManager = (() => {
     refreshRetryCount = retryCount;
 
     try {
-      console.log(`🔄 [AuthManager] Renovando access token... (intento ${retryCount + 1}/${MAX_REFRESH_RETRIES})`);
+      console.log(` [AuthManager] Renovando access token... (intento ${retryCount + 1}/${MAX_REFRESH_RETRIES})`);
       console.log(`[AuthManager] Refresh token presente: ${!!refreshToken}`);
       console.log(`[AuthManager] Contexto actual: ${ctx}`);
 
@@ -324,7 +324,7 @@ const AuthManager = (() => {
         localStorage.setItem(keys.access, newAccessToken);
         localStorage.setItem(keys.legacyToken, newAccessToken); // Legacy
 
-        console.log('✅ [AuthManager] Access token renovado exitosamente');
+        console.log(' [AuthManager] Access token renovado exitosamente');
         console.log(`[AuthManager] Nuevo token guardado para contexto: ${ctx}`);
 
         // Resetear contador de retries
@@ -429,7 +429,7 @@ const AuthManager = (() => {
 
     // Verificar si el access token está expirado (solo para endpoints privados)
     if (!isPublic && accessToken && isTokenExpired(accessToken)) {
-      console.log('⏰ [AuthManager] Access token expirado, renovando...');
+      console.log(' [AuthManager] Access token expirado, renovando...');
       accessToken = await refreshAccessToken(context);
       
       if (!accessToken) {
@@ -463,7 +463,7 @@ const AuthManager = (() => {
 
       // Si recibimos 401, intentar renovar token y reintentar (solo para endpoints privados)
       if (response.status === 401 && !isPublic) {
-        console.log('🔒 [AuthManager] Error 401, intentando renovar token...');
+        console.log(' [AuthManager] Error 401, intentando renovar token...');
 
         const newAccessToken = await refreshAccessToken(context);
 
@@ -471,7 +471,7 @@ const AuthManager = (() => {
           // Reintentar request con nuevo token
           config.headers['Authorization'] = `Bearer ${newAccessToken}`;
           
-          console.log('🔄 [AuthManager] Reintentando request con nuevo token...');
+          console.log(' [AuthManager] Reintentando request con nuevo token...');
           const retryResponse = await fetch(url, config);
           
           return retryResponse;
@@ -572,7 +572,7 @@ const AuthManager = (() => {
           }),
         });
 
-        console.log('✅ [AuthManager] Sesión cerrada en servidor');
+        console.log(' [AuthManager] Sesión cerrada en servidor');
       } catch (error) {
         console.error('[AuthManager] Error al cerrar sesión en servidor:', error);
       }
@@ -623,4 +623,4 @@ const AuthManager = (() => {
 // Exportar globalmente
 window.AuthManager = AuthManager;
 
-console.log('✅ [AuthManager] Módulo cargado correctamente');
+console.log(' [AuthManager] Módulo cargado correctamente');

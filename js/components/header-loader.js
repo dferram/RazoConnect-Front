@@ -37,7 +37,7 @@
       if (tokenCliente && !getUsuarioLocal()) {
         const userData = await obtenerDatosUsuarioDesdeBackend(tokenCliente);
         if (userData) {
-          console.log('✅ [Header Loader] Datos obtenidos exitosamente, re-inicializando usuario');
+          console.log(' [Header Loader] Datos obtenidos exitosamente, re-inicializando usuario');
         }
       }
 
@@ -148,7 +148,7 @@
       const aAll = document.createElement("a");
       aAll.className = "dropdown-item";
       aAll.href = "/tienda/catalogo.html";
-      aAll.textContent = "📦 Catálogo Completo";
+      aAll.textContent = " Catálogo Completo";
       liAll.appendChild(aAll);
       ul.appendChild(liAll);
 
@@ -307,9 +307,9 @@
     const usuario = getUsuarioLocal();
     
     // Logging para diagnóstico
-    console.log('🔍 [Header Loader] Datos del usuario:', usuario);
-    console.log('🔍 [Header Loader] Token disponible:', Boolean(getTokenCliente()));
-    console.log('🔍 [Header Loader] AuthManager disponible:', typeof window.AuthManager !== 'undefined');
+    console.log(' [Header Loader] Datos del usuario:', usuario);
+    console.log(' [Header Loader] Token disponible:', Boolean(getTokenCliente()));
+    console.log(' [Header Loader] AuthManager disponible:', typeof window.AuthManager !== 'undefined');
 
     const nombreRaw =
       usuario?.nombre || usuario?.Nombre || usuario?.nombres || usuario?.Nombres || 
@@ -320,11 +320,11 @@
     const rolRaw = usuario?.rol || usuario?.Rol || usuario?.role || usuario?.Role;
     const rol = (rolRaw || "").toString().trim().toLowerCase();
 
-    console.log('🔍 [Header Loader] Nombre extraído:', nombre);
-    console.log('🔍 [Header Loader] Rol extraído:', rol);
+    console.log(' [Header Loader] Nombre extraído:', nombre);
+    console.log(' [Header Loader] Rol extraído:', rol);
 
     const hasSession = Boolean(usuario) || Boolean(getTokenCliente());
-    console.log('🔍 [Header Loader] ¿Tiene sesión?:', hasSession);
+    console.log(' [Header Loader] ¿Tiene sesión?:', hasSession);
 
     // Update all data-auth elements visibility
     const loginElements = document.querySelectorAll('[data-auth="login"]');
@@ -342,19 +342,19 @@
           // Mostrar nombre y rol si ambos están disponibles
           if (rol && rol !== 'cliente') {
             nombreEl.textContent = `${nombre.split(" ")[0]} (${rol.charAt(0).toUpperCase() + rol.slice(1)})`;
-            console.log('✅ [Header Loader] Mostrando nombre y rol:', nombreEl.textContent);
+            console.log(' [Header Loader] Mostrando nombre y rol:', nombreEl.textContent);
           } else {
             nombreEl.textContent = `Hola, ${nombre.split(" ")[0]}`;
-            console.log('✅ [Header Loader] Mostrando nombre:', nombreEl.textContent);
+            console.log(' [Header Loader] Mostrando nombre:', nombreEl.textContent);
           }
         } else {
           // Si no hay nombre, mostrar el rol o un mensaje genérico
           if (rol && rol !== 'cliente') {
             nombreEl.textContent = rol.charAt(0).toUpperCase() + rol.slice(1);
-            console.log('⚠️ [Header Loader] Sin nombre, mostrando rol:', nombreEl.textContent);
+            console.log(' [Header Loader] Sin nombre, mostrando rol:', nombreEl.textContent);
           } else {
             nombreEl.textContent = "Mi Cuenta";
-            console.log('⚠️ [Header Loader] Sin nombre ni rol, mostrando "Mi Cuenta"');
+            console.log(' [Header Loader] Sin nombre ni rol, mostrando "Mi Cuenta"');
           }
         }
       }
@@ -448,7 +448,7 @@
       actualizarBadgeCarrito();
       actualizarBadgeFavoritos();
       
-      console.log('✅ Header actualizado tras login');
+      console.log(' Header actualizado tras login');
     });
   }
 

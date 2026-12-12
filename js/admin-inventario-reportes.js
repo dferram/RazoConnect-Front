@@ -286,7 +286,7 @@ function actualizarPaginacion(pagination) {
 // Función para navegar a la página de detalle de sesión
 function verDetalleSesion(sesionId) {
     if (!sesionId) {
-        console.error('❌ [NAVEGACIÓN] sesionId inválido:', sesionId);
+        console.error(' [NAVEGACIÓN] sesionId inválido:', sesionId);
         Swal.fire({
             icon: 'error',
             title: 'Error',
@@ -298,7 +298,7 @@ function verDetalleSesion(sesionId) {
 
     const token = localStorage.getItem('razoconnect_admin_token');
     if (!token) {
-        console.error('❌ [AUTH] Token de admin no encontrado');
+        console.error(' [AUTH] Token de admin no encontrado');
         Swal.fire({
             icon: 'warning',
             title: 'Sesión expirada',
@@ -310,7 +310,7 @@ function verDetalleSesion(sesionId) {
         return;
     }
 
-    console.log(`🔄 [NAVEGACIÓN] Redirigiendo a detalle de sesión ${sesionId}`);
+    console.log(` [NAVEGACIÓN] Redirigiendo a detalle de sesión ${sesionId}`);
     window.location.href = `/admin/inventario-detalle.html?sesionId=${sesionId}`;
 }
 

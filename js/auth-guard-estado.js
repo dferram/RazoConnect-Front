@@ -1,5 +1,5 @@
 /**
- * 🔒 GUARDIA DE ESTADO - BLOQUEA ACCESO SIN ESTADO ASIGNADO
+ *  GUARDIA DE ESTADO - BLOQUEA ACCESO SIN ESTADO ASIGNADO
  * Redirige automáticamente a inicio.html si el usuario intenta acceder a otras páginas sin estado
  */
 
@@ -19,7 +19,7 @@
     if (userData.clienteId) {
       // Primero verificar en localStorage (rápido)
       if (userData.estadoId) {
-        console.log('✅ Usuario tiene estado en localStorage');
+        console.log(' Usuario tiene estado en localStorage');
         return;
       }
 
@@ -27,11 +27,11 @@
       try {
         const token = localStorage.getItem('razoconnect_token');
         if (!token) {
-          console.log('⏭️  No hay token, permitiendo acceso');
+          console.log('⏭  No hay token, permitiendo acceso');
           return;
         }
 
-        console.log('🔍 Verificando estado en servidor...');
+        console.log(' Verificando estado en servidor...');
         const response = await fetch('/api/auth/me', {
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -49,19 +49,19 @@
 
           // Si el servidor confirma que tiene estado, permitir acceso
           if (userFromServer.estadoId) {
-            console.log(`✅ Usuario tiene estado en BD: ${userFromServer.estadoNombre}`);
+            console.log(` Usuario tiene estado en BD: ${userFromServer.estadoNombre}`);
             return;
           }
         }
       } catch (error) {
-        console.warn('⚠️  Error al verificar estado con servidor:', error);
+        console.warn('  Error al verificar estado con servidor:', error);
         // En caso de error, permitir acceso (no bloquear)
         return;
       }
 
       // Si llegamos aquí, usuario SIN estado - redirigir a inicio
-      console.warn('🚫 Acceso denegado: Usuario sin estado asignado');
-      console.log(`📍 Redirigiendo desde: ${currentPage}`);
+      console.warn(' Acceso denegado: Usuario sin estado asignado');
+      console.log(` Redirigiendo desde: ${currentPage}`);
 
       setTimeout(() => {
         window.location.href = '/tienda/inicio.html';

@@ -87,7 +87,7 @@
   }
 
   function initializeHeader() {
-    console.log("🔄 Inicializando header...");
+    console.log(" Inicializando header...");
     
     // Esperar a que los elementos del header existan antes de llenar datos
     waitForElements(['headerUserName', 'headerUserRole', 'headerUserAvatar'], () => {
@@ -104,11 +104,11 @@
       
       if (allExist) {
         clearInterval(checkInterval);
-        console.log('✅ Elementos del header encontrados');
+        console.log(' Elementos del header encontrados');
         callback();
       } else if (attempts >= maxAttempts) {
         clearInterval(checkInterval);
-        console.warn('⚠️ Timeout esperando elementos del header. Intentando llenar datos de todos modos...');
+        console.warn(' Timeout esperando elementos del header. Intentando llenar datos de todos modos...');
         callback();
       }
     }, 50);
@@ -129,7 +129,7 @@
         throw new Error("Datos de admin inválidos");
       }
     } catch (recoveryError) {
-      console.error("❌ No se pudo recuperar datos del header:", recoveryError);
+      console.error(" No se pudo recuperar datos del header:", recoveryError);
       // Intentar con datos mínimos
       adminData = {
         nombre: "Usuario",
@@ -163,13 +163,13 @@
     const rolTexto = getRoleDisplayName(rolSession);
     
     // Logs para debugging
-    console.log("📋 Datos del header:", { 
+    console.log(" Datos del header:", { 
       nombreCompleto, 
       rol: rolSession, 
       rolTexto,
       rawData: adminData 
     });
-    console.log('🔍 ROL MAPEADO:', rolSession.toLowerCase(), '→', rolTexto);
+    console.log(' ROL MAPEADO:', rolSession.toLowerCase(), '→', rolTexto);
     
     // Sin restricciones de rol - Admin y SuperAdmin tienen acceso a todas las páginas
 
@@ -180,21 +180,21 @@
 
     if (headerUserName) {
       headerUserName.textContent = nombre;
-      console.log('✅ headerUserName actualizado:', nombre);
+      console.log(' headerUserName actualizado:', nombre);
     } else {
-      console.warn('⚠️ elemento headerUserName no encontrado');
+      console.warn(' elemento headerUserName no encontrado');
     }
 
     if (headerUserRole) {
       headerUserRole.textContent = rolTexto;
-      console.log('✅ headerUserRole actualizado:', rolTexto);
+      console.log(' headerUserRole actualizado:', rolTexto);
     } else {
-      console.warn('⚠️ elemento headerUserRole no encontrado');
+      console.warn(' elemento headerUserRole no encontrado');
     }
 
     if (headerUserAvatar) {
       headerUserAvatar.textContent = getIniciales(nombre);
-      console.log('✅ headerUserAvatar actualizado:', getIniciales(nombre));
+      console.log(' headerUserAvatar actualizado:', getIniciales(nombre));
       // Aplicar clase super-admin para badge naranja
       if (isSuperAdmin) {
         headerUserAvatar.classList.add('super-admin');
@@ -202,7 +202,7 @@
         headerUserAvatar.classList.remove('super-admin');
       }
     } else {
-      console.warn('⚠️ elemento headerUserAvatar no encontrado');
+      console.warn(' elemento headerUserAvatar no encontrado');
     }
 
     // Backwards compat IDs
@@ -333,7 +333,7 @@
       const userRole = (adminData.rol || adminData.role || '').toString().toLowerCase().trim();
       
       if (userRole === 'finanzas') {
-        console.log('🚫 [HEADER] Rol finanzas - Notificaciones de staff no disponibles');
+        console.log(' [HEADER] Rol finanzas - Notificaciones de staff no disponibles');
         return;
       }
       

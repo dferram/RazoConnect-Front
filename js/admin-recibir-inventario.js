@@ -88,13 +88,13 @@ async function exportarExcelEntrada() {
     const suggestedFolio = getSuggestedFolio();
 
     const { value: folio } = await Swal.fire({
-        title: '📋 Folio de Entrada',
+        title: ' Folio de Entrada',
         html: `
             <div style="text-align: left;">
                 <label for="swal-folio" style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Número de Folio:</label>
                 <input id="swal-folio" class="swal2-input" value="${suggestedFolio}" placeholder="Ej: F-100" style="margin: 0; width: 100%;" />
                 <div style="margin-top: 0.5rem; padding: 0.75rem; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 0.375rem; font-size: 0.875rem;">
-                    <strong>💡 Sugerencia:</strong> El siguiente folio consecutivo es <strong>${suggestedFolio}</strong>
+                    <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg> Sugerencia:</strong> El siguiente folio consecutivo es <strong>${suggestedFolio}</strong>
                 </div>
             </div>
         `,

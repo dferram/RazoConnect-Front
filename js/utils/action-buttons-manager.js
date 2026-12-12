@@ -18,7 +18,7 @@ class ActionButtonsManager {
    */
   async initialize() {
     if (!window.PermissionsManager) {
-      console.error('❌ PermissionsManager no está disponible');
+      console.error(' PermissionsManager no está disponible');
       return;
     }
 
@@ -28,7 +28,7 @@ class ActionButtonsManager {
     }
 
     this.initialized = true;
-    console.log('✅ ActionButtonsManager inicializado');
+    console.log(' ActionButtonsManager inicializado');
   }
 
   /**
@@ -36,7 +36,7 @@ class ActionButtonsManager {
    */
   processAllButtons() {
     if (!this.initialized) {
-      console.warn('⚠️ ActionButtonsManager no inicializado. Llama a initialize() primero.');
+      console.warn(' ActionButtonsManager no inicializado. Llama a initialize() primero.');
       return;
     }
 
@@ -49,7 +49,7 @@ class ActionButtonsManager {
       const hideMode = button.getAttribute('data-permission-hide') === 'true';
 
       if (!module || !action) {
-        console.warn('⚠️ Botón sin módulo o acción definida:', button);
+        console.warn(' Botón sin módulo o acción definida:', button);
         return;
       }
 
@@ -75,7 +75,7 @@ class ActionButtonsManager {
       }
     });
 
-    console.log(`✅ Procesados ${buttons.length} botones con permisos`);
+    console.log(` Procesados ${buttons.length} botones con permisos`);
   }
 
   /**
@@ -87,7 +87,7 @@ class ActionButtonsManager {
    */
   checkAndExecute(module, action, callback, onDenied = null) {
     if (!this.initialized) {
-      console.error('❌ ActionButtonsManager no inicializado');
+      console.error(' ActionButtonsManager no inicializado');
       return;
     }
 
@@ -197,7 +197,7 @@ class ActionButtonsManager {
         border-radius: 8px;
         text-align: center;
       ">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+        <div style="font-size: 3rem; margin-bottom: 1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg></div>
         <h3 style="color: #991B1B; margin-bottom: 0.5rem;">
           Acceso Restringido
         </h3>
@@ -221,14 +221,14 @@ class ActionButtonsManager {
    */
   checkPageAccess(requiredModules, redirectUrl = '/admin/dashboard.html') {
     if (!this.initialized) {
-      console.warn('⚠️ ActionButtonsManager no inicializado');
+      console.warn(' ActionButtonsManager no inicializado');
       return true;
     }
 
     const hasAccess = window.PermissionsManager.canViewMenuSection(requiredModules);
 
     if (!hasAccess) {
-      console.warn('⚠️ Usuario sin acceso a esta página');
+      console.warn(' Usuario sin acceso a esta página');
       
       if (window.ErrorHandler) {
         window.ErrorHandler.showInlineError(

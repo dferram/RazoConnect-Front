@@ -111,7 +111,7 @@
    * Redirige a la página 404
    */
   function redirectTo404() {
-    console.warn('⚠️ Ruta no encontrada, redirigiendo a 404');
+    console.warn(' Ruta no encontrada, redirigiendo a 404');
     window.location.href = '/errores/404.html';
   }
 
@@ -211,7 +211,7 @@
     const normalizedRoute = route.startsWith('/') ? route : '/' + route;
     if (!VALID_ROUTES.includes(normalizedRoute)) {
       VALID_ROUTES.push(normalizedRoute);
-      console.log('✅ Ruta agregada:', normalizedRoute);
+      console.log(' Ruta agregada:', normalizedRoute);
     }
   }
 
@@ -230,14 +230,14 @@
       setupLinkInterception();
       setupResourceErrorHandling();
       setupFetchInterception();
-      console.log('✅ Router 404 handler inicializado');
+      console.log(' Router 404 handler inicializado');
     });
   } else {
     checkCurrentRoute();
     setupLinkInterception();
     setupResourceErrorHandling();
     setupFetchInterception();
-    console.log('✅ Router 404 handler inicializado');
+    console.log(' Router 404 handler inicializado');
   }
 
   // Exponer funciones globalmente

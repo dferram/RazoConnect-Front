@@ -22,7 +22,7 @@
       ? params.get("id")
       : null;
 
-    // ✅ Leer categoría desde URL
+    //  Leer categoría desde URL
     const categoriaParam = params.get("categoria");
     if (categoriaParam) {
       const categoriaId = parseInt(categoriaParam, 10);
@@ -31,7 +31,7 @@
       }
     }
 
-    // ✅ Leer proveedor desde URL
+    //  Leer proveedor desde URL
     const proveedorParam = params.get("proveedor");
     if (proveedorParam) {
       const proveedorId = parseInt(proveedorParam, 10);
@@ -145,7 +145,7 @@
 
       ul.innerHTML = itemsHtml.join("");
 
-      // ✅ Pre-seleccionar categoría desde URL
+      //  Pre-seleccionar categoría desde URL
       if (STATE.categoriaId) {
         const radioToCheck = document.getElementById(`cat_${STATE.categoriaId}`);
         if (radioToCheck) {
@@ -219,7 +219,7 @@
 
       section.style.display = STATE.page.isProveedorTienda ? "none" : "block";
 
-      // ✅ Pre-seleccionar proveedor desde URL
+      //  Pre-seleccionar proveedor desde URL
       if (STATE.proveedorId) {
         const radioToCheck = document.getElementById(`marca_${STATE.proveedorId}`);
         if (radioToCheck) {

@@ -61,7 +61,7 @@ class ErrorHandler {
    * @param {string} url - URL de la petición
    */
   handle401Error(url) {
-    console.warn('⚠️ [401] Token inválido o expirado');
+    console.warn(' [401] Token inválido o expirado');
     
     // Limpiar permisos en caché
     if (window.PermissionsManager) {
@@ -85,7 +85,7 @@ class ErrorHandler {
    * @param {string} url - URL de la petición
    */
   handle403Error(url) {
-    console.warn('⚠️ [403] Acceso denegado a:', url);
+    console.warn(' [403] Acceso denegado a:', url);
     
     // Redirigir a página de error 403
     setTimeout(() => {
@@ -98,7 +98,7 @@ class ErrorHandler {
    * @param {string} url - URL de la petición
    */
   handle429Error(url) {
-    console.warn('⚠️ [429] Demasiadas solicitudes a:', url);
+    console.warn(' [429] Demasiadas solicitudes a:', url);
     
     // Redirigir a página de error 429
     setTimeout(() => {
@@ -111,7 +111,7 @@ class ErrorHandler {
    * @param {string} url - URL de la petición
    */
   handle500Error(url) {
-    console.error('❌ [500] Error del servidor en:', url);
+    console.error(' [500] Error del servidor en:', url);
     
     // Redirigir a página de error 500
     setTimeout(() => {
@@ -124,7 +124,7 @@ class ErrorHandler {
    * @param {string} url - URL de la petición
    */
   handle503Error(url) {
-    console.error('❌ [503] Servicio no disponible:', url);
+    console.error(' [503] Servicio no disponible:', url);
     
     // Redirigir a página de error 503
     setTimeout(() => {
@@ -154,7 +154,7 @@ class ErrorHandler {
     if (window.PermissionsManager.hasPermission(modulo, accion)) {
       callback();
     } else {
-      console.warn(`⚠️ [403] Permiso denegado - Módulo: ${modulo}, Acción: ${accion}`);
+      console.warn(` [403] Permiso denegado - Módulo: ${modulo}, Acción: ${accion}`);
       
       if (onDenied) {
         onDenied();

@@ -7,7 +7,7 @@
 (function() {
   'use strict';
 
-  console.log('🎯 xCore Preview Receiver initialized');
+  console.log(' xCore Preview Receiver initialized');
 
   // Listen for messages from the editor
   window.addEventListener('message', function(event) {
@@ -41,11 +41,11 @@
    */
   function handlePreviewUpdate(data) {
     if (!data || !data.slides) {
-      console.warn('⚠️ Invalid preview data received');
+      console.warn(' Invalid preview data received');
       return;
     }
 
-    console.log('📥 Received preview update:', data);
+    console.log(' Received preview update:', data);
 
     // Update each slide
     data.slides.forEach(slide => {
@@ -69,14 +69,15 @@
                         document.querySelector(`.hero-slide:nth-child(${slideNumber})`);
 
     if (!slideElement) {
-      console.warn(`⚠️ Slide ${slideNumber} not found in preview`);
+      console.warn(` Slide ${slideNumber} not found in preview`);
       return;
     }
 
     // Update background image
     if (image) {
-      slideElement.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('${image}')`;
-      console.log(`✅ Updated slide ${slideNumber} background image`);
+      slideElement.style.backgroundImage = `url('${image}')`;
+      slideElement.style.boxShadow = 'inset 0 0 0 2000px rgba(0, 0, 0, 0.3)';
+      console.log(` Updated slide ${slideNumber} background image`);
     }
 
     // Update eyebrow text
@@ -116,7 +117,7 @@
       ctaEl.style.display = ctaText ? 'inline-block' : 'none';
     }
 
-    console.log(`✅ Updated slide ${slideNumber} content`);
+    console.log(` Updated slide ${slideNumber} content`);
   }
 
   /**
@@ -124,20 +125,21 @@
    */
   function handleImageUpdate(slideNumber, imageUrl) {
     if (!slideNumber || !imageUrl) {
-      console.warn('⚠️ Invalid image update data');
+      console.warn(' Invalid image update data');
       return;
     }
 
-    console.log(`📥 Received image update for slide ${slideNumber}:`, imageUrl);
+    console.log(` Received image update for slide ${slideNumber}:`, imageUrl);
 
     const slideElement = document.getElementById(`hero-slide-${slideNumber}`) || 
                         document.querySelector(`.hero-slide:nth-child(${slideNumber})`);
 
     if (slideElement) {
-      slideElement.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('${imageUrl}')`;
-      console.log(`✅ Updated slide ${slideNumber} image immediately`);
+      slideElement.style.backgroundImage = `url('${imageUrl}')`;
+      slideElement.style.boxShadow = 'inset 0 0 0 2000px rgba(0,0,0,0.3)';
+      console.log(` Updated slide ${slideNumber} image immediately`);
     } else {
-      console.warn(`⚠️ Slide ${slideNumber} not found for image update`);
+      console.warn(` Slide ${slideNumber} not found for image update`);
     }
   }
 
@@ -147,7 +149,7 @@
   function updateSections(sections) {
     // This can be extended to handle section updates
     // For now, sections are loaded from the database on page load
-    console.log('📦 Section data received:', sections);
+    console.log(' Section data received:', sections);
   }
 
   // Notify parent that receiver is ready
@@ -156,7 +158,7 @@
       type: 'XCORE_RECEIVER_READY',
       timestamp: Date.now()
     }, '*');
-    console.log('✅ Preview receiver ready, notified parent');
+    console.log(' Preview receiver ready, notified parent');
   }
 
 })();

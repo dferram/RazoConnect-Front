@@ -1641,11 +1641,11 @@
       });
       const data = await response.json();
 
-      console.log('📦 Categories loaded from API:', data.data?.categories);
+      console.log(' Categories loaded from API:', data.data?.categories);
 
       if (data.success && data.data.categories) {
         data.data.categories.forEach(cat => {
-          console.log('➕ Adding category item:', cat);
+          console.log(' Adding category item:', cat);
           addCategoryItem(cat);
         });
       }
@@ -1662,11 +1662,11 @@
       });
       const data = await response.json();
 
-      console.log('📦 Brands loaded from API:', data.data?.brands);
+      console.log(' Brands loaded from API:', data.data?.brands);
 
       if (data.success && data.data.brands) {
         data.data.brands.forEach(brand => {
-          console.log('➕ Adding brand item:', brand);
+          console.log(' Adding brand item:', brand);
           addBrandItem(brand);
         });
       }
@@ -2128,7 +2128,7 @@
     try {
       showLoading(true);
       const token = localStorage.getItem('razoconnect_admin_token');
-      console.log('🌐 DELETE request to:', `/api/admin/landing-config/${itemId}`);
+      console.log(' DELETE request to:', `/api/admin/landing-config/${itemId}`);
       const response = await fetch(`/api/admin/landing-config/${itemId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -2200,7 +2200,7 @@
     try {
       showLoading(true);
       const token = localStorage.getItem('razoconnect_admin_token');
-      console.log('🌐 DELETE request to:', `/api/admin/landing-config/${itemId}`);
+      console.log(' DELETE request to:', `/api/admin/landing-config/${itemId}`);
       const response = await fetch(`/api/admin/landing-config/${itemId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }

@@ -251,7 +251,7 @@ async function renderizarOrdenEnGrupo(orden, container) {
   });
 
   if (!detallesResp.ok) {
-    console.error(`[GRUPO] ❌ Error cargando orden ${orden.ordencompraid}:`, detallesResp);
+    console.error(`[GRUPO]  Error cargando orden ${orden.ordencompraid}:`, detallesResp);
     return;
   }
 
@@ -262,15 +262,15 @@ async function renderizarOrdenEnGrupo(orden, container) {
   const actualData = serverResponse.data || {};
   const items = actualData.detalles || [];
   
-  console.log(`[GRUPO] ✅ Orden ${orden.ordencompraid} - Productos encontrados:`, items.length);
+  console.log(`[GRUPO]  Orden ${orden.ordencompraid} - Productos encontrados:`, items.length);
   
   if (items.length > 0) {
-    console.log(`[GRUPO] ✅ Primer producto completo:`, items[0]);
-    console.log(`[GRUPO] 📸 Imagen del primer producto:`, items[0].imagen);
-    console.log(`[GRUPO] 🏷️ Categoría del primer producto:`, items[0].categoria);
-    console.log(`[GRUPO] 🎨 Color del primer producto:`, items[0].color);
+    console.log(`[GRUPO]  Primer producto completo:`, items[0]);
+    console.log(`[GRUPO]  Imagen del primer producto:`, items[0].imagen);
+    console.log(`[GRUPO]  Categoría del primer producto:`, items[0].categoria);
+    console.log(`[GRUPO]  Color del primer producto:`, items[0].color);
   } else {
-    console.warn(`[GRUPO] ⚠️ No hay productos para orden ${orden.ordencompraid}`);
+    console.warn(`[GRUPO]  No hay productos para orden ${orden.ordencompraid}`);
   }
 
   // Crear sección para esta orden
@@ -291,7 +291,7 @@ async function renderizarOrdenEnGrupo(orden, container) {
   seccionOrden.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
       <div style="font-weight: 800; color: #111827">
-        📜 Orden #${orden.ordencompraid} - Productos Pendientes de Recibir
+         Orden #${orden.ordencompraid} - Productos Pendientes de Recibir
       </div>
       <div id="pendienteBadge-${orden.ordencompraid}" class="admin-badge info">${pendientesCount} PENDIENTES</div>
     </div>
@@ -324,7 +324,7 @@ async function renderizarOrdenEnGrupo(orden, container) {
   console.log(`[GRUPO] Poblando tabla para orden ${orden.ordencompraid}, items:`, items.length);
   
   if (items.length === 0) {
-    console.warn(`[GRUPO] ⚠️ No hay items para mostrar en orden ${orden.ordencompraid}`);
+    console.warn(`[GRUPO]  No hay items para mostrar en orden ${orden.ordencompraid}`);
     tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 2rem; color: #6b7280;">No hay productos en esta orden</td></tr>';
   } else {
     let productosAgregados = 0;
@@ -338,7 +338,7 @@ async function renderizarOrdenEnGrupo(orden, container) {
         console.log(`[GRUPO] Item ${index + 1} omitido (ya recibido o null)`);
       }
     });
-    console.log(`[GRUPO] ✅ Orden ${orden.ordencompraid} - Productos mostrados: ${productosAgregados}/${items.length}`);
+    console.log(`[GRUPO]  Orden ${orden.ordencompraid} - Productos mostrados: ${productosAgregados}/${items.length}`);
     
     if (productosAgregados === 0) {
       tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 2rem; color: #6b7280;">Todos los productos de esta orden ya fueron recibidos</td></tr>';
@@ -358,24 +358,24 @@ function crearFilaProducto(item, ordenId) {
   const porRecibirPzas = item.cantidadPendiente || Math.max(0, solicitadoPzas - recibidoPzas);
   const piezasPorPaquete = item.piezasPorPaquete || 1;
 
-  console.log(`[GRUPO] 📦 Producto: ${item.nombreProducto}`);
+  console.log(`[GRUPO]  Producto: ${item.nombreProducto}`);
   console.log(`[GRUPO]    - Solicitado: ${solicitadoPzas}`);
   console.log(`[GRUPO]    - Recibido: ${recibidoPzas}`);
   console.log(`[GRUPO]    - Pendiente: ${porRecibirPzas}`);
 
   // Solo mostrar si hay pendientes por recibir
   if (porRecibirPzas <= 0) {
-    console.log(`[GRUPO] ⏭️ Producto ${item.nombreProducto} omitido - ya recibido completamente`);
+    console.log(`[GRUPO] ⏭ Producto ${item.nombreProducto} omitido - ya recibido completamente`);
     return null;
   }
   
-  console.log(`[GRUPO] ✅ Creando fila para producto ${item.nombreProducto}`);
+  console.log(`[GRUPO]  Creando fila para producto ${item.nombreProducto}`);
 
   const imagenUrl = item.imagen || '';
   const categoria = item.categoria || 'Sin categoría';
   const color = item.color || 'N/A';
   
-  console.log(`[GRUPO] 🖼️ Renderizando producto ${item.nombreProducto}:`);
+  console.log(`[GRUPO]  Renderizando producto ${item.nombreProducto}:`);
   console.log(`[GRUPO]    - Imagen URL: ${imagenUrl || 'SIN IMAGEN'}`);
   console.log(`[GRUPO]    - Categoría: ${categoria}`);
   console.log(`[GRUPO]    - Color: ${color}`);

@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 e.target.value = '';
             } else {
                 const sizeInfo = window.FileValidator.formatBytes(file.size);
-                console.log(`✅ Comprobante válido: ${file.name} (${sizeInfo})`);
+                console.log(` Comprobante válido: ${file.name} (${sizeInfo})`);
             }
         }
     });

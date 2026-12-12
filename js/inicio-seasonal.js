@@ -15,7 +15,6 @@
     navidad: {
       hero: [
         {
-          image: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=1600&h=900&fit=crop",
           eyebrow: "Temporada Especial",
           title: "Navidad",
           description: "Las cajas navideñas más exclusivas al mejor precio del mercado. Compra al mayoreo y maximiza tus ganancias.",
@@ -23,7 +22,6 @@
           ctaLink: "/tienda/catalogo.html?categoria=7"
         },
         {
-          image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1600&h=900&fit=crop",
           eyebrow: "Ofertas Navideñas",
           title: "Hasta 40% OFF",
           description: "Descuentos especiales en productos seleccionados para la temporada. Aprovecha nuestras ofertas flash.",
@@ -48,7 +46,6 @@
     sanValentin: {
       hero: [
         {
-          image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&h=900&fit=crop",
           eyebrow: "Temporada del Amor",
           title: "San Valentín",
           description: "Empaques románticos que expresan sentimientos especiales. Productos perfectos para el día del amor.",
@@ -56,7 +53,6 @@
           ctaLink: "/tienda/catalogo.html?categoria=san-valentin"
         },
         {
-          image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1600&h=900&fit=crop",
           eyebrow: "Ofertas Especiales",
           title: "Hasta 35% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
@@ -81,7 +77,6 @@
     diaMadre: {
       hero: [
         {
-          image: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=1600&h=900&fit=crop",
           eyebrow: "Celebración Especial",
           title: "Día de la Madre",
           description: "Regalos especiales para las personas más importantes. Empaques elegantes que expresan amor y gratitud.",
@@ -89,7 +84,6 @@
           ctaLink: "/tienda/catalogo.html?categoria=dia-madre"
         },
         {
-          image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&h=900&fit=crop",
           eyebrow: "Ofertas Especiales",
           title: "Hasta 30% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
@@ -114,7 +108,6 @@
     diaPadre: {
       hero: [
         {
-          image: "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=1600&h=900&fit=crop",
           eyebrow: "Celebración Especial",
           title: "Día del Padre",
           description: "Empaques elegantes para los héroes del hogar. Productos premium que expresan admiración y respeto.",
@@ -122,7 +115,6 @@
           ctaLink: "/tienda/catalogo.html?categoria=dia-padre"
         },
         {
-          image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1600&h=900&fit=crop",
           eyebrow: "Ofertas Especiales",
           title: "Hasta 30% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
@@ -147,7 +139,6 @@
     graduaciones: {
       hero: [
         {
-          image: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=1600&h=900&fit=crop",
           eyebrow: "Temporada de Logros",
           title: "Graduaciones",
           description: "Empaques premium para momentos memorables. Celebra el éxito académico con productos de calidad.",
@@ -155,7 +146,6 @@
           ctaLink: "/tienda/catalogo.html?categoria=graduaciones"
         },
         {
-          image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1600&h=900&fit=crop",
           eyebrow: "Ofertas Especiales",
           title: "Hasta 25% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
@@ -180,7 +170,6 @@
     todaOcasion: {
       hero: [
         {
-          image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1600&h=900&fit=crop",
           eyebrow: "Ofertas Especiales",
           title: "Hasta 40% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
@@ -188,7 +177,6 @@
           ctaLink: "/tienda/catalogo.html?oferta=true"
         },
         {
-          image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1600&h=900&fit=crop",
           eyebrow: "Nuevos Productos",
           title: "Recién Llegados",
           description: "Descubre las últimas novedades en nuestro catálogo. Productos frescos y tendencias del mercado.",
@@ -225,7 +213,9 @@
       const slide = heroSlides[index];
       if (!slide) return;
 
-      slide.style.backgroundImage = `url('${slideConfig.image}')`;
+      if (slideConfig.image) {
+        slide.style.backgroundImage = `url('${slideConfig.image}')`;
+      }
 
       const eyebrow = slide.querySelector(".hero-eyebrow");
       const title = slide.querySelector(".hero-title");
@@ -367,7 +357,7 @@
     }
 
     if (widget) {
-      widget.style.display = "block";
+      widget.style.display = "flex";
     }
 
     let targetDate, eventIcon, eventTitle, eventSubtitle, countdownCTA;
@@ -384,7 +374,7 @@
       if (eventIconEl) eventIconEl.textContent = nextSeason.icon;
       if (eventTitleEl) eventTitleEl.textContent = `${nextSeason.title} ${targetDate.getFullYear()}`;
       if (eventSubtitleEl) eventSubtitleEl.textContent = "¡Prepárate para la siguiente temporada especial!";
-      if (countdownCTAEl) countdownCTAEl.textContent = "Explorar Catálogo →";
+      if (countdownCTAEl) countdownCTAEl.textContent = "Explorar Catálogo";
     } else {
       // Calcular año dinámicamente para temporadas específicas
       const now = new Date();
@@ -401,7 +391,7 @@
       if (eventIconEl) eventIconEl.textContent = config.welcome.icon;
       if (eventTitleEl) eventTitleEl.textContent = `${config.countdown.title} ${targetDate.getFullYear()}`;
       if (eventSubtitleEl) eventSubtitleEl.textContent = config.countdown.subtitle;
-      if (countdownCTAEl) countdownCTAEl.textContent = config.countdown.ctaText;
+      if (countdownCTAEl) countdownCTAEl.textContent = config.countdown.ctaText.replace(/\s*→\s*$/, "");
     }
 
     startCountdown(targetDate);

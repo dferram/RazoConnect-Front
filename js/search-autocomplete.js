@@ -307,7 +307,7 @@ class SearchAutocomplete {
 
     resultsContainer.innerHTML = `
       <div class="search-no-results">
-        <div class="search-no-results-icon">🔍</div>
+        <div class="search-no-results-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg></div>
         <div class="search-no-results-text">No se encontraron productos para "${query}"</div>
       </div>
     `;

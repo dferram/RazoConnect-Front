@@ -16,50 +16,50 @@
 (async function() {
   'use strict';
 
-  console.log('🚀 Inicializando sistema de permisos...');
+  console.log(' Inicializando sistema de permisos...');
 
   // Verificar que los módulos estén cargados
   if (!window.PermissionsManager) {
-    console.error('❌ PermissionsManager no está disponible. Asegúrate de incluir permissions-manager.js');
+    console.error(' PermissionsManager no está disponible. Asegúrate de incluir permissions-manager.js');
     return;
   }
 
   if (!window.ErrorHandler) {
-    console.warn('⚠️ ErrorHandler no está disponible. Los errores 403 no se manejarán correctamente.');
+    console.warn(' ErrorHandler no está disponible. Los errores 403 no se manejarán correctamente.');
   }
 
   if (!window.ActionButtonsManager) {
-    console.warn('⚠️ ActionButtonsManager no está disponible. Los botones no se gestionarán automáticamente.');
+    console.warn(' ActionButtonsManager no está disponible. Los botones no se gestionarán automáticamente.');
   }
 
   try {
     // 1. Cargar permisos del usuario
-    console.log('📥 Cargando permisos del usuario...');
+    console.log(' Cargando permisos del usuario...');
     let permissions = null;
     
     try {
       permissions = await window.PermissionsManager.loadPermissions();
     } catch (loadError) {
-      console.error('❌ Error crítico al cargar permisos:', loadError);
-      console.warn('⚠️ Continuando con permisos limitados para evitar bloqueo de UI');
+      console.error(' Error crítico al cargar permisos:', loadError);
+      console.warn(' Continuando con permisos limitados para evitar bloqueo de UI');
       // Don't return - allow UI to load with limited functionality
     }
 
     if (!permissions) {
-      console.warn('⚠️ No se pudieron cargar los permisos. Algunas funciones pueden no estar disponibles.');
+      console.warn(' No se pudieron cargar los permisos. Algunas funciones pueden no estar disponibles.');
       // Don't return - allow page to load
     } else {
       const rol = window.PermissionsManager.getRol();
-      console.log(`✅ Permisos cargados para rol: ${rol}`);
+      console.log(` Permisos cargados para rol: ${rol}`);
       
       // CRITICAL FIX: Safely handle permissions object
       try {
         const permKeys = permissions && typeof permissions === 'object' 
           ? Object.keys(permissions) 
           : [];
-        console.log('📋 Módulos disponibles:', permKeys);
+        console.log(' Módulos disponibles:', permKeys);
       } catch (e) {
-        console.warn('⚠️ Error al procesar módulos de permisos:', e);
+        console.warn(' Error al procesar módulos de permisos:', e);
       }
     }
 
@@ -73,7 +73,7 @@
           window.ActionButtonsManager.processAllButtons();
         }, 100);
       } catch (btnError) {
-        console.error('❌ Error al inicializar ActionButtonsManager:', btnError);
+        console.error(' Error al inicializar ActionButtonsManager:', btnError);
         // Continue - don't break the page
       }
     }
@@ -87,10 +87,10 @@
     });
     window.dispatchEvent(event);
 
-    console.log('✅ Sistema de permisos inicializado correctamente');
+    console.log(' Sistema de permisos inicializado correctamente');
 
   } catch (error) {
-    console.error('❌ Error inicializando sistema de permisos:', error);
+    console.error(' Error inicializando sistema de permisos:', error);
   }
 })();
 
@@ -138,4 +138,4 @@ window.hideIfNoPermission = function(selector, modules) {
   window.ActionButtonsManager.hideSection(selector, modules);
 };
 
-console.log('✅ Helpers globales de permisos disponibles: hasPermission(), canViewModule(), executeWithPermission(), hideIfNoPermission()');
+console.log(' Helpers globales de permisos disponibles: hasPermission(), canViewModule(), executeWithPermission(), hideIfNoPermission()');

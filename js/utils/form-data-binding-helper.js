@@ -41,7 +41,7 @@
     try {
       selectElement.value = String(targetValue);
       if (selectElement.value === String(targetValue)) {
-        console.log('[FormBinding] ✓ Valor asignado directamente:', targetValue);
+        console.log('[FormBinding]  Valor asignado directamente:', targetValue);
         return true;
       }
     } catch (e) {
@@ -56,7 +56,7 @@
       
       if (normalizedOptionValue === normalizedTarget) {
         selectElement.selectedIndex = i;
-        console.log('[FormBinding] ✓ Valor encontrado por normalización:', option.value);
+        console.log('[FormBinding]  Valor encontrado por normalización:', option.value);
         return true;
       }
     }
@@ -68,7 +68,7 @@
       
       if (normalizedOptionText === normalizedTarget) {
         selectElement.selectedIndex = i;
-        console.log('[FormBinding] ✓ Valor encontrado por texto:', option.textContent);
+        console.log('[FormBinding]  Valor encontrado por texto:', option.textContent);
         return true;
       }
     }
@@ -81,13 +81,13 @@
         
         if (datasetValue && normalizeValue(datasetValue) === normalizedTarget) {
           selectElement.selectedIndex = i;
-          console.log('[FormBinding] ✓ Valor encontrado por dataset:', datasetValue);
+          console.log('[FormBinding]  Valor encontrado por dataset:', datasetValue);
           return true;
         }
       }
     }
 
-    console.warn('[FormBinding] ✗ No se pudo establecer valor:', targetValue);
+    console.warn('[FormBinding]  No se pudo establecer valor:', targetValue);
     return false;
   }
 
@@ -111,7 +111,7 @@
     if (!targetValue) {
       try {
         choicesInstance.removeActiveItems();
-        console.log('[FormBinding] ✓ Choices.js limpiado');
+        console.log('[FormBinding]  Choices.js limpiado');
         return true;
       } catch (e) {
         console.warn('[FormBinding] Error limpiando Choices.js:', e);
@@ -124,7 +124,7 @@
     // Estrategia 1: setChoiceByValue directo
     try {
       choicesInstance.setChoiceByValue(String(targetValue));
-      console.log('[FormBinding] ✓ Choices.js valor asignado directamente:', targetValue);
+      console.log('[FormBinding]  Choices.js valor asignado directamente:', targetValue);
       return true;
     } catch (e) {
       console.warn('[FormBinding] Error en setChoiceByValue directo:', e);
@@ -139,7 +139,7 @@
         
         if (normalizedChoiceValue === normalizedTarget) {
           choicesInstance.setChoiceByValue(choice.value);
-          console.log('[FormBinding] ✓ Choices.js valor encontrado por normalización:', choice.value);
+          console.log('[FormBinding]  Choices.js valor encontrado por normalización:', choice.value);
           return true;
         }
       }
@@ -150,7 +150,7 @@
         
         if (normalizedChoiceLabel === normalizedTarget) {
           choicesInstance.setChoiceByValue(choice.value);
-          console.log('[FormBinding] ✓ Choices.js valor encontrado por label:', choice.label);
+          console.log('[FormBinding]  Choices.js valor encontrado por label:', choice.label);
           return true;
         }
       }
@@ -180,12 +180,12 @@
       
       if (normalizedRadioValue === normalizedTarget) {
         radio.checked = true;
-        console.log('[FormBinding] ✓ Radio button seleccionado:', radio.value);
+        console.log('[FormBinding]  Radio button seleccionado:', radio.value);
         return true;
       }
     }
 
-    console.warn('[FormBinding] ✗ No se encontró radio button para:', targetValue);
+    console.warn('[FormBinding]  No se encontró radio button para:', targetValue);
     return false;
   }
 
@@ -210,7 +210,7 @@
     }
 
     checkboxElement.checked = boolValue;
-    console.log('[FormBinding] ✓ Checkbox establecido:', boolValue);
+    console.log('[FormBinding]  Checkbox establecido:', boolValue);
     return true;
   }
 
@@ -223,5 +223,5 @@
     setCheckboxValue
   };
 
-  console.log('[FormBinding] ✓ Helper cargado correctamente');
+  console.log('[FormBinding]  Helper cargado correctamente');
 })();

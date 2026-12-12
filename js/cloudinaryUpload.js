@@ -90,7 +90,7 @@ const CloudinaryUpload = {
 
     if (!uploadResponse.ok) {
       const errorText = await uploadResponse.text();
-      console.error("❌ Error en upload:", errorText);
+      console.error(" Error en upload:", errorText);
       throw new Error(`Error subiendo a Cloudinary: ${uploadResponse.status} ${errorText}`);
     }
 

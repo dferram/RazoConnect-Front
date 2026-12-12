@@ -17,19 +17,19 @@
       {
         id: 1,
         nombre: "Cajas",
-        emoji: "📦",
+        emoji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></svg>',
         link: "/tienda/catalogo.html?categoria=1",
       },
       {
         id: 2,
         nombre: "Peluches",
-        emoji: "🧸",
+        emoji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"><path d="M13 16a3 3 0 0 1 2.24 5" /> <path d="M18 12h.01" /> <path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3" /> <path d="M20 8.54V4a2 2 0 1 0-4 0v3" /> <path d="M7.612 12.524a3 3 0 1 0-1.6 4.3" /></svg>',
         link: "/tienda/catalogo.html?categoria=2",
       },
       {
         id: 3,
         nombre: "Bolsas",
-        emoji: "👜",
+        emoji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></svg>',
         link: "/tienda/catalogo.html?categoria=3",
       },
       {
@@ -218,9 +218,9 @@
     const badge =
       type === "flash"
         ? tieneOferta
-          ? `<div class="flash-badge">⚡ OFERTA</div>`
+          ? `<div class="flash-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg> OFERTA</div>`
           : ""
-        : `<div class="new-badge">🆕 NUEVO</div>`;
+        : `<div class="new-badge">✨ NUEVO</div>`;
 
     const stock = producto.variantesConStock || 0;
     const imagenUrl =
@@ -265,7 +265,7 @@
             </div>
             ${
               stock > 0
-                ? `<p style="color: #10b981; font-size: 0.875rem; margin-top: 0.5rem;">✓ ${stock} disponibles</p>`
+                ? `<p style="color: #10b981; font-size: 0.875rem; margin-top: 0.5rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M20 6 9 17l-5-5" /> </svg> ${stock} disponibles</p>`
                 : `<p style="color: #ef4444; font-size: 0.875rem; margin-top: 0.5rem;">Sin stock</p>`
             }
           </div>
@@ -411,7 +411,7 @@
         } else {
           grid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: white;">
-            <p style="font-size: 1.25rem; margin-bottom: 1rem;">🔥 Próximamente nuevas ofertas</p>
+            <p style="font-size: 1.25rem; margin-bottom: 1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /> </svg> Próximamente nuevas ofertas</p>
             <a href="/tienda/catalogo.html" style="color: white; text-decoration: underline;">Ver catálogo completo</a>
           </div>
         `;
@@ -419,7 +419,7 @@
       } else {
         grid.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: white;">
-            <p style="font-size: 1.25rem; margin-bottom: 1rem;">🔥 Próximamente nuevas ofertas</p>
+            <p style="font-size: 1.25rem; margin-bottom: 1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /> </svg> Próximamente nuevas ofertas</p>
             <a href="/tienda/catalogo.html" style="color: white; text-decoration: underline;">Ver catálogo completo</a>
           </div>
         `;
@@ -428,7 +428,7 @@
       console.error("Error cargando ofertas flash:", error);
       grid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: white;">
-          <p>⚠️ Error al cargar ofertas. Intenta recargar la página.</p>
+          <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Error al cargar ofertas. Intenta recargar la página.</p>
         </div>
       `;
     }
@@ -461,7 +461,7 @@
       } else {
         grid.innerHTML = `
           <div style="min-width: 300px; text-align: center; padding: 3rem;">
-            <p style="font-size: 1.25rem; color: #718096;">📦 Próximamente nuevos productos</p>
+            <p style="font-size: 1.25rem; color: #718096;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg> Próximamente nuevos productos</p>
           </div>
         `;
       }
@@ -469,7 +469,7 @@
       console.error("Error cargando nuevos arribos:", error);
       grid.innerHTML = `
         <div style="min-width: 300px; text-align: center; padding: 3rem;">
-          <p style="color: #e53e3e;">⚠️ Error al cargar productos</p>
+          <p style="color: #e53e3e;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Error al cargar productos</p>
         </div>
       `;
     }
@@ -514,7 +514,7 @@
         ) {
           menu.innerHTML = `
             <a href="/tienda/catalogo.html" class="navbar-dropdown-item highlight">
-              📦 Catálogo Completo
+               Catálogo Completo
             </a>
             ${data.data.proveedores
               .map(
@@ -742,7 +742,7 @@
       // 10. Analytics
       trackPageView();
     } catch (error) {
-      console.error("❌ Error inicializando página:", error);
+      console.error(" Error inicializando página:", error);
     }
   }
 

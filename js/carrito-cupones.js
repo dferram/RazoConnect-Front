@@ -75,7 +75,7 @@ async function aplicarCupon() {
 
     actualizarResumenConDescuento(data.data);
     mostrarMensajeCupon(
-      `✓ Cupón "${data.data.codigo}" aplicado correctamente`,
+      ` Cupón "${data.data.codigo}" aplicado correctamente`,
       "success"
     );
 

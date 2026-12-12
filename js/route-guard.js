@@ -97,7 +97,7 @@
     
     // Si no hay rol, no hacer nada (auth-guard-admin.js manejará el redirect a login)
     if (!userRole) {
-      console.warn('🔒 [ROUTE-GUARD] No hay rol de usuario, esperando a auth-guard...');
+      console.warn(' [ROUTE-GUARD] No hay rol de usuario, esperando a auth-guard...');
       return true;
     }
 
@@ -108,7 +108,7 @@
     if (!allowedRoles) {
       const isAdmin = ['super_admin', 'superadmin', 'super admin', 'admin'].includes(userRole);
       if (!isAdmin) {
-        console.error(`🚫 [ROUTE-GUARD] Acceso denegado a ${currentPage} para rol: ${userRole}`);
+        console.error(` [ROUTE-GUARD] Acceso denegado a ${currentPage} para rol: ${userRole}`);
         redirectTo403();
         return false;
       }
@@ -119,13 +119,13 @@
     const hasAccess = allowedRoles.includes(userRole);
     
     if (!hasAccess) {
-      console.error(`🚫 [ROUTE-GUARD] Acceso denegado a ${currentPage} para rol: ${userRole}`);
-      console.log(`✅ [ROUTE-GUARD] Roles permitidos:`, allowedRoles);
+      console.error(` [ROUTE-GUARD] Acceso denegado a ${currentPage} para rol: ${userRole}`);
+      console.log(` [ROUTE-GUARD] Roles permitidos:`, allowedRoles);
       redirectTo403();
       return false;
     }
     
-    console.log(`✅ [ROUTE-GUARD] Acceso permitido a ${currentPage} para rol: ${userRole}`);
+    console.log(` [ROUTE-GUARD] Acceso permitido a ${currentPage} para rol: ${userRole}`);
     return true;
   }
 
@@ -143,7 +143,7 @@
     sessionStorage.setItem('attempted_page', attemptedPage);
     
     // Redirigir a 403
-    console.warn(`🚫 [ROUTE-GUARD] Redirigiendo a 403.html desde ${attemptedPage}`);
+    console.warn(` [ROUTE-GUARD] Redirigiendo a 403.html desde ${attemptedPage}`);
     window.location.replace('/errores/403.html');
   }
 

@@ -9,7 +9,7 @@
   async function loadAdminSidebar() {
     const container = document.getElementById('admin-sidebar-container');
     if (!container) {
-      console.error('❌ admin-sidebar-container not found in DOM');
+      console.error(' admin-sidebar-container not found in DOM');
       return;
     }
 
@@ -22,7 +22,7 @@
     }
 
     if (!adminData || !adminData.nombre) {
-      console.warn('⚠️ No hay sesión de admin, no se cargará el sidebar');
+      console.warn(' No hay sesión de admin, no se cargará el sidebar');
       return; // Detener ejecución
     }
 
@@ -30,7 +30,7 @@
     const sidebarUrl = '/components/sidebar-admin.html';
     
     // MISIÓN 1: Debugging - mostrar URL completa que se intentará cargar
-    console.log('🔍 Intentando cargar sidebar desde:', new URL(sidebarUrl, window.location.origin).href);
+    console.log(' Intentando cargar sidebar desde:', new URL(sidebarUrl, window.location.origin).href);
 
     try {
       const response = await fetch(sidebarUrl);
@@ -42,20 +42,20 @@
       const html = await response.text();
       container.innerHTML = html;
 
-      console.log('✅ Admin sidebar loaded successfully');
+      console.log(' Admin sidebar loaded successfully');
       highlightActiveLink();
       setupRoleBasedVisibility();
     } catch (error) {
       // MISIÓN 2: NO redirigir al login - solo mostrar error en consola
-      console.error('❌ Error cargando sidebar admin:', error);
-      console.error('📁 Archivo buscado:', sidebarUrl);
-      console.error('🌐 URL completa:', new URL(sidebarUrl, window.location.origin).href);
-      console.warn('⚠️ La página continuará funcionando sin sidebar');
+      console.error(' Error cargando sidebar admin:', error);
+      console.error(' Archivo buscado:', sidebarUrl);
+      console.error(' URL completa:', new URL(sidebarUrl, window.location.origin).href);
+      console.warn(' La página continuará funcionando sin sidebar');
       
       // Mostrar mensaje visual en el contenedor (sin romper la página)
       container.innerHTML = `
         <div style="padding: 1rem; background: #fef3c7; border-left: 4px solid #f59e0b; color: #92400e;">
-          <strong>⚠️ Sidebar no disponible</strong>
+          <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg> Sidebar no disponible</strong>
           <p style="font-size: 0.875rem; margin-top: 0.5rem;">
             No se pudo cargar el menú lateral. La página sigue funcionando.
           </p>
@@ -122,9 +122,9 @@
     const allowedSections = rolePermissions[rolString] || ['Principal'];
     const linkPermissions = roleLinkPermissions[rolString] || {};
     
-    console.log(`🔒 [SIDEBAR] Rol detectado: ${rolString}`);
-    console.log(`✅ [SIDEBAR] Secciones permitidas:`, allowedSections);
-    console.log(`🔗 [SIDEBAR] Restricciones de links:`, linkPermissions);
+    console.log(` [SIDEBAR] Rol detectado: ${rolString}`);
+    console.log(` [SIDEBAR] Secciones permitidas:`, allowedSections);
+    console.log(` [SIDEBAR] Restricciones de links:`, linkPermissions);
 
     // Obtener todas las secciones del menú
     const allSections = document.querySelectorAll('.admin-nav-section');
@@ -146,10 +146,10 @@
             link.style.visibility = 'visible';
             link.style.opacity = '1';
             link.style.pointerEvents = 'auto';
-            console.log(`✅ [SIDEBAR] Mostrando link: Pedidos (${href})`);
+            console.log(` [SIDEBAR] Mostrando link: Pedidos (${href})`);
           } else {
             link.style.setProperty('display', 'none', 'important');
-            console.log(`🚫 [SIDEBAR] Ocultando link: ${href}`);
+            console.log(` [SIDEBAR] Ocultando link: ${href}`);
           }
         });
         
@@ -157,7 +157,7 @@
         ventasSection.style.setProperty('display', 'block', 'important');
         ventasSection.style.visibility = 'visible';
         ventasSection.style.opacity = '1';
-        console.log(`✅ [SIDEBAR] Sección Ventas forzada visible (solo Pedidos) para inventarios`);
+        console.log(` [SIDEBAR] Sección Ventas forzada visible (solo Pedidos) para inventarios`);
       }
     }
     
@@ -180,7 +180,7 @@
         section.style.setProperty('display', 'block', 'important');
         section.style.visibility = 'visible';
         section.style.opacity = '1';
-        console.log(`✅ [SIDEBAR] Mostrando sección: ${sectionTitle}`);
+        console.log(` [SIDEBAR] Mostrando sección: ${sectionTitle}`);
         
         // Filtrar links dentro de la sección si hay restricciones
         if (linkPermissions[sectionTitle]) {
@@ -196,12 +196,12 @@
               link.style.visibility = 'visible';
               link.style.opacity = '1';
               link.style.pointerEvents = 'auto';
-              console.log(`✅ [SIDEBAR] Mostrando link: ${linkFile}`);
+              console.log(` [SIDEBAR] Mostrando link: ${linkFile}`);
             } else {
               link.style.setProperty('display', 'none', 'important');
               link.style.visibility = 'hidden';
               link.style.pointerEvents = 'none';
-              console.log(`🚫 [SIDEBAR] Ocultando link: ${linkFile}`);
+              console.log(` [SIDEBAR] Ocultando link: ${linkFile}`);
             }
           });
         }
@@ -209,7 +209,7 @@
         // Ocultar sección completamente
         section.style.setProperty('display', 'none', 'important');
         section.style.visibility = 'hidden';
-        console.log(`🚫 [SIDEBAR] Ocultando sección: ${sectionTitle}`);
+        console.log(` [SIDEBAR] Ocultando sección: ${sectionTitle}`);
       }
     });
   }

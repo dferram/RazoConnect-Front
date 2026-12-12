@@ -94,7 +94,7 @@
       }
     })
     .catch((error) => {
-      console.error("❌ Client authentication failed:", error);
+      console.error(" Client authentication failed:", error);
 
       // Verificar si es error de tenant mismatch
       if (error.status === 401 && error.data?.code === 'TENANT_MISMATCH') {

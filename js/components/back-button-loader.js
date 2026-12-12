@@ -21,13 +21,13 @@
     } = options;
 
     if (!backUrl) {
-      console.error('❌ [Back Button] backUrl es requerido');
+      console.error(' [Back Button] backUrl es requerido');
       return;
     }
 
     const container = document.getElementById(containerId);
     if (!container) {
-      console.error(`❌ [Back Button] Contenedor #${containerId} no encontrado`);
+      console.error(` [Back Button] Contenedor #${containerId} no encontrado`);
       return;
     }
 
@@ -99,8 +99,8 @@
       });
     }
 
-    console.log(`✅ [Back Button] Cargado correctamente - Destino: ${backUrl}`);
+    console.log(` [Back Button] Cargado correctamente - Destino: ${backUrl}`);
   };
 
-  console.log('✅ [Back Button Loader] Módulo cargado');
+  console.log(' [Back Button Loader] Módulo cargado');
 })();

@@ -13,7 +13,7 @@ const AuthHandler = {
     const token = localStorage.getItem('razoconnect_admin_token');
     
     if (!token) {
-      console.warn('⚠️ No admin token found in localStorage');
+      console.warn(' No admin token found in localStorage');
       console.warn('Available keys:', Object.keys(localStorage));
       this.redirectToLogin('No se encontró token de autenticación');
       return null;
@@ -47,14 +47,14 @@ const AuthHandler = {
    */
   async handle401(response) {
     if (response.status === 401) {
-      console.error('❌ 401 Unauthorized - Token inválido o expirado');
+      console.error(' 401 Unauthorized - Token inválido o expirado');
       
       // Usar función segura que verifica si es agente antes de limpiar
       const cleared = window.safeClearAdminTokens ? window.safeClearAdminTokens() : true;
       
       // Si no se limpiaron tokens (es agente), no redirigir
       if (!cleared) {
-        console.warn('⚠️ Error 401 pero usuario es agente - manteniendo sesión');
+        console.warn(' Error 401 pero usuario es agente - manteniendo sesión');
         return true;
       }
       
@@ -126,7 +126,7 @@ const AuthHandler = {
     const token = localStorage.getItem('razoconnect_admin_token');
     
     if (!token) {
-      console.warn('⚠️ Página requiere autenticación - Redirigiendo a login');
+      console.warn(' Página requiere autenticación - Redirigiendo a login');
       this.redirectToLogin('auth_required');
     }
   },

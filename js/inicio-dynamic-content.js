@@ -42,7 +42,7 @@
       dynamicContentLoaded = true;
 
       if (data.data.isPreview) {
-        console.log('🔍 Preview mode enabled - showing draft content');
+        console.log(' Preview mode enabled - showing draft content');
       }
 
       return currentDynamicConfig;

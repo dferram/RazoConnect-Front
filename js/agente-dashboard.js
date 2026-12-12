@@ -3,7 +3,7 @@
 
   // Validación crítica: Verificar que API esté disponible
   if (typeof API === 'undefined') {
-    console.error('❌ [AGENTE-DASHBOARD] Error crítico: api.js no se cargó correctamente');
+    console.error(' [AGENTE-DASHBOARD] Error crítico: api.js no se cargó correctamente');
     return;
   }
 
@@ -79,11 +79,11 @@
 
       // NUEVOS ESTADOS NORMALIZADOS (Sistema de 6 estados - Surtido Parcial ELIMINADO)
       if (value === "pendiente") return "pedido-estatus-badge pendiente";
-      if (value === "bajo pedido") return "pedido-estatus-badge danger";           // 🔴 Rojo
-      if (value === "combinado") return "pedido-estatus-badge warning";           // 🟠 Naranja
-      if (value === "completo") return "pedido-estatus-badge success";            // 🟢 Verde
-      if (value === "listo para remisionar") return "pedido-estatus-badge primary"; // 🔵 Azul
-      if (value === "surtido completo") return "pedido-estatus-badge success";    // 🟢 Verde
+      if (value === "bajo pedido") return "pedido-estatus-badge danger";           //  Rojo
+      if (value === "combinado") return "pedido-estatus-badge warning";           //  Naranja
+      if (value === "completo") return "pedido-estatus-badge success";            //  Verde
+      if (value === "listo para remisionar") return "pedido-estatus-badge primary"; //  Azul
+      if (value === "surtido completo") return "pedido-estatus-badge success";    //  Verde
       // LEGACY - Mapear viejo Surtido Parcial a warning
       if (value === "surtido parcial" || value === "parcialmente surtido" || value === "parcialmente_surtido") return "pedido-estatus-badge warning";
       // LEGACY
@@ -450,7 +450,7 @@
             icon: "warning",
             title: "¿Solicitar cancelación?",
             text:
-              "⚠️ Se enviará una solicitud al administrador. Si se aprueba, se devolverán los productos al inventario y se notificará al cliente.",
+              " Se enviará una solicitud al administrador. Si se aprueba, se devolverán los productos al inventario y se notificará al cliente.",
             showCancelButton: true,
             confirmButtonText: "Sí, solicitar cancelación",
             cancelButtonText: "No, mantener pedido",
@@ -463,7 +463,7 @@
             icon: "question",
             title: "¿Solicitar actualización?",
             text:
-              "⚠️ Se enviará una solicitud al administrador para actualizar el estatus y notificar al cliente.",
+              " Se enviará una solicitud al administrador para actualizar el estatus y notificar al cliente.",
             showCancelButton: true,
             confirmButtonText: "Sí, enviar solicitud",
             cancelButtonText: "Cancelar",

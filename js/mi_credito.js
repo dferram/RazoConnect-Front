@@ -866,7 +866,7 @@
           container.innerHTML = `
             <div class="col-12">
               <div class="empty-state">
-                <div class="empty-state-icon">📄</div>
+                <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></div>
                 <h3 class="empty-state-title">Sin estados de cuenta disponibles</h3>
                 <p class="empty-state-text">Aparecerán aquí cuando tengas movimientos registrados en tu crédito.</p>
               </div>
@@ -907,7 +907,7 @@
         container.innerHTML = `
           <div class="col-12">
             <div class="empty-state">
-              <div class="empty-state-icon">📄</div>
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></div>
               <h3 class="empty-state-title">Sin estados de cuenta disponibles</h3>
               <p class="empty-state-text">Aparecerán aquí cuando tengas movimientos registrados en tu crédito.</p>
             </div>

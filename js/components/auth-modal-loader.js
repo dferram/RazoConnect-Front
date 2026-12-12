@@ -276,18 +276,18 @@
                 console.log('[Auth Modal] Tokens guardados con fallback para admin');
               }
               
-              console.log('✅ Login exitoso como admin/agente');
+              console.log(' Login exitoso como admin/agente');
             }
           }
         } catch (adminError) {
-          console.log('⚠️ Admin login no disponible, intentando cliente...');
+          console.log(' Admin login no disponible, intentando cliente...');
         }
 
         // PASO 2: Si no es admin, intentar como cliente
         if (!loginSuccessful) {
           const response = await API.login(identifier, password);
           
-          console.log('📦 Respuesta Login cliente:', response);
+          console.log(' Respuesta Login cliente:', response);
 
           if (response.ok && response.data.success) {
             // Búsqueda del token en estructura nueva del backend
@@ -309,13 +309,13 @@
               usuario = response.data.cliente || response.data.usuario;
             }
             
-            console.log('🔍 Token encontrado:', token ? `Sí (${token.substring(0, 20)}...)` : 'NO');
-            console.log('🔍 Refresh Token encontrado:', refreshToken ? `Sí (${refreshToken.substring(0, 20)}...)` : 'NO');
+            console.log(' Token encontrado:', token ? `Sí (${token.substring(0, 20)}...)` : 'NO');
+            console.log(' Refresh Token encontrado:', refreshToken ? `Sí (${refreshToken.substring(0, 20)}...)` : 'NO');
             
             // MISIÓN 2: Validación final del token
             if (!token || typeof token !== 'string') {
-              console.error('❌ Token no encontrado o inválido');
-              console.error('📦 Estructura completa de respuesta:', JSON.stringify(response, null, 2));
+              console.error(' Token no encontrado o inválido');
+              console.error(' Estructura completa de respuesta:', JSON.stringify(response, null, 2));
               submitBtn.disabled = false;
               submitBtn.textContent = originalText;
               showToast('La respuesta del servidor no contiene un token válido.', 'error');
@@ -325,7 +325,7 @@
             // Validar estructura JWT (3 partes separadas por puntos)
             const tokenParts = token.split('.');
             if (tokenParts.length !== 3) {
-              console.error('❌ Token malformado: no tiene 3 partes', { token, parts: tokenParts.length });
+              console.error(' Token malformado: no tiene 3 partes', { token, parts: tokenParts.length });
               submitBtn.disabled = false;
               submitBtn.textContent = originalText;
               showToast('Token malformado. Por favor intenta nuevamente.', 'error');
@@ -334,7 +334,7 @@
 
             // Validar que cada parte tenga contenido
             if (!tokenParts[0] || !tokenParts[1] || !tokenParts[2]) {
-              console.error('❌ Token malformado: partes vacías', tokenParts);
+              console.error(' Token malformado: partes vacías', tokenParts);
               submitBtn.disabled = false;
               submitBtn.textContent = originalText;
               showToast('Token incompleto. Por favor intenta nuevamente.', 'error');
@@ -342,7 +342,7 @@
             }
 
             // Token válido - guardar en localStorage
-            console.log('✅ Token válido recibido:', { 
+            console.log(' Token válido recibido:', { 
               length: token.length, 
               parts: tokenParts.length,
               preview: `${token.substring(0, 20)}...${token.substring(token.length - 20)}`
@@ -396,25 +396,25 @@
                 if (typeof CarritoService !== 'undefined' && CarritoService.getGuestCart) {
                   const guestCart = CarritoService.getGuestCart();
                   if (guestCart && guestCart.length > 0) {
-                    console.log('🛒 Migrando carrito de invitado al servidor...', guestCart.length, 'items');
+                    console.log(' Migrando carrito de invitado al servidor...', guestCart.length, 'items');
                     
                     // Migrate each item to server cart
                     for (const item of guestCart) {
                       try {
                         const cantidadPaquetes = item.cantidad || item.cantidadPaquetes || 1;
                         await API.agregarAlCarrito(item.varianteId, cantidadPaquetes, item.tamanoId);
-                        console.log('✅ Item migrado:', item.varianteId, 'cantidad:', cantidadPaquetes);
+                        console.log(' Item migrado:', item.varianteId, 'cantidad:', cantidadPaquetes);
                       } catch (err) {
-                        console.error('❌ Error migrando item:', item.varianteId, err);
+                        console.error(' Error migrando item:', item.varianteId, err);
                       }
                     }
                     
                     CarritoService.clearGuestCart();
-                    console.log('✅ Carrito de invitado migrado y limpiado');
+                    console.log(' Carrito de invitado migrado y limpiado');
                   }
                 }
               } catch (error) {
-                console.error('❌ Error en migración de carrito:', error);
+                console.error(' Error en migración de carrito:', error);
               }
             };
             
@@ -520,7 +520,7 @@
           // Auto-login after registration (use email since registration requires it)
           const loginResponse = await API.login(email, password);
           
-          console.log('📦 Respuesta Auto-Login:', loginResponse);
+          console.log(' Respuesta Auto-Login:', loginResponse);
           
           if (loginResponse.ok && loginResponse.data.success) {
             // Buscar token en estructura nueva del backend
@@ -540,11 +540,11 @@
               usuario = loginResponse.data.cliente || loginResponse.data.usuario;
             }
             
-            console.log('🔍 Auto-Login - Token encontrado:', token ? `Sí (${token.substring(0, 20)}...)` : 'NO');
-            console.log('🔍 Auto-Login - Refresh Token encontrado:', refreshToken ? `Sí (${refreshToken.substring(0, 20)}...)` : 'NO');
+            console.log(' Auto-Login - Token encontrado:', token ? `Sí (${token.substring(0, 20)}...)` : 'NO');
+            console.log(' Auto-Login - Refresh Token encontrado:', refreshToken ? `Sí (${refreshToken.substring(0, 20)}...)` : 'NO');
             
             if (!token || typeof token !== 'string' || token.split('.').length !== 3) {
-              console.error('❌ Token malformado en auto-login:', token);
+              console.error(' Token malformado en auto-login:', token);
               submitBtn.disabled = false;
               submitBtn.textContent = originalText;
               showToast('Error al iniciar sesión automática. Por favor inicia sesión manualmente.', 'error');
@@ -552,7 +552,7 @@
               return;
             }
 
-            console.log('✅ Auto-login exitoso con token válido');
+            console.log(' Auto-login exitoso con token válido');
             
             // Guardar tokens usando AuthManager
             await waitForAuthManager();
@@ -583,7 +583,7 @@
                 if (typeof CarritoService !== 'undefined' && CarritoService.getGuestCart) {
                   const guestCart = CarritoService.getGuestCart();
                   if (guestCart && guestCart.length > 0) {
-                    console.log('🛒 Migrando carrito de invitado al servidor...', guestCart.length, 'items');
+                    console.log(' Migrando carrito de invitado al servidor...', guestCart.length, 'items');
                     
                     // Migrate each item to server cart
                     for (const item of guestCart) {
@@ -591,19 +591,19 @@
                         // Use cantidad field from guest cart (it's the same as cantidadPaquetes)
                         const cantidadPaquetes = item.cantidad || item.cantidadPaquetes || 1;
                         await API.agregarAlCarrito(item.varianteId, cantidadPaquetes, item.tamanoId);
-                        console.log('✅ Item migrado:', item.varianteId, 'cantidad:', cantidadPaquetes);
+                        console.log(' Item migrado:', item.varianteId, 'cantidad:', cantidadPaquetes);
                       } catch (err) {
-                        console.error('❌ Error migrando item:', item.varianteId, err);
+                        console.error(' Error migrando item:', item.varianteId, err);
                       }
                     }
                     
                     // Clear guest cart after successful migration
                     CarritoService.clearGuestCart();
-                    console.log('✅ Carrito de invitado migrado y limpiado');
+                    console.log(' Carrito de invitado migrado y limpiado');
                   }
                 }
               } catch (error) {
-                console.error('❌ Error en migración de carrito:', error);
+                console.error(' Error en migración de carrito:', error);
               }
             };
             
@@ -638,7 +638,7 @@
       }
     });
 
-    console.log('✅ Auth modal initialized');
+    console.log(' Auth modal initialized');
   }
 
   // Load modal when DOM is ready
