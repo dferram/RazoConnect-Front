@@ -138,6 +138,7 @@
         const heroSlide = document.getElementById(`hero-slide-${i}`);
         if (heroSlide) {
           heroSlide.style.backgroundImage = `url('${slideData.image}')`;
+          heroSlide.classList.add('has-image');
           console.log(` Imagen de fondo actualizada: ${slideData.image}`);
         }
       }

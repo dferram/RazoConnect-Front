@@ -83,6 +83,9 @@
 
       if (imageUrl) {
         slide.style.backgroundImage = `url('${imageUrl}')`;
+        slide.classList.add('has-image');
+      } else {
+        slide.classList.remove('has-image');
       }
 
       const eyebrow = slide.querySelector('.hero-eyebrow');

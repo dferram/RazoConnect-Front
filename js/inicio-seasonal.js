@@ -11,11 +11,19 @@
   // DICCIONARIO DE CONFIGURACIÓN ESTACIONAL
   // ============================================
 
+  // Imágenes placeholder navideñas para el hero.
+  // PENDIENTE: serán variables editables por administrador vía Cloudinary.
+  const HERO_IMG_1 =
+    "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1600&h=900&fit=crop";
+  const HERO_IMG_2 =
+    "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1600&h=900&fit=crop";
+
   const SEASONAL_CONFIG = {
     navidad: {
       hero: [
         {
           eyebrow: "Temporada Especial",
+          image: HERO_IMG_1,
           title: "Navidad",
           description: "Las cajas navideñas más exclusivas al mejor precio del mercado. Compra al mayoreo y maximiza tus ganancias.",
           ctaText: "Ver Catálogo Navideño",
@@ -23,6 +31,7 @@
         },
         {
           eyebrow: "Ofertas Navideñas",
+          image: HERO_IMG_2,
           title: "Hasta 40% OFF",
           description: "Descuentos especiales en productos seleccionados para la temporada. Aprovecha nuestras ofertas flash.",
           ctaText: "Ver Ofertas",
@@ -47,6 +56,7 @@
       hero: [
         {
           eyebrow: "Temporada del Amor",
+          image: HERO_IMG_1,
           title: "San Valentín",
           description: "Empaques románticos que expresan sentimientos especiales. Productos perfectos para el día del amor.",
           ctaText: "Explorar San Valentín",
@@ -54,6 +64,7 @@
         },
         {
           eyebrow: "Ofertas Especiales",
+          image: HERO_IMG_2,
           title: "Hasta 35% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
@@ -78,6 +89,7 @@
       hero: [
         {
           eyebrow: "Celebración Especial",
+          image: HERO_IMG_1,
           title: "Día de la Madre",
           description: "Regalos especiales para las personas más importantes. Empaques elegantes que expresan amor y gratitud.",
           ctaText: "Ver Colección Día de la Madre",
@@ -85,6 +97,7 @@
         },
         {
           eyebrow: "Ofertas Especiales",
+          image: HERO_IMG_2,
           title: "Hasta 30% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
@@ -109,6 +122,7 @@
       hero: [
         {
           eyebrow: "Celebración Especial",
+          image: HERO_IMG_1,
           title: "Día del Padre",
           description: "Empaques elegantes para los héroes del hogar. Productos premium que expresan admiración y respeto.",
           ctaText: "Descubrir Día del Padre",
@@ -116,6 +130,7 @@
         },
         {
           eyebrow: "Ofertas Especiales",
+          image: HERO_IMG_2,
           title: "Hasta 30% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
@@ -140,6 +155,7 @@
       hero: [
         {
           eyebrow: "Temporada de Logros",
+          image: HERO_IMG_1,
           title: "Graduaciones",
           description: "Empaques premium para momentos memorables. Celebra el éxito académico con productos de calidad.",
           ctaText: "Ver Colección Graduaciones",
@@ -147,6 +163,7 @@
         },
         {
           eyebrow: "Ofertas Especiales",
+          image: HERO_IMG_2,
           title: "Hasta 25% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
@@ -171,6 +188,7 @@
       hero: [
         {
           eyebrow: "Ofertas Especiales",
+          image: HERO_IMG_1,
           title: "Hasta 40% OFF",
           description: "Descuentos increíbles en productos seleccionados. Aprovecha nuestras ofertas flash antes de que terminen.",
           ctaText: "Ver Ofertas",
@@ -178,6 +196,7 @@
         },
         {
           eyebrow: "Nuevos Productos",
+          image: HERO_IMG_2,
           title: "Recién Llegados",
           description: "Descubre las últimas novedades en nuestro catálogo. Productos frescos y tendencias del mercado.",
           ctaText: "Explorar Novedades",
@@ -215,6 +234,9 @@
 
       if (slideConfig.image) {
         slide.style.backgroundImage = `url('${slideConfig.image}')`;
+        slide.classList.add("has-image");
+      } else {
+        slide.classList.remove("has-image");
       }
 
       const eyebrow = slide.querySelector(".hero-eyebrow");
@@ -254,6 +276,9 @@
 
       if (imageUrl) {
         slide.style.backgroundImage = `url('${imageUrl}')`;
+        slide.classList.add("has-image");
+      } else {
+        slide.classList.remove("has-image");
       }
 
       const eyebrow = slide.querySelector(".hero-eyebrow");

@@ -9,9 +9,9 @@
    ============================================ */
 
 .welcome-banner {
-  background: var(--theme-gradient-primary);
+  background: var(--theme-primary-dark, var(--theme-primary));
   padding: 2rem 0;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   box-shadow: var(--theme-shadow-md);
 }
 

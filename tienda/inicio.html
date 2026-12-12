@@ -114,21 +114,6 @@
         </div>
       </div>
 
-      <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg> SLIDE 3 - Contenido Dinámico desde CMS -->
-      <div class="hero-slide" id="hero-slide-3">
-        <div class="hero-content">
-          <p class="hero-eyebrow" id="slide3-eyebrow"></p>
-          <h1 class="hero-title" id="slide3-title"></h1>
-          <p class="hero-description" id="slide3-description"></p>
-          
-          <!-- Botón Principal -->
-          <a href="#" class="hero-cta btn btn-primary" id="slide3-btn-primary" aria-label="Ver más información"></a>
-          
-          <!-- Contenedor para Botones Extra Dinámicos -->
-          <div class="hero-extra-buttons" id="slide3-extra-buttons"></div>
-        </div>
-      </div>
-
       <!-- Controles del Slider -->
       <div class="slider-controls">
         <button
@@ -140,11 +125,6 @@
           class="slider-dot"
           data-slide="1"
           aria-label="Ir a slide 2"
-        ></button>
-        <button
-          class="slider-dot"
-          data-slide="2"
-          aria-label="Ir a slide 3"
         ></button>
       </div>
     </section>
@@ -167,7 +147,7 @@
           </div>
         </div>
         <div id="categoriesCarousel" class="carousel-wrapper">
-          <div id="categoriesCarouselTrack" class="carousel-track">
+          <div id="categoriesCarouselTrack" class="carousel-track" data-skeleton="cards" data-skeleton-count="4">
             <div class="carousel-loading">
               <div class="spinner"></div>
               <p>Cargando categorías...</p>
@@ -195,7 +175,7 @@
           </div>
         </div>
         <div id="brandsCarousel" class="carousel-wrapper">
-          <div id="brandsCarouselTrack" class="carousel-track">
+          <div id="brandsCarouselTrack" class="carousel-track" data-skeleton="cards" data-skeleton-count="3">
             <div class="carousel-loading">
               <div class="spinner"></div>
               <p>Cargando marcas...</p>
