@@ -285,7 +285,7 @@
 }
 
 .rz-navbar {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(250, 243, 227, 0.94);
 
 
   border-bottom: 1px solid var(--rz-border);
@@ -336,11 +336,10 @@
 }
 
 .rz-footer {
-  margin-top: 2rem;
+  margin-top: 0;
   background: #171310;
   color: rgba(255, 255, 255, 0.86);
   padding: 3.5rem 0 1.5rem;
-  border-top: 4px solid #f97316;
 }
 
 .rz-footer-top {

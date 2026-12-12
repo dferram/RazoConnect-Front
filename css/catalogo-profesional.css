@@ -135,16 +135,31 @@
 }
 
 /* Título de página */
+.catalog-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f97316;
+  padding: 0.35rem 0.85rem;
+  background: rgba(249, 115, 22, 0.12);
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
 .catalog-main-title {
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: #111;
-  margin-bottom: 0.5rem;
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #292017;
+  margin-bottom: 0.4rem;
+  line-height: 1.15;
 }
 
 .catalog-subtitle {
-  font-size: 0.95rem;
-  color: #757575;
+  font-size: 1.05rem;
+  color: #8a7d72;
   font-weight: 400;
 }
 
