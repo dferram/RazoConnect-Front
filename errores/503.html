@@ -14,8 +14,8 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
-      color: #3F2D20;
+      background: #f4efe5;
+      color: #3f3329;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -26,15 +26,15 @@
     }
 
     .container {
-      max-width: 600px;
+      max-width: 560px;
       width: 100%;
-      animation: fadeIn 0.6s ease-out;
+      animation: fadeIn 0.5s ease-out;
     }
 
     @keyframes fadeIn {
       from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -42,82 +42,10 @@
       }
     }
 
-    .emoji {
-      font-size: 120px;
-      line-height: 1;
-      margin-bottom: 1.5rem;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-20px);
-      }
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #F97316;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-
-    .subtitle {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #9A3412;
-      margin-bottom: 1.5rem;
-    }
-
-    .message {
-      font-size: 1.2rem;
-      color: #7C2D12;
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
-      padding: 0 1rem;
-    }
-
-    .btn-home {
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      background: #F97316;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 2rem;
-      font-weight: 700;
-      font-size: 1.2rem;
-      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.3);
-      transition: all 0.3s ease;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-home:hover {
-      background: #EA580C;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 25px rgba(249, 115, 22, 0.4);
-    }
-
-    .btn-home:active {
-      transform: translateY(0);
-    }
-
-    .footer {
-      margin-top: 3rem;
-      opacity: 0.5;
-      font-size: 0.95rem;
-      color: #7C2D12;
-    }
-
     .logo {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 1.5rem;
-      opacity: 0.9;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.75rem;
     }
 
     .logo img {
@@ -126,83 +54,97 @@
       object-fit: contain;
     }
 
+    .err-icon {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      color: #f97316;
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .err-icon svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f97316;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #292017;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      color: #7a6c60;
+      line-height: 1.65;
+      margin-bottom: 2.25rem;
+      padding: 0 1rem;
+    }
+
+    .btn-home {
+      display: inline-block;
+      padding: 0.9rem 2.25rem;
+      background: #f97316;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-home:hover {
+      background: #ea580c;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .footer {
+      margin-top: 2.75rem;
+      font-size: 0.85rem;
+      color: #a8988a;
+    }
+
     @media (max-width: 640px) {
-      .emoji {
-        font-size: 80px;
-      }
-
       h1 {
-        font-size: 2rem;
+        font-size: 1.7rem;
       }
-
-      .subtitle {
-        font-size: 1.2rem;
+      .err-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 42px;
       }
-
+      .err-icon svg {
+        width: 36px;
+        height: 36px;
+      }
       .message {
         font-size: 1rem;
       }
-
       .btn-home {
-        font-size: 1rem;
-        padding: 0.875rem 2rem;
-      }
-    }
-
-    .bg-decoration {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .circle {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(249, 115, 22, 0.1);
-      animation: float 20s infinite ease-in-out;
-    }
-
-    .circle:nth-child(1) {
-      width: 100px;
-      height: 100px;
-      top: 10%;
-      left: 10%;
-      animation-delay: 0s;
-    }
-
-    .circle:nth-child(2) {
-      width: 150px;
-      height: 150px;
-      top: 60%;
-      right: 10%;
-      animation-delay: 3s;
-    }
-
-    .circle:nth-child(3) {
-      width: 80px;
-      height: 80px;
-      bottom: 20%;
-      left: 20%;
-      animation-delay: 6s;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0) translateX(0);
-      }
-      25% {
-        transform: translateY(-30px) translateX(20px);
-      }
-      50% {
-        transform: translateY(-60px) translateX(-20px);
-      }
-      75% {
-        transform: translateY(-30px) translateX(20px);
+        font-size: 0.95rem;
+        padding: 0.8rem 1.9rem;
       }
     }
   </style>
@@ -210,22 +152,16 @@
     <script src="/js/shared/skeleton.js"></script>
   </head>
 <body>
-  <div class="bg-decoration">
-    <div class="circle"></div>
-    <div class="circle"></div>
-    <div class="circle"></div>
-  </div>
-
   <div class="container">
     <div class="logo">
       <img src="/icon/Logo_Razo.png" alt="RazoConnect Logo">
     </div>
     
-    <div class="emoji">🔧</div>
-    
-    <h1>Servicio en mantenimiento</h1>
+    <div class="err-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /> </svg></div>
     
     <p class="subtitle">Error 503</p>
+    
+    <h1>Servicio en mantenimiento</h1>
     
     <p class="message">
       El servicio está temporalmente no disponible.<br>

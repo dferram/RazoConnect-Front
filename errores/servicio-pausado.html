@@ -14,109 +14,134 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f4efe5;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             padding: 1rem;
         }
 
         .paused-container {
             background: white;
-            border-radius: 1.5rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            max-width: 560px;
             width: 100%;
             text-align: center;
-            padding: 3rem 2rem;
+            padding: 3rem 2.25rem;
         }
 
         .icon-container {
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-            width: 120px;
-            height: 120px;
+            background: #fff7ed;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 2rem;
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+            margin: 0 auto 1.75rem;
+            color: #f97316;
         }
 
-        .icon-container i {
-            font-size: 4rem;
-            color: white;
+        .icon-container svg {
+            width: 44px;
+            height: 44px;
         }
 
         h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 1rem;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #292017;
+            margin-bottom: 0.9rem;
         }
 
         .message {
-            color: #64748b;
-            font-size: 1.125rem;
-            line-height: 1.6;
+            color: #7a6c60;
+            font-size: 1.05rem;
+            line-height: 1.65;
             margin-bottom: 2rem;
         }
 
         .info-box {
-            background: #f8fafc;
-            border-left: 4px solid #667eea;
-            border-radius: 0.5rem;
-            padding: 1.5rem;
+            background: #faf7f1;
+            border: 1px solid #efe6d8;
+            border-radius: 0.85rem;
+            padding: 1.4rem 1.5rem;
             text-align: left;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .info-box h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #f97316;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.85rem;
         }
 
         .info-box ul {
             margin: 0;
-            padding-left: 1.5rem;
-            color: #64748b;
+            padding-left: 1.35rem;
+            color: #7a6c60;
         }
 
         .info-box li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
         }
 
         .contact-info {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #171310;
             color: white;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            margin-top: 2rem;
+            border-radius: 0.85rem;
+            padding: 1.4rem 1.5rem;
+            margin-top: 1.5rem;
         }
 
         .contact-info h3 {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
         }
 
         .contact-info p {
-            margin: 0.5rem 0;
-            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0.35rem 0;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
         }
 
-        .contact-info i {
-            margin-right: 0.5rem;
+        .contact-info svg, .info-box svg {
+            width: 1.05rem;
+            height: 1.05rem;
+            flex-shrink: 0;
         }
 
         .footer-text {
-            color: #94a3b8;
-            font-size: 0.875rem;
-            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            color: #a8988a;
+            font-size: 0.85rem;
+            margin-top: 1.75rem;
+        }
+
+        .footer-text svg {
+            width: 1rem;
+            height: 1rem;
         }
     </style>
     <link rel="stylesheet" href="/css/skeleton.css">
@@ -125,7 +150,7 @@
 <body>
     <div class="paused-container">
         <div class="icon-container">
-            <i class="bi bi-pause-circle"></i>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="16" rx="1"/><rect x="14" y="4" width="6" height="16" rx="1"/></svg>
         </div>
 
         <h1>Servicio Temporalmente Pausado</h1>
@@ -136,7 +161,7 @@
         </p>
 
         <div class="info-box">
-            <h3><i class="bi bi-info-circle"></i> Posibles Razones</h3>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Posibles Razones</h3>
             <ul>
                 <li>Mantenimiento programado del sistema</li>
                 <li>Actualización de servicios</li>
@@ -146,13 +171,13 @@
         </div>
 
         <div class="contact-info">
-            <h3><i class="bi bi-headset"></i> ¿Necesitas Ayuda?</h3>
-            <p><i class="bi bi-envelope"></i> Contacta a tu administrador de cuenta</p>
-            <p><i class="bi bi-telephone"></i> O comunícate con soporte técnico</p>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg> ¿Necesitas Ayuda?</h3>
+            <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Contacta a tu administrador de cuenta</p>
+            <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> O comunícate con soporte técnico</p>
         </div>
 
         <p class="footer-text">
-            <i class="bi bi-clock-history"></i> Por favor intenta nuevamente más tarde
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Por favor intenta nuevamente más tarde
         </p>
     </div>
 </body>
