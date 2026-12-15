@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   // Validación crítica: Verificar que API esté disponible
   if (typeof API === 'undefined') {
     console.error('[AGENTE-PEDIDOS] Error crítico: api.js no se cargó correctamente');
@@ -167,8 +173,8 @@
 
           return `
             <tr>
-              <td>${pedido.numeroPedido || `#${pedido.pedidoId}`}</td>
-              <td>${clienteNombre}</td>
+              <td>${escapeHtml(pedido.numeroPedido || `#${pedido.pedidoId}`)}</td>
+              <td>${escapeHtml(clienteNombre)}</td>
               <td>${formatDate(pedido.fechaPedido)}</td>
               <td>${formatCurrency(pedido.montoTotal)}</td>
               <td>
@@ -179,7 +185,7 @@
                   <button
                     type="button"
                     class="btn btn-primary btn-sm btn-detalle"
-                    data-pedido-id="${pedido.pedidoId}"
+                    data-pedido-id="${Number(pedido.pedidoId) || 0}"
                   >
                     Ver detalle
                   </button>
@@ -189,7 +195,7 @@
                       <button
                         class="btn"
                         style="padding: 0.5rem 1rem; font-size: 0.875rem; background: #dc2626; color: white; border: 2px solid #991b1b;"
-                        onclick="descargarFacturaAgente(${pedido.pedidoId})"
+                        onclick="descargarFacturaAgente(${Number(pedido.pedidoId) || 0})"
                         title="Generar factura PDF">
                          Generar Factura
                       </button>
@@ -201,9 +207,9 @@
                       ? `<button
                           type="button"
                           class="btn btn-outline-primary btn-sm"
-                          data-pedido-id="${pedido.pedidoId}"
-                          data-estatus="${pedido.estatus || ""}"
-                          data-cliente="${clienteNombre.replace(/"/g, "&quot;")}"
+                          data-pedido-id="${Number(pedido.pedidoId) || 0}"
+                          data-estatus="${escapeHtml(pedido.estatus || "")}"
+                          data-cliente="${escapeHtml(clienteNombre)}"
                           onclick="abrirModalStatusDesdeBoton(this)"
                         >
                           Cambiar Estatus
@@ -544,7 +550,7 @@
 
     // Función global para descargar factura
     window.descargarFacturaAgente = async function(pedidoId) {
-      const token = localStorage.getItem('razoconnect_agente_token');
+      const token = localStorage.getItem('razoconnect_agent_token');
       if (!token) {
         showToast('Debes iniciar sesión para descargar la factura', 'error');
         return;
@@ -586,7 +592,7 @@
       }
 
       try {
-        const response = await fetch(`/api/pedidos/${pedidoId}/factura`, {
+        const response = await fetch(`/api/agente/pedidos/${pedidoId}/factura`, {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${token}`

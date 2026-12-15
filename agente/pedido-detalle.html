@@ -803,8 +803,8 @@
               "Sin nombre";
 
             const contactoParts = [];
-            if (cliente.email) contactoParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg> ${cliente.email}`);
-            if (cliente.telefono) contactoParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg> ${cliente.telefono}`);
+            if (cliente.email) contactoParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg> ${escapeHtml(cliente.email)}`);
+            if (cliente.telefono) contactoParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg> ${escapeHtml(cliente.telefono)}`);
             document.getElementById("clienteContacto").innerHTML =
               contactoParts.join("<br>") || "Sin información de contacto";
 
@@ -814,23 +814,23 @@
 
             const direccionParts = [];
             if (direccion.calle) {
-              let calleCompleta = direccion.calle;
+              let calleCompleta = escapeHtml(direccion.calle);
               if (direccion.numeroExterior)
-                calleCompleta += ` #${direccion.numeroExterior}`;
+                calleCompleta += ` #${escapeHtml(direccion.numeroExterior)}`;
               if (direccion.numeroInterior)
-                calleCompleta += `, Int. ${direccion.numeroInterior}`;
+                calleCompleta += `, Int. ${escapeHtml(direccion.numeroInterior)}`;
               direccionParts.push(calleCompleta);
             }
-            if (direccion.colonia) direccionParts.push(direccion.colonia);
+            if (direccion.colonia) direccionParts.push(escapeHtml(direccion.colonia));
             if (direccion.ciudad || direccion.estado) {
               direccionParts.push(
-                [direccion.ciudad, direccion.estado].filter(Boolean).join(", ")
+                [direccion.ciudad, direccion.estado].filter(Boolean).map(escapeHtml).join(", ")
               );
             }
             if (direccion.codigoPostal)
-              direccionParts.push(`CP ${direccion.codigoPostal}`);
+              direccionParts.push(`CP ${escapeHtml(direccion.codigoPostal)}`);
             if (direccion.telefonoContacto)
-              direccionParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg> ${direccion.telefonoContacto}`);
+              direccionParts.push(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /> </svg> ${escapeHtml(direccion.telefonoContacto)}`);
 
             document.getElementById("direccionCompleta").innerHTML =
               direccionParts.join("<br>") || "Sin dirección";
@@ -843,17 +843,17 @@
               <div class="item-row">
                 ${
                   item.imagenUrl
-                    ? `<img src="${item.imagenUrl}" alt="${item.nombreProducto}" class="item-image" />`
+                    ? `<img src="${escapeHtml(item.imagenUrl)}" alt="${escapeHtml(item.nombreProducto)}" class="item-image" />`
                     : `<div class="item-image-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.125em" aria-hidden="true"> <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg></div>`
                 }
                 <div class="item-info">
-                  <p class="item-name">${item.nombreProducto}</p>
+                  <p class="item-name">${escapeHtml(item.nombreProducto)}</p>
                   <p class="item-meta">
-                    <span>SKU: ${item.sku || "N/A"}</span>
+                    <span>SKU: ${escapeHtml(item.sku || "N/A")}</span>
                     ${
-                      item.dimensiones ? `<span>${item.dimensiones}</span>` : ""
+                      item.dimensiones ? `<span>${escapeHtml(item.dimensiones)}</span>` : ""
                     }
-                    ${item.tamano ? `<span>${item.tamano}</span>` : ""}
+                    ${item.tamano ? `<span>${escapeHtml(item.tamano)}</span>` : ""}
                   </p>
                 </div>
                 <div class="item-pricing">
@@ -1158,7 +1158,7 @@
           
           try {
             // Abrir PDF en nueva pestaña
-            const pdfUrl = `/api/pedidos/${pedidoId}/pdf`;
+            const pdfUrl = `/api/agente/pedidos/${pedidoId}/pdf`;
             window.open(pdfUrl, '_blank');
             
             showToast("PDF generado correctamente", "success");

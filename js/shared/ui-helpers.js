@@ -172,6 +172,17 @@ const UI = (() => {
     }).fire({ icon, title });
   };
 
+  /**
+   * Escapa HTML para interpolar datos del servidor/usuario en innerHTML
+   * sin abrir un vector de XSS. Uso: `${UI.escapeHtml(valor)}`.
+   */
+  const escapeHtml = (value) => String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
   return {
     setButtonLoading,
     disableForm,
@@ -181,5 +192,11 @@ const UI = (() => {
     confirm,
     handleApiError,
     toast,
+    escapeHtml,
   };
 })();
+
+// Global corto para las páginas que interpolan HTML sin cargar UI explícito
+if (typeof window !== 'undefined' && typeof window.escapeHtml !== 'function') {
+  window.escapeHtml = UI.escapeHtml;
+}

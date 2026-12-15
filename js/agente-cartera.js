@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   if (!requireAgentAuth()) {
     return;
   }
@@ -152,16 +158,16 @@
 
           return `
             <tr>
-              <td>${nombreCompleto}</td>
-              <td>${cliente.email || "—"}</td>
-              <td>${cliente.telefono || "—"}</td>
+              <td>${escapeHtml(nombreCompleto)}</td>
+              <td>${escapeHtml(cliente.email || "—")}</td>
+              <td>${escapeHtml(cliente.telefono || "—")}</td>
               <td>${formatDate(cliente.fechaRegistro)}</td>
               <td>
                 <button
                   type="button"
                   class="btn btn-secondary btn-historial"
-                  data-cliente-id="${cliente.clienteId}"
-                  data-cliente-nombre="${nombreCompleto}"
+                  data-cliente-id="${escapeHtml(cliente.clienteId)}"
+                  data-cliente-nombre="${escapeHtml(nombreCompleto)}"
                 >
                   Ver Historial
                 </button>
@@ -260,19 +266,19 @@
           const telefono = cliente.telefono || "—";
           const isSelected = cliente.clienteId === selectedId;
           return `
-            <tr data-cliente-id="${cliente.clienteId}" class="cliente-row ${isSelected ? 'selected-row' : ''}" style="cursor: pointer;">
+            <tr data-cliente-id="${escapeHtml(cliente.clienteId)}" class="cliente-row ${isSelected ? 'selected-row' : ''}" style="cursor: pointer;">
               <td class="table-radio">
                 <input
                   type="radio"
                   name="cliente-disponible"
-                  value="${cliente.clienteId}"
+                  value="${escapeHtml(cliente.clienteId)}"
                   ${isSelected ? "checked" : ""}
-                  aria-label="Seleccionar ${nombreCompleto}"
+                  aria-label="Seleccionar ${escapeHtml(nombreCompleto)}"
                 />
               </td>
-              <td>${nombreCompleto}</td>
-              <td>${cliente.email || "—"}</td>
-              <td>${telefono}</td>
+              <td>${escapeHtml(nombreCompleto)}</td>
+              <td>${escapeHtml(cliente.email || "—")}</td>
+              <td>${escapeHtml(telefono)}</td>
             </tr>
           `;
         })

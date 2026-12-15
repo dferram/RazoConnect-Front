@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   // Validación crítica: Verificar que API esté disponible
   if (typeof API === 'undefined') {
     console.error(' [AGENTE-DASHBOARD] Error crítico: api.js no se cargó correctamente');
@@ -226,9 +232,9 @@
           ].includes(estatusLower);
 
           return `
-            <tr style="cursor:pointer;" onclick="irADetallePedidoAgente(${pedido.pedidoId})">
-              <td>${pedido.numeroPedido || `#${pedido.pedidoId}`}</td>
-              <td>${clienteNombre}</td>
+            <tr style="cursor:pointer;" onclick="irADetallePedidoAgente(${Number(pedido.pedidoId) || 0})">
+              <td>${escapeHtml(pedido.numeroPedido || `#${pedido.pedidoId}`)}</td>
+              <td>${escapeHtml(clienteNombre)}</td>
               <td>${formatDate(pedido.fechaPedido)}</td>
               <td>${formatCurrency(pedido.montoTotal)}</td>
               <td>
@@ -241,9 +247,9 @@
                       ? `<button
                           type="button"
                           class="btn btn-outline-primary btn-sm"
-                          data-pedido-id="${pedido.pedidoId}"
-                          data-estatus="${pedido.estatus || ""}"
-                          data-cliente="${clienteNombre.replace(/"/g, "&quot;")}"
+                          data-pedido-id="${Number(pedido.pedidoId) || 0}"
+                          data-estatus="${escapeHtml(pedido.estatus || "")}"
+                          data-cliente="${escapeHtml(clienteNombre)}"
                           onclick="event.stopPropagation(); abrirModalStatusDesdeBoton(this)"
                         >
                           Cambiar Estatus

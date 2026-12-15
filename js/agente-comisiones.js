@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   // Validación crítica: Verificar que API esté disponible
   if (typeof API === 'undefined') {
     console.error('[AGENTE-COMISIONES] Error crítico: api.js no se cargó correctamente');
@@ -109,11 +115,11 @@
           return `
             <tr>
               <td>${formatDate(comision.fecha)}</td>
-              <td>${comision.pedidoId || "—"}</td>
+              <td>${escapeHtml(comision.numeroPedido || comision.pedidoId || "—")}</td>
               <td>${formatCurrency(comision.monto)}</td>
               <td>
-                <span class="estatus-pill estatus-${estatusSlug}">
-                  ${comision.estatus || "Desconocido"}
+                <span class="estatus-pill estatus-${escapeHtml(estatusSlug)}">
+                  ${escapeHtml(comision.estatus || "Desconocido")}
                 </span>
               </td>
             </tr>

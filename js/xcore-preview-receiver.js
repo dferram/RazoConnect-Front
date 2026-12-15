@@ -9,11 +9,36 @@
 
   console.log(' xCore Preview Receiver initialized');
 
+  // Solo aceptamos mensajes del mismo origen (el editor embebe el preview).
+  const isAllowedOrigin = (origin) => {
+    try {
+      return new URL(origin).origin === window.location.origin;
+    } catch {
+      return false;
+    }
+  };
+
+  // URLs seguras para href / background-image (bloquea javascript:, data:, etc.)
+  const sanitizeUrl = (url, { allowDataImage = false } = {}) => {
+    const s = String(url || '').trim();
+    if (!s) return '';
+    if (s.startsWith('/') || s.startsWith('#')) return s;
+    if (allowDataImage && /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(s)) return s;
+    try {
+      const u = new URL(s, window.location.origin);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? s : '';
+    } catch {
+      return '';
+    }
+  };
+
   // Listen for messages from the editor
   window.addEventListener('message', function(event) {
-    // Security: In production, validate event.origin
-    // For now, we accept all origins since editor and preview are same-origin
-    
+    // Security: solo mensajes del mismo origen
+    if (!isAllowedOrigin(event.origin)) {
+      return;
+    }
+
     if (!event.data || !event.data.type) {
       return;
     }
@@ -74,8 +99,9 @@
     }
 
     // Update background image
-    if (image) {
-      slideElement.style.backgroundImage = `url('${image}')`;
+    const safeImage = sanitizeUrl(image, { allowDataImage: true });
+    if (safeImage) {
+      slideElement.style.backgroundImage = `url('${safeImage}')`;
       slideElement.style.boxShadow = 'inset 0 0 0 2000px rgba(0, 0, 0, 0.3)';
       console.log(` Updated slide ${slideNumber} background image`);
     }
@@ -112,7 +138,7 @@
         ctaEl.textContent = ctaText;
       }
       if (ctaLink !== undefined) {
-        ctaEl.href = ctaLink || '#';
+        ctaEl.href = sanitizeUrl(ctaLink) || '#';
       }
       ctaEl.style.display = ctaText ? 'inline-block' : 'none';
     }
@@ -134,8 +160,9 @@
     const slideElement = document.getElementById(`hero-slide-${slideNumber}`) || 
                         document.querySelector(`.hero-slide:nth-child(${slideNumber})`);
 
-    if (slideElement) {
-      slideElement.style.backgroundImage = `url('${imageUrl}')`;
+    const safeUrl = sanitizeUrl(imageUrl, { allowDataImage: true });
+    if (slideElement && safeUrl) {
+      slideElement.style.backgroundImage = `url('${safeUrl}')`;
       slideElement.style.boxShadow = 'inset 0 0 0 2000px rgba(0,0,0,0.3)';
       console.log(` Updated slide ${slideNumber} image immediately`);
     } else {

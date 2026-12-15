@@ -1,6 +1,12 @@
 (function() {
   'use strict';
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   const state = {
     cartera: [],
     filtrada: [],
@@ -81,6 +87,11 @@
     elements.btnRecargar?.addEventListener("click", () => loadCartera(true));
     elements.btnExportar?.addEventListener("click", exportarExcel);
     elements.btnExportarPDF?.addEventListener("click", exportarPDF);
+
+    elements.tbody?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-detalle-cxc");
+      if (btn) window.verDetalleCliente(btn.dataset.clienteId);
+    });
   }
 
   async function loadCartera(isManualRefresh = false, page = state.currentPage) {
@@ -186,8 +197,8 @@
       return `
         <tr>
           <td>
-            <div style="font-weight: 600; color: #111827; font-size: 0.875rem;">${cliente.clienteNombre || ''} ${cliente.apellido || ''}</div>
-            <div style="font-size: 0.7rem; color: #9ca3af;">${cliente.email || 'Sin email'}</div>
+            <div style="font-weight: 600; color: #111827; font-size: 0.875rem;">${escapeHtml(cliente.clienteNombre || '')} ${escapeHtml(cliente.apellido || '')}</div>
+            <div style="font-size: 0.7rem; color: #9ca3af;">${escapeHtml(cliente.email || 'Sin email')}</div>
           </td>
           <td class="text-right" style="font-weight: 700; color: #dc2626; font-size: 0.875rem;">${formatCurrency(cliente.saldoDeudor)}</td>
           <td class="text-right" style="font-size: 0.875rem;">${formatCurrency(cliente.alCorriente)}</td>
@@ -196,7 +207,7 @@
           <td class="text-right" style="color: #10b981; font-weight: 600; font-size: 0.875rem;">${formatCurrency(cliente.disponible)}</td>
           <td>${estadoBadge}</td>
           <td class="text-center">
-            <button class="btn btn-primary btn-sm" onclick="window.verDetalleCliente(${cliente.clienteId})" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">
+            <button class="btn btn-primary btn-sm btn-detalle-cxc" data-cliente-id="${escapeHtml(cliente.clienteId)}" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">
               Ver detalle
             </button>
           </td>
@@ -324,7 +335,7 @@
 
       showButtonLoading(elements.btnExportar, true);
 
-      let url = `/admin/cxc/exportar-lote?fechaDesde=${fechaDesde}&fechaHasta=${fechaHasta}`;
+      let url = `/api/admin/cxc/exportar-lote?fechaDesde=${fechaDesde}&fechaHasta=${fechaHasta}`;
       if (clienteId) url += `&clienteId=${clienteId}`;
       if (estado) url += `&estado=${estado}`;
 
@@ -343,7 +354,7 @@
       const downloadUrl = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = downloadUrl;
-      a.download = `CXC_${fechaDesde}_${fechaHasta}.xlsx`;
+      a.download = `CXC_${fechaDesde}_${fechaHasta}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -375,7 +386,7 @@
 
       showButtonLoading(elements.btnExportarPDF, true);
 
-      let url = `/admin/cxc/pdf?`;
+      let url = `/api/admin/cxc/pdf?`;
       if (fechaDesde) url += `fechaInicio=${fechaDesde}&`;
       if (fechaHasta) url += `fechaFin=${fechaHasta}&`;
       if (adminId) url += `admin_id=${adminId}`;
