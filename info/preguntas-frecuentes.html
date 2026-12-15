@@ -8,187 +8,323 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    <link rel="stylesheet" href="/css/styles.css?v=2.0" />
+    <link rel="stylesheet" href="/css/theme-variables.css?v=2.0" />
+    <link rel="stylesheet" href="/css/info-pages.css?v=1.0" />
+    <link rel="stylesheet" href="/css/auth-modal.css?v=2.0" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css?v=2.0" />
+    <link rel="stylesheet" href="/css/skeleton.css" />
 
-    <link rel="stylesheet" href="/css/styles.css" />
-    <link rel="stylesheet" href="/css/preguntas-frecuentes.css" />
-    <link rel="stylesheet" href="/css/auth-modal.css" />
-    <link rel="stylesheet" href="/css/mobile-responsive.css" />
     <script src="/js/api.js"></script>
-
-      <link rel="stylesheet" href="/css/skeleton.css">
     <script src="/js/shared/skeleton.js"></script>
   </head>
 
-  <body class="rz-faq-page">
+  <body>
     <div id="header-container"></div>
 
     <main>
-      <section class="rz-faq-hero">
+      <section class="info-hero">
         <div class="container">
-          <div class="rz-faq-hero-inner">
-            <p class="rz-faq-eyebrow">Centro de Ayuda</p>
-            <h1 class="rz-faq-title">Preguntas frecuentes</h1>
-            <p class="rz-faq-subtitle mb-0">
-              Respuestas claras para operar con confianza en RazoConnect.
+          <div class="info-hero-inner">
+            <p class="info-eyebrow">Preguntas frecuentes</p>
+            <h1 class="info-title">Lo que más nos preguntan</h1>
+            <p class="info-subtitle">
+              Respondido sin rodeos. Escribe una palabra y filtra las preguntas al instante.
             </p>
+
+            <div class="info-search">
+              <div class="input-group info-search-group">
+                <span class="input-group-text" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input
+                  id="faqSearch"
+                  type="search"
+                  class="form-control"
+                  placeholder="Filtra por palabra: crédito, envío, devolución…"
+                  aria-label="Filtrar preguntas frecuentes"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="info-search-hint">El filtro también busca dentro de las respuestas.</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="rz-faq-section">
+      <section class="info-section">
         <div class="container">
           <div class="row g-4">
             <div class="col-12 col-lg-8">
-              <div class="rz-faq-group" id="general">
-                <h2 class="rz-faq-h2">General</h2>
+              <div id="faqEmpty" class="info-callout d-none mb-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>
+                  Sin resultados. Prueba con otra palabra o
+                  <a href="/info/contacto.html">escríbenos directamente</a>.
+                </span>
+              </div>
 
-                <div class="rz-faq-item">
-                  <button class="rz-faq-question" type="button" aria-expanded="false">
+              <div class="info-faq-group" id="general">
+                <h2 class="info-section-title">General</h2>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
                     <span>¿Qué es RazoConnect?</span>
-                    <span class="rz-faq-arrow" aria-hidden="true">
-                      <i class="fa-solid fa-chevron-down"></i>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </span>
                   </button>
-                  <div class="rz-faq-answer" role="region">
-                    <div class="rz-faq-answer-inner">
-                      RazoConnect es una plataforma B2B que conecta proveedores y clientes para
-                      optimizar compras, pedidos y operación con procesos claros y eficientes.
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Una tienda mayorista en línea con sede en Querétaro. Aquí ves el catálogo,
+                      armas tu pedido por piezas, pagas y le das seguimiento hasta que llega
+                      a tu puerta.
                     </div>
                   </div>
                 </div>
 
-                <div class="rz-faq-item">
-                  <button class="rz-faq-question" type="button" aria-expanded="false">
-                    <span>¿Cómo me registro?</span>
-                    <span class="rz-faq-arrow" aria-hidden="true">
-                      <i class="fa-solid fa-chevron-down"></i>
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Necesito una cuenta para comprar?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </span>
                   </button>
-                  <div class="rz-faq-answer" role="region">
-                    <div class="rz-faq-answer-inner">
-                      Ve a <a href="/auth/registro.html">Crear cuenta</a>, completa tus datos y confirma.
-                      Una vez registrado podrás iniciar sesión y acceder al catálogo.
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Sí. Con tu cuenta puedes ver precios, hacer pedidos, revisar tus cuentas
+                      por pagar y dar seguimiento a tus envíos. Crearla toma un par de minutos
+                      desde <a href="/auth/registro.html">aquí</a>.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Los precios son por pieza o por paquete?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Por pieza. Aunque un producto venga en caja o paquete, el precio siempre
+                      se calcula por unidad. Es parte de nuestros
+                      <a href="/info/terminos-condiciones.html#precios">términos</a>.
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="rz-faq-group" id="pedidos">
-                <h2 class="rz-faq-h2">Pedidos</h2>
+              <div class="info-faq-group" id="pedidos">
+                <h2 class="info-section-title">Pedidos</h2>
 
-                <div class="rz-faq-item">
-                  <button class="rz-faq-question" type="button" aria-expanded="false">
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
                     <span>¿Cómo rastreo mi pedido?</span>
-                    <span class="rz-faq-arrow" aria-hidden="true">
-                      <i class="fa-solid fa-chevron-down"></i>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </span>
                   </button>
-                  <div class="rz-faq-answer" role="region">
-                    <div class="rz-faq-answer-inner">
-                      En tu panel podrás ver el estatus del pedido (confirmado, en preparación,
-                      enviado, entregado) y la información disponible de seguimiento.
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      En tu panel ves en qué va: confirmado, en preparación, enviado o entregado.
+                      Cuando sale con paquetería también aparece el ID de rastreo. Más detalles en
+                      <a href="/info/informacion-envios.html">Información de envíos</a>.
                     </div>
                   </div>
                 </div>
 
-                <div class="rz-faq-item">
-                  <button class="rz-faq-question" type="button" aria-expanded="false">
-                    <span>¿Puedo modificar una orden confirmada?</span>
-                    <span class="rz-faq-arrow" aria-hidden="true">
-                      <i class="fa-solid fa-chevron-down"></i>
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Puedo modificar o cancelar un pedido confirmado?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </span>
                   </button>
-                  <div class="rz-faq-answer" role="region">
-                    <div class="rz-faq-answer-inner">
-                      Depende del avance del pedido. Si aún no entra a preparación, suele ser posible.
-                      Si ya está en proceso, te recomendamos contactar soporte para validar opciones.
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Si todavía no entra a preparación, casi siempre sí. Si ya va en proceso,
+                      <a href="/info/contacto.html">escríbenos</a> lo antes posible y vemos qué
+                      se puede hacer.
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="rz-faq-group" id="pagos">
-                <h2 class="rz-faq-h2">Pagos</h2>
+              <div class="info-faq-group" id="pagos">
+                <h2 class="info-section-title">Pagos y crédito</h2>
 
-                <div class="rz-faq-item">
-                  <button class="rz-faq-question" type="button" aria-expanded="false">
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
                     <span>¿Qué métodos de pago aceptan?</span>
-                    <span class="rz-faq-arrow" aria-hidden="true">
-                      <i class="fa-solid fa-chevron-down"></i>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </span>
                   </button>
-                  <div class="rz-faq-answer" role="region">
-                    <div class="rz-faq-answer-inner">
-                      Puedes pagar según las opciones disponibles en tu cuenta (transferencia,
-                      depósito u otros métodos habilitados). Si necesitas un método específico,
-                      contáctanos.
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Transferencia, depósito y los métodos que veas habilitados en tu cuenta
+                      al pagar. Si necesitas uno en particular, pregúntanos.
                     </div>
                   </div>
                 </div>
 
-                <div class="rz-faq-item">
-                  <button class="rz-faq-question" type="button" aria-expanded="false">
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
                     <span>¿Cómo funcionan las Cuentas por Pagar?</span>
-                    <span class="rz-faq-arrow" aria-hidden="true">
-                      <i class="fa-solid fa-chevron-down"></i>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </span>
                   </button>
-                  <div class="rz-faq-answer" role="region">
-                    <div class="rz-faq-answer-inner">
-                      Las Cuentas por Pagar registran montos pendientes y pagos parciales. Puedes
-                      ver el saldo restante, fechas de vencimiento y adjuntar comprobantes al pagar.
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Ahí ves lo que debes, los pagos parciales que has hecho y las fechas de
+                      vencimiento. Al pagar puedes subir tu comprobante para que lo validemos.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Cómo solicito una línea de crédito?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Con tu sesión iniciada, entra a la opción de crédito en el menú y envía
+                      la solicitud. El equipo la revisa y te avisa el resultado.
                     </div>
                   </div>
                 </div>
               </div>
 
-              <section class="rz-faq-support">
-                <div class="rz-faq-support-inner">
+              <div class="info-faq-group" id="envios">
+                <h2 class="info-section-title">Envíos</h2>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿A qué zonas hacen envíos?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      A todo México. El costo y el tiempo estimado dependen de tu zona y se ven
+                      antes de pagar. Detalles en
+                      <a href="/info/informacion-envios.html">Información de envíos</a>.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Cuánto tarda en llegar mi pedido?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Depende de tu zona. Como referencia: procesamos tu pedido en ~24 h, el
+                      tránsito suele tomar 2-3 días y la entrega local 1 día más. En temporadas
+                      altas puede alargarse un poco.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Cuánto cuesta el envío?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Se calcula en el checkout según tu zona, el volumen y la paquetería. En
+                      campañas especiales puede haber envío gratis a partir de un monto mínimo.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-faq-group" id="devoluciones">
+                <h2 class="info-section-title">Devoluciones</h2>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿Qué hago si mi pedido llegó mal?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Tienes 15 días naturales desde que lo recibes. Escríbenos por
+                      <a href="/info/contacto.html">contacto</a> con tu número de pedido y fotos
+                      del producto y el empaque. El paso a paso está en
+                      <a href="/info/devoluciones-garantias.html">Devoluciones y garantías</a>.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="info-faq-item">
+                  <button class="info-faq-question" type="button" aria-expanded="false">
+                    <span>¿En cuánto tiempo me devuelven el dinero?</span>
+                    <span class="info-faq-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                  </button>
+                  <div class="info-faq-answer" role="region">
+                    <div class="info-faq-answer-inner">
+                      Una vez aprobada la devolución: 5 a 10 días hábiles si pagaste con tarjeta
+                      (depende del banco) y 2 a 5 si fue transferencia.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-cta mt-4">
+                <div class="info-cta-inner">
                   <div>
-                    <h3 class="rz-faq-support-title">¿Sigues con dudas?</h3>
-                    <p class="rz-faq-support-text mb-0">
-                      Si no encontraste tu respuesta, nuestro equipo puede ayudarte.
+                    <div class="info-cta-title">¿No era esto lo que buscabas?</div>
+                    <p class="info-cta-text">
+                      Escríbenos y te sacamos de la duda.
                     </p>
                   </div>
-                  <div class="d-flex">
-                    <a class="btn rz-faq-support-btn" href="/info/contacto.html">Ir a Contacto</a>
-                  </div>
+                  <a class="btn btn-primary" href="/info/contacto.html">Ir a Contacto</a>
                 </div>
-              </section>
+              </div>
             </div>
 
             <div class="col-12 col-lg-4">
-              <aside class="rz-faq-aside">
-                <div class="rz-faq-aside-card">
-                  <h3 class="rz-faq-aside-title">Atajos</h3>
-                  <div class="rz-faq-aside-links">
+              <aside class="info-aside">
+                <div class="info-aside-card">
+                  <h3 class="info-aside-title">Temas</h3>
+                  <div class="info-aside-links">
                     <a href="#general">General</a>
                     <a href="#pedidos">Pedidos</a>
-                    <a href="#pagos">Pagos</a>
+                    <a href="#pagos">Pagos y crédito</a>
+                    <a href="#envios">Envíos</a>
+                    <a href="#devoluciones">Devoluciones</a>
                   </div>
                 </div>
 
-                <div class="rz-faq-aside-card">
-                  <h3 class="rz-faq-aside-title">¿Buscas más guías?</h3>
-                  <p class="rz-faq-aside-text">
-                    Visita el <a href="/info/centro-ayuda.html">Centro de Ayuda</a> para explorar categorías
-                    y artículos destacados.
+                <div class="info-aside-card">
+                  <h3 class="info-aside-title">¿Buscas algo más específico?</h3>
+                  <p class="info-aside-text">
+                    En el <a href="/info/centro-ayuda.html">Centro de Ayuda</a> hay guías
+                    ordenadas por tema, paso a paso.
                   </p>
                 </div>
               </aside>
@@ -201,37 +337,42 @@
     <div id="footer-container"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Utilidades compartidas -->
+    <script src="/js/auth-manager.js"></script>
     <script src="/js/shared/network-status.js"></script>
     <script src="/js/shared/api-client.js"></script>
     <script src="/js/shared/ui-helpers.js"></script>
-    
-    <script src="/js/components/header-loader.js"></script>
-    <script src="/js/api.js"></script>
     <script src="/js/components/auth-modal-loader.js"></script>
-    <script src="/js/components/header-dynamic-loader.js"></script>
     <script src="/js/components/header-loader.js"></script>
     <script src="/js/components/footer-loader.js"></script>
+    <script src="/js/theme-manager.js"></script>
 
     <script>
       (function () {
         "use strict";
 
-        const items = Array.from(document.querySelectorAll(".rz-faq-item"));
+        const items = Array.from(document.querySelectorAll(".info-faq-item"));
+        const groups = Array.from(document.querySelectorAll(".info-faq-group"));
+        const search = document.getElementById("faqSearch");
+        const empty = document.getElementById("faqEmpty");
+
+        const normalize = (s) =>
+          (s || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
 
         const closeItem = (item) => {
           item.classList.remove("open");
-          const btn = item.querySelector(".rz-faq-question");
-          const answer = item.querySelector(".rz-faq-answer");
+          const btn = item.querySelector(".info-faq-question");
+          const answer = item.querySelector(".info-faq-answer");
           if (btn) btn.setAttribute("aria-expanded", "false");
           if (answer) answer.style.maxHeight = "0px";
         };
 
         const openItem = (item) => {
           item.classList.add("open");
-          const btn = item.querySelector(".rz-faq-question");
-          const answer = item.querySelector(".rz-faq-answer");
+          const btn = item.querySelector(".info-faq-question");
+          const answer = item.querySelector(".info-faq-answer");
           if (btn) btn.setAttribute("aria-expanded", "true");
           if (answer) {
             answer.style.maxHeight = answer.scrollHeight + "px";
@@ -239,8 +380,8 @@
         };
 
         for (const item of items) {
-          const btn = item.querySelector(".rz-faq-question");
-          const answer = item.querySelector(".rz-faq-answer");
+          const btn = item.querySelector(".info-faq-question");
+          const answer = item.querySelector(".info-faq-answer");
 
           if (answer) answer.style.maxHeight = "0px";
 
@@ -256,10 +397,38 @@
           }
         }
 
+        if (search) {
+          search.addEventListener("input", () => {
+            const q = normalize(search.value.trim());
+            let anyVisible = false;
+
+            for (const item of items) {
+              const match = !q || normalize(item.textContent).includes(q);
+              item.style.display = match ? "" : "none";
+              if (match) {
+                anyVisible = true;
+                if (q) openItem(item);
+                else closeItem(item);
+              } else {
+                closeItem(item);
+              }
+            }
+
+            for (const group of groups) {
+              const hasVisible = Array.from(
+                group.querySelectorAll(".info-faq-item")
+              ).some((i) => i.style.display !== "none");
+              group.style.display = hasVisible ? "" : "none";
+            }
+
+            if (empty) empty.classList.toggle("d-none", anyVisible);
+          });
+        }
+
         window.addEventListener("resize", () => {
           for (const item of items) {
             if (!item.classList.contains("open")) continue;
-            const answer = item.querySelector(".rz-faq-answer");
+            const answer = item.querySelector(".info-faq-answer");
             if (answer) answer.style.maxHeight = answer.scrollHeight + "px";
           }
         });

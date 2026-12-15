@@ -8,244 +8,231 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    <link rel="stylesheet" href="/css/styles.css?v=2.0" />
+    <link rel="stylesheet" href="/css/theme-variables.css?v=2.0" />
+    <link rel="stylesheet" href="/css/info-pages.css?v=1.0" />
+    <link rel="stylesheet" href="/css/auth-modal.css?v=2.0" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css?v=2.0" />
+    <link rel="stylesheet" href="/css/skeleton.css" />
 
-    <link rel="stylesheet" href="/css/styles.css" />
-    <link rel="stylesheet" href="/css/informacion-envios.css" />
-    <link rel="stylesheet" href="/css/auth-modal.css" />
-    <link rel="stylesheet" href="/css/mobile-responsive.css" />
     <script src="/js/api.js"></script>
-
-      <link rel="stylesheet" href="/css/skeleton.css">
     <script src="/js/shared/skeleton.js"></script>
   </head>
 
-  <body class="rz-ship-page">
+  <body>
     <div id="header-container"></div>
 
     <main>
-      <section class="rz-ship-hero">
+      <section class="info-hero">
         <div class="container">
-          <div class="rz-ship-hero-inner">
-            <p class="rz-ship-eyebrow">Logística</p>
-            <h1 class="rz-ship-title">Información de envíos</h1>
-            <p class="rz-ship-subtitle mb-0">
-              Conoce tiempos estimados, cobertura nacional y cómo rastrear tus pedidos.
+          <div class="info-hero-inner">
+            <p class="info-eyebrow">Envíos</p>
+            <h1 class="info-title">Información de envíos</h1>
+            <p class="info-subtitle">
+              Cuánto tarda, a dónde llegamos y cómo rastrear tu pedido.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="rz-ship-section">
+      <section class="info-section">
         <div class="container">
-          <div class="d-flex justify-content-between align-items-end gap-2 mb-3">
-            <div>
-              <h2 class="rz-ship-h2 mb-1">Tiempos de entrega</h2>
-              <p class="rz-ship-muted mb-0">
-                El proceso se compone de etapas claras. Los tiempos pueden variar según la zona.
-              </p>
-            </div>
-          </div>
+          <h2 class="info-section-title mb-1">Tiempos de entrega</h2>
+          <p class="info-section-subtitle mb-4">
+            Tu pedido pasa por estas etapas. Los tiempos son aproximados y dependen de tu zona.
+          </p>
 
           <div class="row g-3">
             <div class="col-12 col-md-6 col-lg-3">
-              <div class="rz-step-card">
-                <div class="rz-step-icon" aria-hidden="true">
-                  <i class="fa-regular fa-clock"></i>
+              <div class="info-card">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
-                <div class="rz-step-title">Procesamiento</div>
-                <div class="rz-step-time"><span class="rz-accent">24h</span></div>
-                <div class="rz-step-text">
-                  Validación, preparación y confirmación del pedido.
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-3">
-              <div class="rz-step-card">
-                <div class="rz-step-icon" aria-hidden="true">
-                  <i class="fa-solid fa-box"></i>
-                </div>
-                <div class="rz-step-title">Empaque</div>
-                <div class="rz-step-time"><span class="rz-accent">24-48h</span></div>
-                <div class="rz-step-text">
-                  Empacado, etiquetado y salida a paquetería.
+                <div class="info-card-title">Procesamiento</div>
+                <div class="info-step-time">24h</div>
+                <div class="info-card-text">
+                  Confirmamos tu pago y preparamos tu pedido.
                 </div>
               </div>
             </div>
 
             <div class="col-12 col-md-6 col-lg-3">
-              <div class="rz-step-card">
-                <div class="rz-step-icon" aria-hidden="true">
-                  <i class="fa-solid fa-truck-fast"></i>
+              <div class="info-card">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
                 </div>
-                <div class="rz-step-title">Tránsito</div>
-                <div class="rz-step-time"><span class="rz-accent">2-3 días</span></div>
-                <div class="rz-step-text">
-                  Traslado desde el origen hasta el centro de distribución local.
+                <div class="info-card-title">Empaque</div>
+                <div class="info-step-time">24-48h</div>
+                <div class="info-card-text">
+                  Lo empacamos, lo etiquetamos y sale a paquetería.
                 </div>
               </div>
             </div>
 
             <div class="col-12 col-md-6 col-lg-3">
-              <div class="rz-step-card">
-                <div class="rz-step-icon" aria-hidden="true">
-                  <i class="fa-solid fa-location-dot"></i>
+              <div class="info-card">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
-                <div class="rz-step-title">Entrega final</div>
-                <div class="rz-step-time"><span class="rz-accent">1 día</span></div>
-                <div class="rz-step-text">
-                  Reparto en la dirección registrada y confirmación de entrega.
+                <div class="info-card-title">Tránsito</div>
+                <div class="info-step-time">2-3 días</div>
+                <div class="info-card-text">
+                  Viaja del almacén al centro de distribución de tu zona.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="info-card">
+                <div class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 8.799a1 1 0 0 0-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="info-card-title">Entrega final</div>
+                <div class="info-step-time">1 día</div>
+                <div class="info-card-text">
+                  La paquetería lo lleva a tu dirección y se confirma la entrega.
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="rz-ship-note mt-3">
-            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <div class="info-callout mt-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
             <span>
-              Los tiempos son estimados y pueden variar por temporada, disponibilidad y cobertura.
+              En temporadas altas (como diciembre) los tiempos pueden alargarse un poco.
             </span>
           </div>
         </div>
       </section>
 
-      <section class="rz-ship-section rz-ship-soft">
+      <section class="info-section info-section--soft">
         <div class="container">
           <div class="row g-3 g-lg-4">
             <div class="col-12 col-lg-6">
-              <div class="rz-panel">
-                <div class="rz-panel-head">
-                  <div class="rz-panel-icon" aria-hidden="true"><i class="fa-solid fa-map"></i></div>
+              <div class="info-panel">
+                <div class="info-panel-head">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+                  </div>
                   <div>
-                    <h2 class="rz-ship-h2 mb-1">Zonas de cobertura</h2>
-                    <p class="rz-ship-muted mb-0">
-                      Realizamos envíos a <strong>todo México</strong>.
+                    <h2 class="info-section-title mb-1">Zonas de cobertura</h2>
+                    <p class="info-muted mb-0">
+                      Enviamos a <strong>todo México</strong>.
                     </p>
                   </div>
                 </div>
 
-                <div class="rz-panel-body">
-                  <p class="rz-ship-text">
-                    Nuestra cobertura contempla todas las entidades federativas. Al momento de
-                    realizar tu compra, selecciona tu estado y dirección para calcular opciones
-                    disponibles.
-                  </p>
+                <p class="info-text">
+                  Al comprar, elige tu estado y dirección: ahí mismo ves las opciones
+                  disponibles para tu zona.
+                </p>
 
-                  <div class="rz-map" aria-label="Mapa simbólico de cobertura nacional">
-                    <div class="rz-map-badge">Cobertura Nacional</div>
-                    <div class="rz-map-grid">
-                      <div class="rz-chip">Norte</div>
-                      <div class="rz-chip">Centro</div>
-                      <div class="rz-chip">Bajío</div>
-                      <div class="rz-chip">Occidente</div>
-                      <div class="rz-chip">Golfo</div>
-                      <div class="rz-chip">Sureste</div>
-                    </div>
+                <div class="info-map" aria-label="Mapa simbólico de cobertura nacional">
+                  <div class="info-map-badge">Cobertura Nacional</div>
+                  <div class="info-map-grid">
+                    <span class="info-chip">Norte</span>
+                    <span class="info-chip">Centro</span>
+                    <span class="info-chip">Bajío</span>
+                    <span class="info-chip">Occidente</span>
+                    <span class="info-chip">Golfo</span>
+                    <span class="info-chip">Sureste</span>
                   </div>
+                </div>
 
-                  <div class="rz-ship-mini">
-                    <span class="rz-dot"></span>
-                    <span>
-                      Si tu zona requiere condiciones especiales, te lo indicaremos durante el checkout.
-                    </span>
-                  </div>
+                <div class="info-mini">
+                  <span class="info-dot"></span>
+                  <span>
+                    Si tu zona tiene condiciones especiales, te lo decimos antes de pagar.
+                  </span>
                 </div>
               </div>
             </div>
 
             <div class="col-12 col-lg-6">
-              <div class="rz-panel">
-                <div class="rz-panel-head">
-                  <div class="rz-panel-icon" aria-hidden="true"><i class="fa-solid fa-tag"></i></div>
+              <div class="info-panel">
+                <div class="info-panel-head">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                  </div>
                   <div>
-                    <h2 class="rz-ship-h2 mb-1">Costos de envío</h2>
-                    <p class="rz-ship-muted mb-0">Política simple y transparente.</p>
+                    <h2 class="info-section-title mb-1">Costos de envío</h2>
+                    <p class="info-muted mb-0">Sin sorpresas: el costo se ve antes de pagar.</p>
                   </div>
                 </div>
 
-                <div class="rz-panel-body">
-                  <ul class="rz-list">
-                    <li>
-                      <span class="rz-accent">Tarifa</span> calculada según zona, volumen y paquetería.
-                    </li>
-                    <li>
-                      En campañas especiales podemos ofrecer
-                      <span class="rz-accent">envío gratis</span> a partir de un monto mínimo.
-                    </li>
-                    <li>
-                      El costo final se confirma antes de pagar.
-                    </li>
-                  </ul>
+                <ul class="info-list">
+                  <li>
+                    La <span class="info-accent">tarifa</span> depende de tu zona, el volumen
+                    y la paquetería.
+                  </li>
+                  <li>
+                    A veces hay <span class="info-accent">envío gratis</span> a partir de un
+                    monto mínimo: te avisamos cuando aplica.
+                  </li>
+                  <li>
+                    El costo final aparece en el checkout, antes de confirmar.
+                  </li>
+                </ul>
 
-                  <div class="rz-ship-mini">
-                    <span class="rz-dot"></span>
-                    <span>
-                      Para cotizaciones mayoristas o envíos voluminosos, usa el canal de
-                      <a href="/info/contacto.html">Contacto</a>.
-                    </span>
-                  </div>
+                <div class="info-mini">
+                  <span class="info-dot"></span>
+                  <span>
+                    ¿Pedido grande o por volumen? Pide cotización por
+                    <a href="/info/contacto.html">Contacto</a>.
+                  </span>
                 </div>
               </div>
             </div>
 
             <div class="col-12">
-              <div class="rz-panel">
-                <div class="rz-panel-head">
-                  <div class="rz-panel-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+              <div class="info-panel">
+                <div class="info-panel-head">
+                  <div class="info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 8.79a1 1 0 0 0-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><path d="m9 10 2 2 4-4"/></svg>
+                  </div>
                   <div>
-                    <h2 class="rz-ship-h2 mb-1">Rastreo de pedidos</h2>
-                    <p class="rz-ship-muted mb-0">
-                      Sigue el avance usando el ID de seguimiento en tu panel.
+                    <h2 class="info-section-title mb-1">Rastreo de pedidos</h2>
+                    <p class="info-muted mb-0">
+                      Cuando tu pedido sale, se genera un ID de seguimiento.
                     </p>
                   </div>
                 </div>
 
-                <div class="rz-panel-body">
-                  <div class="row g-3">
-                    <div class="col-12 col-lg-7">
-                      <ol class="rz-steps">
-                        <li>
-                          Entra a tu panel de cliente y abre el pedido.
-                        </li>
-                        <li>
-                          Copia el <strong>ID de seguimiento</strong> (si ya fue asignado por la paquetería).
-                        </li>
-                        <li>
-                          Da clic en el enlace de rastreo o pégalo en el portal de la paquetería.
-                        </li>
-                      </ol>
-                    </div>
-                    <div class="col-12 col-lg-5">
-                      <div class="rz-track-sample">
-                        <div class="rz-track-label">Ejemplo</div>
-                        <div class="rz-track-code">TRK-9F2A-48Q1</div>
-                        <div class="rz-track-hint">El ID se habilita cuando el pedido sale a tránsito.</div>
-                      </div>
+                <div class="row g-3 align-items-stretch">
+                  <div class="col-12 col-lg-7">
+                    <ol class="info-steps">
+                      <li>Entra a tu panel y abre el pedido.</li>
+                      <li>
+                        Copia el <strong>ID de seguimiento</strong> (aparece cuando la
+                        paquetería ya lo tiene).
+                      </li>
+                      <li>
+                        Pégalo en el portal de la paquetería o da clic en el enlace de rastreo.
+                      </li>
+                    </ol>
+                  </div>
+                  <div class="col-12 col-lg-5">
+                    <div class="info-track">
+                      <div class="info-track-label">Ejemplo</div>
+                      <div class="info-track-code">TRK-9F2A-48Q1</div>
+                      <div class="info-track-hint">El ID aparece cuando tu pedido ya va en camino.</div>
                     </div>
                   </div>
+                </div>
 
-                  <div class="rz-cta">
+                <div class="info-cta mt-4">
+                  <div class="info-cta-inner">
                     <div>
-                      <div class="rz-cta-title">¿Necesitas ayuda con tu envío?</div>
-                      <div class="rz-cta-text">Podemos revisar tu caso y darte seguimiento.</div>
+                      <div class="info-cta-title">¿Tu paquete no llega?</div>
+                      <div class="info-cta-text">Revisamos tu caso contigo.</div>
                     </div>
-                    <a class="btn rz-btn" href="/info/contacto.html">Ir a Contacto</a>
+                    <a class="btn btn-primary" href="/info/contacto.html">Ir a Contacto</a>
                   </div>
                 </div>
               </div>
@@ -258,17 +245,13 @@
     <div id="footer-container"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Utilidades compartidas -->
+    <script src="/js/auth-manager.js"></script>
     <script src="/js/shared/network-status.js"></script>
     <script src="/js/shared/api-client.js"></script>
     <script src="/js/shared/ui-helpers.js"></script>
-    
-    <script src="/js/components/header-loader.js"></script>
-    <script src="/js/api.js"></script>
     <script src="/js/components/auth-modal-loader.js"></script>
-    <script src="/js/components/header-dynamic-loader.js"></script>
     <script src="/js/components/header-loader.js"></script>
     <script src="/js/components/footer-loader.js"></script>
+    <script src="/js/theme-manager.js"></script>
   </body>
 </html>

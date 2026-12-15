@@ -8,120 +8,104 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    <link rel="stylesheet" href="/css/styles.css" />
-    <link rel="stylesheet" href="/css/contacto.css" />
-    <link rel="stylesheet" href="/css/auth-modal.css" />
+    <link rel="stylesheet" href="/css/styles.css?v=2.0" />
+    <link rel="stylesheet" href="/css/theme-variables.css?v=2.0" />
+    <link rel="stylesheet" href="/css/info-pages.css?v=1.0" />
+    <link rel="stylesheet" href="/css/auth-modal.css?v=2.0" />
+    <link rel="stylesheet" href="/css/mobile-responsive.css?v=2.0" />
+    <link rel="stylesheet" href="/css/skeleton.css" />
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-      <link rel="stylesheet" href="/css/mobile-responsive.css" />
     <script src="/js/api.js"></script>
-
-      <link rel="stylesheet" href="/css/skeleton.css">
     <script src="/js/shared/skeleton.js"></script>
   </head>
 
-  <body class="rz-page">
+  <body>
     <div id="header-container"></div>
 
     <main>
-      <section class="rz-contact-hero">
+      <section class="info-hero">
         <div class="container">
-          <div class="rz-contact-hero-inner">
-            <div>
-              <p class="rz-eyebrow">Contacto</p>
-              <h1 class="rz-title">Hablemos</h1>
-              <p class="rz-subtitle mb-0">
-                ¿Necesitas soporte, cotización o información para proveedores? Escríbenos y
-                te respondemos lo antes posible.
-              </p>
-            </div>
+          <div class="info-hero-inner">
+            <p class="info-eyebrow">Contacto</p>
+            <h1 class="info-title">Hablemos</h1>
+            <p class="info-subtitle">
+              ¿Dudas con un pedido, una cotización o quieres vendernos mercancía?
+              Escríbenos. Contestamos en horario de oficina, de lunes a viernes.
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="rz-contact-section">
+      <section class="info-section">
         <div class="container">
           <div class="row g-3 g-lg-4">
             <div class="col-12 col-lg-5">
-              <div class="rz-card h-100">
-                <h2 class="rz-card-title">Información de contacto</h2>
-                <p class="rz-card-text">
-                  Nuestro equipo está listo para ayudarte. También puedes encontrarnos en
-                  redes sociales.
+              <div class="info-panel">
+                <h2 class="info-section-title">Dónde encontrarnos</h2>
+                <p class="info-muted">
+                  Por correo, por teléfono o en redes. Como más te acomode.
                 </p>
 
-                <div class="rz-contact-list">
-                  <a class="rz-contact-item" href="mailto:ventas@razoconnect.com">
-                    <span class="rz-icon" aria-hidden="true">
-                      <i class="fa-solid fa-envelope"></i>
+                <div class="mt-3">
+                  <a class="info-contact-item" href="mailto:ventas@razoconnect.com">
+                    <span class="info-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                     </span>
                     <span>
-                      <span class="rz-contact-label">Email</span>
-                      <span class="rz-contact-value">ventas@razoconnect.com</span>
+                      <span class="info-contact-label">Email</span>
+                      <span class="info-contact-value">ventas@razoconnect.com</span>
                     </span>
                   </a>
 
-                  <a class="rz-contact-item" href="tel:+524421234567">
-                    <span class="rz-icon" aria-hidden="true">
-                      <i class="fa-solid fa-phone"></i>
+                  <a class="info-contact-item" href="tel:+524421234567">
+                    <span class="info-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     </span>
                     <span>
-                      <span class="rz-contact-label">Teléfono</span>
-                      <span class="rz-contact-value">+52 442 123 4567</span>
+                      <span class="info-contact-label">Teléfono</span>
+                      <span class="info-contact-value">+52 442 123 4567</span>
                     </span>
                   </a>
 
-                  <div class="rz-contact-item" role="group" aria-label="Dirección">
-                    <span class="rz-icon" aria-hidden="true">
-                      <i class="fa-solid fa-location-dot"></i>
+                  <div class="info-contact-item" role="group" aria-label="Dirección">
+                    <span class="info-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 8.799a1 1 0 0 0-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                     </span>
                     <span>
-                      <span class="rz-contact-label">Dirección</span>
-                      <span class="rz-contact-value"
-                        >Querétaro, Qro. (México)</span
-                      >
-                      <span class="rz-contact-hint">Atención: Lun a Vie 9:00 - 18:00</span>
+                      <span class="info-contact-label">Dirección</span>
+                      <span class="info-contact-value">Querétaro, Qro. (México)</span>
+                      <span class="info-contact-hint">Atención: Lun a Vie 9:00 - 18:00</span>
                     </span>
                   </div>
                 </div>
 
-                <div class="rz-divider"></div>
+                <div class="info-divider"></div>
 
-                <h3 class="rz-mini-title">Redes sociales</h3>
-                <div class="rz-social-grid">
+                <h3 class="info-mini-title">Redes sociales</h3>
+                <div class="info-social-grid">
                   <a
-                    class="rz-social"
+                    class="info-social"
                     href="https://www.instagram.com/razo.regalandosonrisas/"
                     target="_blank"
                     rel="noopener"
                   >
-                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                     Instagram
                   </a>
                   <a
-                    class="rz-social"
+                    class="info-social"
                     href="https://www.facebook.com/RazoCentroMayorista"
                     target="_blank"
                     rel="noopener"
                   >
-                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                     Facebook
                   </a>
                 </div>
@@ -129,25 +113,21 @@
             </div>
 
             <div class="col-12 col-lg-7">
-              <div class="rz-card">
-                <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3">
-                  <div>
-                    <h2 class="rz-card-title mb-1">Envíanos un mensaje</h2>
-                    <p class="rz-card-text mb-0">
-                      Completa el formulario y un asesor te contactará.
-                    </p>
-                  </div>
-                </div>
+              <div class="info-panel">
+                <h2 class="info-section-title mb-1">Envíanos un mensaje</h2>
+                <p class="info-muted mb-4">
+                  Llena el formulario y te contestamos por correo.
+                </p>
 
                 <form id="contactForm" novalidate>
                   <div class="row g-3">
                     <div class="col-12 col-md-6">
-                      <label class="form-label rz-label" for="nombre">Nombre completo</label>
+                      <label class="form-label info-label" for="nombre">Nombre completo</label>
                       <input
                         id="nombre"
                         name="nombre"
                         type="text"
-                        class="form-control rz-input"
+                        class="form-control info-input"
                         placeholder="Tu nombre"
                         required
                         minlength="3"
@@ -156,12 +136,12 @@
                     </div>
 
                     <div class="col-12 col-md-6">
-                      <label class="form-label rz-label" for="correo">Correo electrónico</label>
+                      <label class="form-label info-label" for="correo">Correo electrónico</label>
                       <input
                         id="correo"
                         name="correo"
                         type="email"
-                        class="form-control rz-input"
+                        class="form-control info-input"
                         placeholder="nombre@correo.com"
                         required
                       />
@@ -169,8 +149,8 @@
                     </div>
 
                     <div class="col-12 col-md-6">
-                      <label class="form-label rz-label" for="asunto">Asunto</label>
-                      <select id="asunto" name="asunto" class="form-select rz-input" required>
+                      <label class="form-label info-label" for="asunto">Asunto</label>
+                      <select id="asunto" name="asunto" class="form-select info-input" required>
                         <option value="" selected disabled>Selecciona una opción…</option>
                         <option value="Soporte">Soporte</option>
                         <option value="Ventas">Ventas</option>
@@ -181,13 +161,13 @@
                     </div>
 
                     <div class="col-12">
-                      <label class="form-label rz-label" for="mensaje">Mensaje</label>
+                      <label class="form-label info-label" for="mensaje">Mensaje</label>
                       <textarea
                         id="mensaje"
                         name="mensaje"
-                        class="form-control rz-input"
+                        class="form-control info-input"
                         rows="5"
-                        placeholder="Cuéntanos cómo podemos ayudarte…"
+                        placeholder="Cuéntanos qué necesitas…"
                         required
                         minlength="10"
                       ></textarea>
@@ -195,14 +175,12 @@
                     </div>
 
                     <div class="col-12">
-                      <button id="btnEnviar" type="submit" class="btn rz-btn-submit w-100">
-                        <span class="rz-btn-icon" aria-hidden="true">
-                          <i class="fa-solid fa-paper-plane"></i>
-                        </span>
+                      <button id="btnEnviar" type="submit" class="btn btn-primary info-btn-submit w-100">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                         Enviar Mensaje
                       </button>
-                      <p class="rz-form-note mb-0 mt-2">
-                        Al enviar aceptas que te contactemos para dar seguimiento.
+                      <p class="info-form-note mb-0 mt-2">
+                        Usamos tus datos solo para responderte. Nada más.
                       </p>
                     </div>
                   </div>
@@ -217,18 +195,14 @@
     <div id="footer-container"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Utilidades compartidas -->
+    <script src="/js/auth-manager.js"></script>
     <script src="/js/shared/network-status.js"></script>
     <script src="/js/shared/api-client.js"></script>
     <script src="/js/shared/ui-helpers.js"></script>
-    
-    <script src="/js/components/header-loader.js"></script>
-    <script src="/js/api.js"></script>
     <script src="/js/components/auth-modal-loader.js"></script>
-    <script src="/js/components/header-dynamic-loader.js"></script>
     <script src="/js/components/header-loader.js"></script>
     <script src="/js/components/footer-loader.js"></script>
+    <script src="/js/theme-manager.js"></script>
 
     <script>
       (function () {
@@ -271,8 +245,8 @@
               await Swal.fire({
                 icon: "success",
                 title: "Mensaje enviado",
-                text: "Gracias. Te contactaremos pronto.",
-                confirmButtonColor: "#F97316",
+                text: "Ya lo recibimos. Te contestamos pronto.",
+                confirmButtonColor: "#ff7733",
               });
             }
 
@@ -286,8 +260,8 @@
               await Swal.fire({
                 icon: "error",
                 title: "No se pudo enviar",
-                text: "Intenta de nuevo en unos minutos.",
-                confirmButtonColor: "#F97316",
+                text: "Algo falló. Inténtalo de nuevo en unos minutos.",
+                confirmButtonColor: "#ff7733",
               });
             }
           } finally {
