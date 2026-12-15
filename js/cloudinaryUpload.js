@@ -5,48 +5,20 @@
 
 const CloudinaryUpload = {
   /**
-   * Obtiene firma del backend
+   * Obtiene firma del backend (GET, autenticado por cookie httpOnly)
    */
-  async obtenerFirma(folder = "razoconnect_productos") {
-    // Usar el mismo nombre de token que auth-guard-admin.js
-    const adminToken = localStorage.getItem("razoconnect_admin_token");
-    
-    if (!adminToken) {
-      
-      // Mostrar alerta con SweetAlert si está disponible
-      if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
-        await Swal.fire({
-          icon: "warning",
-          title: "Sesión Expirada",
-          text: "Tu sesión ha expirado. Por favor, inicia sesión nuevamente.",
-          confirmButtonText: "Ir al Login",
-          confirmButtonColor: "#F97316",
-          allowOutsideClick: false,
-        });
-        window.location.replace("/auth/login.html");
-      } else {
-        alert("Sesión expirada. Redirigiendo al login...");
-        window.location.replace("/auth/login.html");
-      }
-      
-      throw new Error("No hay token de administrador");
-    }
-
+  async obtenerFirma() {
     const response = await fetch(`${window.location.origin}/api/admin/cloudinary/signature`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({ folder }),
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
     });
 
     if (!response.ok) {
       if (response.status === 401) {
-        // Token inválido o expirado
         localStorage.removeItem("razoconnect_admin_token");
         localStorage.removeItem("razoconnect_admin");
-        
+
         if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
           await Swal.fire({
             icon: "warning",
@@ -62,7 +34,9 @@ const CloudinaryUpload = {
       throw new Error(`Error obteniendo firma de Cloudinary: ${response.status}`);
     }
 
-    return await response.json();
+    const json = await response.json();
+    // El endpoint responde {success, data:{...}} — desenvolver si viene envuelto
+    return (json && json.data) ? json.data : json;
   },
 
   /**

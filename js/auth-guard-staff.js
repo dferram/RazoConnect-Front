@@ -8,33 +8,6 @@
 (function () {
   "use strict";
 
-  // Función de validación de token
-  function checkStaffToken() {
-    const token = localStorage.getItem("razoconnect_admin_token");
-
-    if (!token) {
-      console.warn("No staff token found. Redirecting to login...");
-      window.location.replace("/auth/login.html");
-      return false;
-    }
-    return true;
-  }
-
-  // Evento pageshow: se dispara siempre, incluso cuando se carga desde caché (BFCache)
-  // Esto previene el acceso mediante el botón "Atrás" del navegador
-  window.addEventListener("pageshow", function (event) {
-    if (!checkStaffToken()) {
-      return;
-    }
-  });
-
-  // Validación inicial
-  if (!checkStaffToken()) {
-    return;
-  }
-
-  const token = localStorage.getItem("razoconnect_admin_token");
-
   async function safeJson(res) {
     try {
       return await res.json();
@@ -43,44 +16,26 @@
     }
   }
 
+  // La sesión vive en cookie httpOnly — credentials:'include' la envía.
   async function verifyAdmin() {
     const res = await fetch("/api/admin/verify", {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
     });
-
     const data = await safeJson(res);
-    
-    // Detectar error de tenant mismatch
-    if (res.status === 401 && data?.code === 'TENANT_MISMATCH') {
-      return { ok: false, data, tenantMismatch: true };
-    }
-    
     return { ok: res.ok && data?.success, data };
   }
 
   async function verifyAgente() {
     const res = await fetch("/api/clientes/verify", {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
     });
-
     const data = await safeJson(res);
-    
-    // Detectar error de tenant mismatch
-    if (res.status === 401 && data?.code === 'TENANT_MISMATCH') {
-      return { ok: false, data, tenantMismatch: true };
-    }
-
     const rol = data?.data?.rol;
     const ok = res.ok && data?.success && String(rol || "").toLowerCase() === "agente";
-
     return { ok, data };
   }
 
@@ -107,17 +62,15 @@
       // 1) Intentar como admin/superadmin
       const admin = await verifyAdmin();
       if (admin.ok) {
-        if (admin.data?.data?.admin) {
-          localStorage.setItem("razoconnect_admin", JSON.stringify(admin.data.data.admin));
+        const usuario = admin.data?.data?.usuario || admin.data?.data?.admin;
+        // Cambio de contraseña obligatorio pendiente
+        if (usuario && usuario.debeCambiarClave === true) {
+          window.location.replace("/auth/cambiar-clave.html");
+          return;
         }
-        return;
-      }
-      
-      // Verificar si es error de tenant mismatch
-      if (admin.tenantMismatch) {
-        await deny(
-          "Tu sesión pertenece a otro sitio. Por favor inicia sesión nuevamente en este sitio."
-        );
+        if (usuario) {
+          localStorage.setItem("razoconnect_admin", JSON.stringify(usuario));
+        }
         return;
       }
 
@@ -138,14 +91,6 @@
         return;
       }
       
-      // Verificar si es error de tenant mismatch
-      if (agente.tenantMismatch) {
-        await deny(
-          "Tu sesión pertenece a otro sitio. Por favor inicia sesión nuevamente en este sitio."
-        );
-        return;
-      }
-
       await deny(
         "Tu sesión ha expirado o no tienes permisos para acceder. Por favor, inicia sesión nuevamente."
       );
@@ -160,8 +105,7 @@
 
 // Global function for staff auth check
 const requireStaffAuth = () => {
-  const staffToken = localStorage.getItem("razoconnect_admin_token");
-  if (!staffToken) {
+  if (!localStorage.getItem("razoconnect_admin")) {
     window.location.replace("/auth/login.html");
     return false;
   }

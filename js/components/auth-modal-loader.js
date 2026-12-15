@@ -309,13 +309,9 @@
               usuario = response.data.cliente || response.data.usuario;
             }
             
-            console.log(' Token encontrado:', token ? `Sí (${token.substring(0, 20)}...)` : 'NO');
-            console.log(' Refresh Token encontrado:', refreshToken ? `Sí (${refreshToken.substring(0, 20)}...)` : 'NO');
-            
             // MISIÓN 2: Validación final del token
             if (!token || typeof token !== 'string') {
               console.error(' Token no encontrado o inválido');
-              console.error(' Estructura completa de respuesta:', JSON.stringify(response, null, 2));
               submitBtn.disabled = false;
               submitBtn.textContent = originalText;
               showToast('La respuesta del servidor no contiene un token válido.', 'error');
@@ -340,13 +336,6 @@
               showToast('Token incompleto. Por favor intenta nuevamente.', 'error');
               return;
             }
-
-            // Token válido - guardar en localStorage
-            console.log(' Token válido recibido:', { 
-              length: token.length, 
-              parts: tokenParts.length,
-              preview: `${token.substring(0, 20)}...${token.substring(token.length - 20)}`
-            });
 
             // Detectar si es agente (igual que login.js)
             const rol = (response.data.data?.rol) || usuario?.rol || null;
@@ -540,11 +529,8 @@
               usuario = loginResponse.data.cliente || loginResponse.data.usuario;
             }
             
-            console.log(' Auto-Login - Token encontrado:', token ? `Sí (${token.substring(0, 20)}...)` : 'NO');
-            console.log(' Auto-Login - Refresh Token encontrado:', refreshToken ? `Sí (${refreshToken.substring(0, 20)}...)` : 'NO');
-            
             if (!token || typeof token !== 'string' || token.split('.').length !== 3) {
-              console.error(' Token malformado en auto-login:', token);
+              console.error(' Token malformado en auto-login');
               submitBtn.disabled = false;
               submitBtn.textContent = originalText;
               showToast('Error al iniciar sesión automática. Por favor inicia sesión manualmente.', 'error');

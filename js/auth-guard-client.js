@@ -1,15 +1,12 @@
 /**
  * CLIENT AUTH GUARD
  * Protege las páginas de cliente (dashboard, perfil, etc.)
- * Este script debe cargarse al inicio de cada página que requiere autenticación de cliente
+ * La sesión vive en cookie httpOnly — se verifica contra el servidor.
  */
 
 (function () {
   "use strict";
 
-  // Funciones de autenticación locales (necesarias porque api.js no se ha cargado aún)
-  const getToken = () => localStorage.getItem("razoconnect_token");
-  const getAdminToken = () => localStorage.getItem("razoconnect_admin_token");
   const getAdminData = () => {
     try {
       return JSON.parse(localStorage.getItem("razoconnect_admin") || "null");
@@ -21,71 +18,52 @@
     const adminData = getAdminData();
     return adminData?.rol === "agente" || adminData?.esAgente === true;
   };
-  const getEffectiveToken = () => {
-    const clientToken = getToken();
-    if (clientToken) return clientToken;
-    const adminToken = getAdminToken();
-    if (adminToken && adminHasAgentRole()) return adminToken;
-    return null;
-  };
 
-  // Función de validación de token
-  function checkClientToken() {
-    const effectiveToken = getEffectiveToken();
-    if (!effectiveToken) {
-      console.warn("No auth token found. Redirecting to login...");
+  function limpiarSesionLocal() {
+    localStorage.removeItem("razoconnect_token");
+    localStorage.removeItem("razoconnect_access_token");
+    localStorage.removeItem("razoconnect_refresh_token");
+    localStorage.removeItem("razoconnect_user");
+  }
+
+  function irALogin(mostrarModal) {
+    limpiarSesionLocal();
+    if (mostrarModal && typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
+      Swal.fire({
+        icon: "warning",
+        title: "Sesión Expirada",
+        text: "Tu sesión ha expirado o es inválida. Por favor, inicia sesión nuevamente.",
+        confirmButtonText: "Ir al Login",
+        confirmButtonColor: "#F97316",
+        allowOutsideClick: false,
+      }).then(() => {
+        window.location.replace("/auth/login.html");
+      });
+    } else {
       window.location.replace("/auth/login.html");
-      return false;
     }
-    return true;
   }
 
-  // Evento pageshow: se dispara siempre, incluso cuando se carga desde caché (BFCache)
-  // Esto previene el acceso mediante el botón "Atrás" del navegador
-  window.addEventListener("pageshow", function (event) {
-    if (!checkClientToken()) {
-      return;
-    }
-  });
-
-  // Validación inicial
-  if (!checkClientToken()) {
-    return;
-  }
-
-  const effectiveToken = getEffectiveToken();
-
-  const adminToken = getAdminToken();
-  const adminData = getAdminData();
-
-  // Verificar token con el servidor de forma asíncrona
+  // Verificar sesión con el servidor (cookie httpOnly viaja con credentials:'include').
   fetch("/api/clientes/verify", {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${effectiveToken}`,
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
   })
-    .then((response) => {
+    .then(async (response) => {
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        return response.json().then(data => {
-          throw { status: response.status, data };
-        }).catch(() => {
-          throw { status: response.status, data: null };
-        });
+        throw { status: response.status, data };
       }
-      return response.json();
+      return data;
     })
     .then((data) => {
       if (!data.success) {
-        throw new Error("Invalid token");
+        throw new Error("Sesión inválida");
       }
 
       if (data.data && data.data.cliente) {
-        localStorage.setItem(
-          "razoconnect_user",
-          JSON.stringify(data.data.cliente)
-        );
+        localStorage.setItem("razoconnect_user", JSON.stringify(data.data.cliente));
         window.dispatchEvent(
           new CustomEvent("razoconnect:client-updated", {
             detail: data.data.cliente,
@@ -94,57 +72,21 @@
       }
     })
     .catch((error) => {
-      console.error(" Client authentication failed:", error);
-
-      // Verificar si es error de tenant mismatch
-      if (error.status === 401 && error.data?.code === 'TENANT_MISMATCH') {
-        localStorage.removeItem("razoconnect_token");
-        localStorage.removeItem("razoconnect_user");
-        
-        if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
-          Swal.fire({
-            icon: "warning",
-            title: "Sesión de Otro Sitio",
-            text: "Tu sesión pertenece a otro sitio. Por favor inicia sesión nuevamente en este sitio.",
-            confirmButtonText: "Ir al Login",
-            confirmButtonColor: "#F97316",
-            allowOutsideClick: false,
-          }).then(() => {
-            window.location.replace("/auth/login.html");
-          });
-        } else {
-          window.location.replace("/auth/login.html");
-        }
+      // Error de red (sin status) — no expulsar; las llamadas API manejan el 401.
+      if (!error || !error.status) {
+        console.warn("Error de red al verificar sesión de cliente.");
         return;
       }
 
-      if (adminToken && adminHasAgentRole()) {
-        console.warn(
-          "Admin agent token failed client verification. Continuing."
-        );
+      console.error(" Client authentication failed:", error.status);
+
+      // Un agente del staff no pasa verify de cliente — permitir continuar
+      // si su sesión de equipo es válida (la verifica su propio guard).
+      if (adminHasAgentRole() && localStorage.getItem("razoconnect_admin_token")) {
+        console.warn("Admin agent sin sesión de cliente. Continuando.");
         return;
       }
 
-      localStorage.removeItem("razoconnect_token");
-      localStorage.removeItem("razoconnect_user");
-
-      if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
-        Swal.fire({
-          icon: "warning",
-          title: "Sesión Expirada",
-          text:
-            "Tu sesión ha expirado o es inválida. Por favor, inicia sesión nuevamente.",
-          confirmButtonText: "Ir al Login",
-          confirmButtonColor: "#F97316",
-          allowOutsideClick: false,
-        }).then(() => {
-          window.location.replace("/auth/login.html");
-        });
-      } else {
-        console.warn(
-          "Sesión de cliente expirada o inválida. Redirigiendo a login..."
-        );
-        window.location.replace("/auth/login.html");
-      }
+      irALogin(true);
     });
 })();

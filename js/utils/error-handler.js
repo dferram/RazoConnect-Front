@@ -70,7 +70,8 @@ class ErrorHandler {
     
     // Limpiar localStorage
     localStorage.removeItem('razoconnect_admin');
-    localStorage.removeItem('razoconnect_agente');
+    localStorage.removeItem('razoconnect_agent');
+    localStorage.removeItem('razoconnect_agent_token');
     localStorage.removeItem('razoconnect_cliente');
     localStorage.removeItem('razoconnect_permissions');
     

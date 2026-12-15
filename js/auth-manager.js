@@ -1,34 +1,40 @@
 /**
  * AUTH MANAGER - Sistema Centralizado de Autenticación
- * 
- * Gestiona Access Tokens (1h) + Refresh Tokens (30d) con silent refresh automático
- * Compatible con el sistema multi-rol: cliente, agente, admin, super_admin
- * 
+ *
+ * La sesión vive en cookies httpOnly (razo_admin / razo_client) que pone
+ * el servidor en login/refresh — JS no puede leerlas ni robarlas.
+ * En localStorage solo quedan: datos de perfil (no secretos) y un
+ * MARCADOR de sesión para que el código legado `if (!token)` siga
+ * funcionando; ese marcador viaja en Authorization pero el servidor lo
+ * ignora y usa la cookie.
+ *
  * @module auth-manager
- * @version 2.0.0
- * @date 2026-02-28
+ * @version 3.0.0
  */
 
 const AuthManager = (() => {
   // ============================================================================
   // CONSTANTES
   // ============================================================================
+  // Marcador (no es un token): indica "la sesión está en la cookie".
+  const SESSION_MARK = 'cookie-session';
+
   const TOKEN_KEYS = {
     // Cliente
     CLIENT_ACCESS: 'razoconnect_access_token',
     CLIENT_REFRESH: 'razoconnect_refresh_token',
     CLIENT_USER: 'razoconnect_user',
-    
+
     // Admin
     ADMIN_ACCESS: 'razoconnect_admin_access_token',
     ADMIN_REFRESH: 'razoconnect_admin_refresh_token',
     ADMIN_USER: 'razoconnect_admin',
-    
+
     // Agente
     AGENT_ACCESS: 'razoconnect_agent_access_token',
     AGENT_REFRESH: 'razoconnect_agent_refresh_token',
     AGENT_USER: 'razoconnect_agent',
-    
+
     // Legacy (mantener para compatibilidad temporal)
     LEGACY_CLIENT: 'razoconnect_token',
     LEGACY_ADMIN: 'razoconnect_admin_token',
@@ -36,6 +42,9 @@ const AuthManager = (() => {
   };
 
   const API_BASE_URL = `${window.location.origin}/api`;
+
+  // Access tokens reales SOLO en memoria (se pierden al recargar: la cookie cubre).
+  const memTokens = { cliente: null, admin: null, agente: null };
   
   // Flag para evitar múltiples refresh simultáneos
   let isRefreshing = false;
@@ -98,9 +107,10 @@ const AuthManager = (() => {
   // ============================================================================
 
   /**
-   * Guarda los tokens de autenticación
-   * @param {string} accessToken - Access token (1h)
-   * @param {string} refreshToken - Refresh token (30d)
+   * Registra la sesión tras login: guarda datos de perfil + marcador de
+   * sesión en localStorage, y el access token solo en memoria.
+   * @param {string} accessToken - Access token (se conserva en memoria)
+   * @param {string} refreshToken - Ignorado (vive en cookie httpOnly)
    * @param {Object} userData - Datos del usuario
    * @param {string} context - Contexto (opcional, se detecta automáticamente)
    */
@@ -108,46 +118,34 @@ const AuthManager = (() => {
     const ctx = context || detectContext();
     const keys = getKeysForContext(ctx);
 
-    localStorage.setItem(keys.access, accessToken);
-    localStorage.setItem(keys.refresh, refreshToken);
+    if (accessToken && accessToken !== SESSION_MARK) {
+      memTokens[ctx] = accessToken;
+    }
+    localStorage.setItem(keys.access, SESSION_MARK);
+    localStorage.setItem(keys.legacyToken, SESSION_MARK);
     localStorage.setItem(keys.user, JSON.stringify(userData));
+    // El refresh token nunca se guarda: viaja en cookie httpOnly.
+    localStorage.removeItem(keys.refresh);
 
-    // Mantener token legacy para compatibilidad temporal
-    localStorage.setItem(keys.legacyToken, accessToken);
-
-    console.log(` [AuthManager] Tokens guardados para contexto: ${ctx}`);
+    console.log(` [AuthManager] Sesión registrada para contexto: ${ctx} (cookies httpOnly)`);
   };
 
   /**
-   * Obtiene el access token actual
+   * Access token real (solo memoria). La cookie httpOnly es la que
+   * autentica; este sirve para Bearer cuando está disponible.
    * @param {string} context - Contexto (opcional)
    * @returns {string|null} Access token o null
    */
   const getAccessToken = (context = null) => {
     const ctx = context || detectContext();
-    const keys = getKeysForContext(ctx);
-    
-    // Intentar obtener nuevo token primero
-    let token = localStorage.getItem(keys.access);
-    
-    // Fallback a token legacy si no existe el nuevo
-    if (!token) {
-      token = localStorage.getItem(keys.legacyToken);
-    }
-    
-    return token;
+    return memTokens[ctx] || null;
   };
 
   /**
-   * Obtiene el refresh token actual
-   * @param {string} context - Contexto (opcional)
-   * @returns {string|null} Refresh token o null
+   * El refresh token vive en cookie httpOnly — JS no lo puede leer.
+   * @returns {null}
    */
-  const getRefreshToken = (context = null) => {
-    const ctx = context || detectContext();
-    const keys = getKeysForContext(ctx);
-    return localStorage.getItem(keys.refresh);
-  };
+  const getRefreshToken = () => null;
 
   /**
    * Obtiene los datos del usuario
@@ -170,32 +168,32 @@ const AuthManager = (() => {
   };
 
   /**
-   * Limpia todos los tokens del contexto actual
+   * Limpia la sesión local del contexto (marcador + perfil + memoria).
    * @param {string} context - Contexto (opcional)
    */
   const clearTokens = (context = null) => {
     const ctx = context || detectContext();
     const keys = getKeysForContext(ctx);
 
+    memTokens[ctx] = null;
     localStorage.removeItem(keys.access);
     localStorage.removeItem(keys.refresh);
     localStorage.removeItem(keys.user);
     localStorage.removeItem(keys.legacyToken);
 
-    console.log(`  [AuthManager] Tokens limpiados para contexto: ${ctx}`);
+    console.log(`  [AuthManager] Sesión local limpiada para contexto: ${ctx}`);
   };
 
   /**
-   * Verifica si el usuario está autenticado
+   * ¿Parece haber sesión? (dato de UX — la autoridad real es el servidor
+   * vía cookie httpOnly).
    * @param {string} context - Contexto (opcional)
    * @returns {boolean}
    */
   const isAuthenticated = (context = null) => {
-    const accessToken = getAccessToken(context);
-    const refreshToken = getRefreshToken(context);
-    
-    // Está autenticado si tiene al menos el refresh token
-    return !!(accessToken || refreshToken);
+    const ctx = context || detectContext();
+    const keys = getKeysForContext(ctx);
+    return !!(getUserData(ctx) || localStorage.getItem(keys.access) || memTokens[ctx]);
   };
 
   // ============================================================================
@@ -270,18 +268,14 @@ const AuthManager = (() => {
   };
 
   /**
-   * Renueva el access token usando el refresh token
+   * Renueva el access token usando la cookie httpOnly de refresh
+   * (razo_admin_rt / razo_client_rt). El nuevo token se conserva en
+   * memoria y también llega en una cookie httpOnly renovada.
    * @param {string} context - Contexto (opcional)
    * @returns {Promise<string|null>} Nuevo access token o null si falla
    */
   const refreshAccessToken = async (context = null, retryCount = 0) => {
     const ctx = context || detectContext();
-    const refreshToken = getRefreshToken(ctx);
-
-    if (!refreshToken) {
-      console.error('[AuthManager] No hay refresh token disponible');
-      return null;
-    }
 
     // Si ya hay un refresh en progreso, esperar a que termine
     if (isRefreshing) {
@@ -298,34 +292,25 @@ const AuthManager = (() => {
 
     try {
       console.log(` [AuthManager] Renovando access token... (intento ${retryCount + 1}/${MAX_REFRESH_RETRIES})`);
-      console.log(`[AuthManager] Refresh token presente: ${!!refreshToken}`);
-      console.log(`[AuthManager] Contexto actual: ${ctx}`);
 
       const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ refreshToken }),
+        credentials: 'include',
+        body: JSON.stringify({}),
       });
 
-      const data = await response.json();
-      console.log(`[AuthManager] Respuesta del servidor:`, {
-        status: response.status,
-        success: data.success,
-        message: data.message
-      });
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success && data.data.accessToken) {
         const newAccessToken = data.data.accessToken;
-        const keys = getKeysForContext(ctx);
 
-        // Guardar nuevo access token
-        localStorage.setItem(keys.access, newAccessToken);
-        localStorage.setItem(keys.legacyToken, newAccessToken); // Legacy
+        // Solo memoria — la cookie httpOnly ya se renovó en el servidor
+        memTokens[ctx] = newAccessToken;
 
         console.log(' [AuthManager] Access token renovado exitosamente');
-        console.log(`[AuthManager] Nuevo token guardado para contexto: ${ctx}`);
 
         // Resetear contador de retries
         refreshRetryCount = 0;
@@ -523,6 +508,11 @@ const AuthManager = (() => {
 
       // Manejo de 403 Forbidden
       if (response.status === 403) {
+        // Cambio de contraseña obligatorio pendiente (staff)
+        if (data && data.code === 'DEBE_CAMBIAR_CLAVE') {
+          window.location.href = '/auth/cambiar-clave.html';
+          return { ok: false, status: 403, data };
+        }
         if (typeof Swal !== 'undefined' && Swal && typeof Swal.fire === 'function') {
           Swal.fire({
             icon: 'error',
@@ -550,37 +540,27 @@ const AuthManager = (() => {
   // ============================================================================
 
   /**
-   * Cierra sesión del usuario (invalida refresh token en servidor)
+   * Cierra sesión: el servidor borra el pase propio y limpia las cookies
+   * httpOnly. Ya no acepta {id, rol} — cada quien cierra su sesión.
    * @param {string} context - Contexto (opcional)
    * @returns {Promise<boolean>} true si se cerró sesión correctamente
    */
   const logout = async (context = null) => {
     const ctx = context || detectContext();
-    const userData = getUserData(ctx);
 
-    if (userData && userData.id && userData.rol) {
-      try {
-        // Llamar al endpoint de logout para invalidar refresh token en Redis
-        await fetch(`${API_BASE_URL}/auth/logout`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            id: userData.id,
-            rol: userData.rol,
-          }),
-        });
-
-        console.log(' [AuthManager] Sesión cerrada en servidor');
-      } catch (error) {
-        console.error('[AuthManager] Error al cerrar sesión en servidor:', error);
-      }
+    try {
+      await fetch(`${API_BASE_URL}/auth/logout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({}),
+      });
+      console.log(' [AuthManager] Sesión cerrada en servidor');
+    } catch (error) {
+      console.error('[AuthManager] Error al cerrar sesión en servidor:', error);
     }
 
-    // Limpiar tokens locales
     clearTokens(ctx);
-
     return true;
   };
 

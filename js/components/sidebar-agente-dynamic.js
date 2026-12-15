@@ -82,7 +82,7 @@
     // Verificar sesión de agente
     let agenteData = null;
     try {
-      agenteData = JSON.parse(localStorage.getItem('razoconnect_agente'));
+      agenteData = JSON.parse(localStorage.getItem('razoconnect_agent'));
     } catch (e) {
       agenteData = null;
     }

@@ -1,70 +1,66 @@
 /**
  * AGENT AUTH GUARD
  * Protege las páginas de agente (dashboard, cartera, pedidos, comisiones)
- * Este script debe cargarse al inicio de cada página que requiere autenticación de agente
+ * La sesión vive en cookie httpOnly — se verifica contra el servidor.
  */
 
 (function () {
   "use strict";
 
-  // Función de validación de token
-  function checkAgentToken() {
-    const agentToken = localStorage.getItem("razoconnect_agent_token");
-    
-    // Si no hay token, redirigir sin mostrar alerta (usuario no ha iniciado sesión)
-    if (!agentToken) {
-      console.warn("No agent token found. Redirecting to login...");
-      window.location.replace("/auth/login.html");
-      return false;
-    }
-    
-    // Validar estructura JWT localmente (sin llamar al backend)
-    try {
-      const parts = agentToken.split('.');
-      if (parts.length !== 3) {
-        console.warn("Token malformado. Redirigiendo a login...");
-        localStorage.removeItem("razoconnect_agent_token");
-        localStorage.removeItem("razoconnect_agent");
-        window.location.replace("/auth/login.html");
-        return false;
-      }
-      
-      // Verificar expiración
-      const payload = JSON.parse(atob(parts[1]));
-      if (payload.exp && payload.exp * 1000 < Date.now()) {
-        console.warn("Token expirado. Redirigiendo a login...");
-        localStorage.removeItem("razoconnect_agent_token");
-        localStorage.removeItem("razoconnect_agent");
-        window.location.replace("/auth/login.html");
-        return false;
-      }
-    } catch (error) {
-      console.error("Error validando token:", error);
-      localStorage.removeItem("razoconnect_agent_token");
-      localStorage.removeItem("razoconnect_agent");
-      window.location.replace("/auth/login.html");
-      return false;
-    }
-    
-    return true;
+  function limpiarSesionLocal() {
+    localStorage.removeItem("razoconnect_agent_token");
+    localStorage.removeItem("razoconnect_agent_access_token");
+    localStorage.removeItem("razoconnect_agent_refresh_token");
+    localStorage.removeItem("razoconnect_agent");
+    // El agente del backoffice entra por /api/admin/login (cookie razo_admin)
+    localStorage.removeItem("razoconnect_admin_token");
+    localStorage.removeItem("razoconnect_admin");
   }
 
-  // Evento pageshow: se dispara siempre, incluso cuando se carga desde caché (BFCache)
-  // Esto previene el acceso mediante el botón "Atrás" del navegador
-  window.addEventListener("pageshow", function (event) {
-    if (!checkAgentToken()) {
-      return;
+  async function verificarSesion() {
+    try {
+      // 1) El agente del staff usa la sesión de equipo (cookie razo_admin)
+      const resAdmin = await fetch("/api/admin/verify", {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      });
+      const dataAdmin = await resAdmin.json().catch(() => ({}));
+
+      if (resAdmin.ok && dataAdmin.success) {
+        const usuario = (dataAdmin.data && dataAdmin.data.usuario) || null;
+        if (usuario && usuario.debeCambiarClave === true) {
+          window.location.replace("/auth/cambiar-clave.html");
+          return;
+        }
+        return; // sesión válida
+      }
+
+      // 2) Agente que entró por /api/login (cookie razo_client)
+      const resCliente = await fetch("/api/clientes/verify", {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      });
+      const dataCliente = await resCliente.json().catch(() => ({}));
+
+      if (resCliente.ok && dataCliente.success) {
+        return; // sesión válida
+      }
+
+      limpiarSesionLocal();
+      window.location.replace("/auth/login.html");
+    } catch (error) {
+      // Error de red — no expulsar.
+      console.warn("Error de red al verificar sesión de agente.", error);
     }
+  }
+
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) verificarSesion();
   });
 
-  // Validación inicial
-  if (!checkAgentToken()) {
-    return;
-  }
-
-  // Token ya validado localmente - no necesitamos verificar con el servidor
-  // Esto evita errores 401/403 innecesarios y mejora la experiencia offline
-  console.log("Token de agente validado localmente");
+  verificarSesion();
 })();
 
 // Helper function to clear auth
@@ -75,12 +71,9 @@ const clearAgentAuth = () => {
 
 // Global function for agent auth check (used by page scripts)
 const requireAgentAuth = () => {
-  const agentToken = localStorage.getItem("razoconnect_agent_token");
-
-  if (!agentToken) {
+  if (!localStorage.getItem("razoconnect_agent") && !localStorage.getItem("razoconnect_admin")) {
     window.location.replace("/auth/login.html");
     return false;
   }
-
   return true;
 };

@@ -24,19 +24,12 @@
       }
 
       // Si no está en localStorage, verificar con el servidor
+      // (la sesión viaja en cookie httpOnly — credentials:'include')
       try {
-        const token = localStorage.getItem('razoconnect_token');
-        if (!token) {
-          console.log('⏭  No hay token, permitiendo acceso');
-          return;
-        }
-
         console.log(' Verificando estado en servidor...');
         const response = await fetch('/api/auth/me', {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          }
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' }
         });
 
         if (response.ok) {

@@ -4,7 +4,7 @@
   // Cargar contador de notificaciones para agentes
   async function loadAgenteNotificationCount() {
     try {
-      const token = localStorage.getItem('razoconnect_agente_token');
+      const token = localStorage.getItem('razoconnect_agent_token');
       if (!token) return;
 
       const response = await fetch('/api/staff/notificaciones/unread-count', {

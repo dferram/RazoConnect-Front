@@ -151,9 +151,10 @@ const getUserData = () => {
   return userData ? JSON.parse(userData) : null;
 };
 
-// Utility function to save auth data
+// Utility function to save auth data (la sesión real vive en cookie httpOnly;
+// el marcador solo indica "hay sesión" para el código legado)
 const saveAuthData = (token, userData) => {
-  localStorage.setItem("razoconnect_token", token);
+  localStorage.setItem("razoconnect_token", "cookie-session");
   localStorage.setItem("razoconnect_user", JSON.stringify(userData));
 };
 
@@ -236,7 +237,7 @@ let sessionExpiredHandled = false;
 // Validate token structure on page load
 const validateTokenStructure = () => {
   const token = getToken();
-  if (!token) return true; // No token is valid state
+  if (!token || token === 'cookie-session') return true; // No token / sesión por cookie
   
   try {
     // Decode JWT payload (without verification - just structure check)
@@ -281,66 +282,37 @@ if (typeof window !== 'undefined') {
 // ════════════════════════════════════════════════════════════
 // TOKEN REFRESH INTERCEPTOR (Manejo de 401 y renovación automática)
 // ════════════════════════════════════════════════════════════
+// El refresh token vive en cookie httpOnly — JS no lo lee ni lo manda.
 
 /**
- * Obtener el refresh token basado en el contexto actual (admin, cliente, agente)
+ * Marcar la sesión como viva en el contexto actual (el access token real
+ * se usa en memoria / lo maneja AuthManager; aquí solo el marcador).
  */
-function getRefreshTokenForContext() {
+function saveAccessTokenForContext() {
   const path = (window.location?.pathname || '').toString().toLowerCase();
   const sidebarType = (document.body?.dataset?.sidebar || '').toString().toLowerCase();
 
-  // Contexto de agente
   if (path.includes('/agente') || sidebarType === 'agent') {
-    return localStorage.getItem('razoconnect_agent_refresh_token');
-  }
-
-  // Contexto de admin
-  if (path.startsWith('/admin') || sidebarType === 'admin') {
-    return localStorage.getItem('razoconnect_admin_refresh_token');
-  }
-
-  // Contexto de cliente (fallback)
-  return localStorage.getItem('razoconnect_refresh_token');
-}
-
-/**
- * Guardar el nuevo access token en el lugar correcto según el contexto
- */
-function saveAccessTokenForContext(newAccessToken) {
-  const path = (window.location?.pathname || '').toString().toLowerCase();
-  const sidebarType = (document.body?.dataset?.sidebar || '').toString().toLowerCase();
-
-  // Contexto de agente
-  if (path.includes('/agente') || sidebarType === 'agent') {
-    localStorage.setItem('razoconnect_agent_token', newAccessToken);
+    localStorage.setItem('razoconnect_agent_token', 'cookie-session');
     return 'agente';
   }
-
-  // Contexto de admin
   if (path.startsWith('/admin') || sidebarType === 'admin') {
-    localStorage.setItem('razoconnect_admin_token', newAccessToken);
+    localStorage.setItem('razoconnect_admin_token', 'cookie-session');
     return 'admin';
   }
-
-  // Contexto de cliente (fallback)
-  localStorage.setItem('razoconnect_token', newAccessToken);
+  localStorage.setItem('razoconnect_token', 'cookie-session');
   return 'cliente';
 }
 
 /**
- * Intentar renovar el access token usando el refresh token
- * Retorna el nuevo access token si es exitoso, null si falla
+ * Intentar renovar el access token vía cookie httpOnly de refresh.
+ * Retorna el nuevo access token si es exitoso, null si falla.
  */
 async function attemptTokenRefresh() {
   try {
-    const refreshToken = getRefreshTokenForContext();
-    
-    if (!refreshToken) {
-      console.warn('[TokenRefresh] No se encontró refresh token en localStorage');
-      return null;
+    if (window.AuthManager && typeof window.AuthManager.refreshAccessToken === 'function') {
+      return await window.AuthManager.refreshAccessToken();
     }
-
-    console.log('[TokenRefresh] Intentando renovar token...');
 
     const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
       method: 'POST',
@@ -348,25 +320,22 @@ async function attemptTokenRefresh() {
         'Content-Type': 'application/json',
       },
       credentials: 'include',
-      body: JSON.stringify({ refreshToken }),
+      body: JSON.stringify({}),
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      console.warn('[TokenRefresh] Refresh falló:', errorData.message || response.statusText);
+      console.warn('[TokenRefresh] Refresh falló:', response.statusText);
       return null;
     }
 
     const data = await response.json();
-    
+
     if (data.success && data.data?.accessToken) {
-      const newAccessToken = data.data.accessToken;
-      const rolContext = saveAccessTokenForContext(newAccessToken);
-      console.log(`[TokenRefresh]  Token renovado exitosamente (contexto: ${rolContext})`);
-      return newAccessToken;
+      saveAccessTokenForContext();
+      console.log('[TokenRefresh] Token renovado exitosamente');
+      return data.data.accessToken;
     }
 
-    console.warn('[TokenRefresh] Respuesta del servidor inválida:', data);
     return null;
   } catch (error) {
     console.error('[TokenRefresh] Error durante renovación:', error);
@@ -385,13 +354,6 @@ const apiCall = async (endpoint, options = {}) => {
   const token = getEffectiveToken();
   const isPublicEndpoint = options.public === true;
 
-  // DEBUGGING: Log token info for agent endpoints
-  if (endpoint.includes('/agente/')) {
-    console.log(' [apiCall] Endpoint:', endpoint);
-    console.log(' [apiCall] Token obtenido:', token ? `${token.substring(0, 20)}...` : 'NULL');
-    console.log(' [apiCall] Contexto:', window.location.pathname);
-  }
-
   const config = {
     headers: {
       "Content-Type": "application/json",
@@ -404,13 +366,6 @@ const apiCall = async (endpoint, options = {}) => {
   // Add authorization header ONLY if token exists and is not null/undefined
   if (token && token !== 'null' && token !== 'undefined') {
     config.headers["Authorization"] = `Bearer ${token}`;
-    
-    // DEBUGGING: Confirm header was set for agent endpoints
-    if (endpoint.includes('/agente/')) {
-      console.log('[apiCall] Header Authorization configurado correctamente');
-    }
-  } else if (endpoint.includes('/agente/')) {
-    console.error('[apiCall] NO SE PUDO OBTENER TOKEN para endpoint de agente!');
   }
 
   try {
@@ -465,7 +420,12 @@ const apiCall = async (endpoint, options = {}) => {
 
     // Manejo de 403 Forbidden (sin permisos) - NO cerrar sesión, solo mostrar alerta
     if (response.status === 403) {
-      
+      // Cambio de contraseña obligatorio pendiente (staff)
+      if (data && data.code === 'DEBE_CAMBIAR_CLAVE') {
+        window.location.href = '/auth/cambiar-clave.html';
+        return { ok: false, status: 403, data };
+      }
+
       if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
         Swal.fire({
           icon: "error",
@@ -852,14 +812,14 @@ const API = {
 
   // Agentes endpoints
   vincularClienteAgente: async (clienteId) => {
-    return apiCall("/agentes/vincular-cliente", {
+    return apiCall("/agente/vincular-cliente", {
       method: "POST",
       body: JSON.stringify({ clienteId }),
     });
   },
 
   obtenerClientesDisponibles: async () => {
-    return apiCall("/agentes/clientes-disponibles", {
+    return apiCall("/agente/clientes-disponibles", {
       method: "GET",
     });
   },
@@ -969,7 +929,15 @@ const fetchWithAuth = async (url, options = {}) => {
     // Handle 403 Forbidden (permission denied) - show alert but don't logout
     if (response.status === 403) {
       console.error('[FETCH] Acceso denegado (403):', url);
-      
+
+      try {
+        const body403 = await response.clone().json();
+        if (body403 && body403.code === 'DEBE_CAMBIAR_CLAVE') {
+          window.location.href = '/auth/cambiar-clave.html';
+          return response;
+        }
+      } catch (e) { /* no-json — seguir con alerta genérica */ }
+
       if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
         Swal.fire({
           icon: "error",

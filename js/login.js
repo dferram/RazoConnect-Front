@@ -133,19 +133,19 @@ window.addEventListener(
         return;
       }
 
-      const { token, user } = event.data;
+      const { user } = event.data;
 
-      if (token) {
-        localStorage.setItem("razoconnect_token", token);
-        
-        if (event.data.accessToken && event.data.refreshToken) {
-          AuthManager.saveTokens(
-            event.data.accessToken,
-            event.data.refreshToken,
-            user,
-            'cliente'
-          );
-        }
+      // La sesión ya viaja en la cookie httpOnly que puso el callback del
+      // servidor; aquí solo registramos el perfil + marcador local.
+      if (event.data.accessToken && event.data.refreshToken && typeof AuthManager !== 'undefined') {
+        AuthManager.saveTokens(
+          event.data.accessToken,
+          event.data.refreshToken,
+          user,
+          'cliente'
+        );
+      } else {
+        localStorage.setItem("razoconnect_token", "cookie-session");
       }
 
       if (user) {
@@ -170,34 +170,17 @@ window.addEventListener(
 // ============================================================================
 // URL PARAMS HANDLER (Google OAuth callback)
 // ============================================================================
+// El callback de Google ahora postea por postMessage + pone la cookie
+// httpOnly en el servidor — ya no se aceptan tokens por query param
+// (se filtraban por referrer/historial/logs).
 
 function handleGoogleCallback() {
   const params = new URLSearchParams(window.location.search);
-  const googleToken = params.get("googleToken");
-
-  if (googleToken) {
-    const nombre = params.get("nombre") || "";
-    const apellido = params.get("apellido") || "";
-    const emailFromQuery = params.get("email") || "";
-    const avatarUrl = params.get("avatarUrl") || null;
-
-    const usuario = {
-      nombre,
-      apellido,
-      email: emailFromQuery,
-      rol: "cliente",
-      avatarUrl,
-    };
-
-    localStorage.setItem("razoconnect_token", googleToken);
-    localStorage.setItem("razoconnect_user", JSON.stringify(usuario));
-
-    showToast("Inicio de sesión con Google exitoso", "success");
-
-    setTimeout(() => {
-      sessionStorage.setItem("_navigating", "true");
-      window.location.href = "/tienda/inicio.html";
-    }, 500);
+  if (params.has("googleToken")) {
+    console.warn("[login] googleToken por URL ya no se acepta — usa el flujo popup.");
+    const url = new URL(window.location.href);
+    url.search = "";
+    window.history.replaceState({}, "", url);
   }
 }
 
@@ -206,37 +189,20 @@ function handleGoogleCallback() {
 // ============================================================================
 
 function checkExistingAuth() {
-  // Check if user is already logged in
-  if (typeof AuthManager !== 'undefined' && AuthManager.isAuthenticated()) {
-    window.location.href = "/tienda/inicio.html";
-    return;
-  }
-
-  // Check if admin is already logged in
-  const adminToken = localStorage.getItem("razoconnect_admin_token");
-  if (adminToken) {
-    fetch("/api/admin/verify", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${adminToken}`,
-        "Content-Type": "application/json",
-      },
+  // ¿Sesión de staff viva? La cookie httpOnly la manda credentials:'include'.
+  fetch("/api/admin/verify", {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      if (data.success) {
+        sessionStorage.setItem("_navigating", "true");
+        window.location.href = "/admin/dashboard.html";
+      }
     })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success) {
-          sessionStorage.setItem("_navigating", "true");
-          window.location.href = "/admin/dashboard.html";
-        } else {
-          localStorage.removeItem("razoconnect_admin_token");
-          localStorage.removeItem("razoconnect_admin");
-        }
-      })
-      .catch(() => {
-        localStorage.removeItem("razoconnect_admin_token");
-        localStorage.removeItem("razoconnect_admin");
-      });
-  }
+    .catch(() => { /* sin sesión de staff — seguir en login */ });
 }
 
 // ============================================================================
@@ -319,6 +285,18 @@ async function handleLoginSubmit(e) {
         }
 
         const adminInfo = usuario || {};
+
+        // Cambio de contraseña obligatorio (clave temporal o post-migración)
+        if (adminInfo.debeCambiarClave === true) {
+          showToast("Debes cambiar tu contraseña para continuar", "info");
+          setTimeout(() => {
+            sessionStorage.setItem("_navigating", "true");
+            window.location.href = "/auth/cambiar-clave.html";
+          }, 500);
+          loginSuccessful = true;
+          return;
+        }
+
         const adminRol = adminInfo.rol;
         const origen = adminInfo.origen;
         const esAgente =
@@ -383,7 +361,7 @@ async function handleLoginSubmit(e) {
             if (accessToken && refreshToken) {
               AuthManager.saveTokens(accessToken, refreshToken, agenteData, 'agente');
             } else {
-              localStorage.setItem("razoconnect_agent_token", token);
+              localStorage.setItem("razoconnect_agent_token", "cookie-session");
               localStorage.setItem("razoconnect_agent", JSON.stringify(agenteData));
             }
 
@@ -397,7 +375,7 @@ async function handleLoginSubmit(e) {
             if (accessToken && refreshToken) {
               AuthManager.saveTokens(accessToken, refreshToken, usuario, 'cliente');
             } else {
-              localStorage.setItem("razoconnect_token", token);
+              localStorage.setItem("razoconnect_token", "cookie-session");
               localStorage.setItem("razoconnect_user", JSON.stringify(usuario));
             }
 

@@ -36,7 +36,7 @@ class PermissionsManager {
 
       const token = localStorage.getItem('razoconnect_token') || 
                     localStorage.getItem('razoconnect_admin_token') ||
-                    localStorage.getItem('razoconnect_agente_token');
+                    localStorage.getItem('razoconnect_agent_token');
 
       if (!token) {
         console.warn(' No hay token de autenticación');
