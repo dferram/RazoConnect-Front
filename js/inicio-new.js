@@ -321,84 +321,37 @@
       ) {
         const productosRaw = data.data.productos;
 
-        // Primero quedarnos solo con productos que, a nivel agregado, reportan oferta válida
-        const productosConOferta = productosRaw.filter((producto) => {
-          const base = parseFloat(
-            producto.precioDesde || producto.precioUnitario || 0
-          );
-          const oferta =
-            producto.precioOferta !== null &&
-            producto.precioOferta !== undefined
-              ? parseFloat(producto.precioOferta)
-              : NaN;
-
-          return (
-            Number.isFinite(base) &&
-            base > 0 &&
-            Number.isFinite(oferta) &&
-            oferta > 0 &&
-            oferta < base
-          );
-        });
-
+        // El listado ya trae variantes[] por producto — no hace falta
+        // un fetch por cartel (eso era un N+1 sobre el catálogo).
         const tarjetasVariantes = [];
 
-        // Para cada producto con oferta, obtener sus variantes y generar una tarjeta por variante en oferta
-        for (const producto of productosConOferta) {
-          try {
-            const detalleResp = await fetch(
-              `/api/productos/${producto.productoId}`
-            );
-            const detalleData = await detalleResp.json();
+        for (const producto of productosRaw) {
+          if (!producto.enOferta || !Array.isArray(producto.variantes)) continue;
+
+          producto.variantes.forEach((v) => {
+            const base = Number(v.precioRegular ?? v.precioUnitario);
+            const oferta = v.precioOferta != null ? Number(v.precioOferta) : NaN;
 
             if (
-              detalleResp.ok &&
-              detalleData.success &&
-              detalleData.data &&
-              Array.isArray(detalleData.data.variantes)
+              Number.isFinite(base) &&
+              base > 0 &&
+              Number.isFinite(oferta) &&
+              oferta > 0 &&
+              oferta < base
             ) {
-              const variantes = detalleData.data.variantes;
-
-              variantes.forEach((v) => {
-                const base =
-                  typeof v.precioUnitario === "number" &&
-                  !Number.isNaN(v.precioUnitario)
-                    ? v.precioUnitario
-                    : null;
-                const oferta =
-                  typeof v.precioOfertaUnitario === "number" &&
-                  !Number.isNaN(v.precioOfertaUnitario)
-                    ? v.precioOfertaUnitario
-                    : null;
-
-                if (
-                  base !== null &&
-                  oferta !== null &&
-                  base > 0 &&
-                  oferta > 0 &&
-                  oferta < base
-                ) {
-                  tarjetasVariantes.push({
-                    productoId: producto.productoId,
-                    nombreProducto: producto.nombreProducto,
-                    categoria: producto.categoria || null,
-                    imagenUrl: producto.imagenUrl,
-                    imagenAlt: producto.imagenAlt || producto.nombreProducto,
-                    variantesConStock: v.stock,
-                    precioDesde: base,
-                    precioOferta: oferta,
-                    varianteDimensiones: v.dimensiones || null,
-                  });
-                }
+              tarjetasVariantes.push({
+                productoId: producto.productoId,
+                nombreProducto: producto.nombreProducto,
+                categoria: producto.categoria || null,
+                imagenUrl: producto.imagenUrl,
+                imagenAlt: producto.imagenAlt || producto.nombreProducto,
+                variantesConStock: v.stock,
+                precioDesde: base,
+                precioOferta: oferta,
+                varianteDimensiones: v.dimensiones || null,
               });
             }
-          } catch (detalleError) {
-            console.error(
-              "Error cargando variantes para ofertas flash del producto",
-              producto.productoId,
-              detalleError
-            );
-          }
+          });
         }
 
         if (tarjetasVariantes.length > 0) {
